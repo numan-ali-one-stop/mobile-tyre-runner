@@ -1,0 +1,29 @@
+# Runs the site behind the existing Traefik on platform-01.
+# Adjust the three values marked CHANGE to match the Traefik setup:
+#   - the Docker network Traefik uses
+#   - the HTTPS entrypoint name
+#   - the certificate resolver name (or remove that line if Cloudflare/another cert handles TLS)
+services:
+  mobiletyrerunner:
+    build: .
+    container_name: mobiletyrerunner
+    restart: unless-stopped
+    env_file: .env
+    networks:
+      - proxy
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=proxy                                   # CHANGE: Traefik's network
+      - traefik.http.routers.mtr.rule=Host(`mobiletyrerunner.com`) || Host(`www.mobiletyrerunner.com`)
+      - traefik.http.routers.mtr.entrypoints=websecure                 # CHANGE: HTTPS entrypoint
+      - traefik.http.routers.mtr.tls=true
+      - traefik.http.routers.mtr.tls.certresolver=letsencrypt          # CHANGE: cert resolver
+      - traefik.http.routers.mtr.middlewares=mtr-www
+      - traefik.http.middlewares.mtr-www.redirectregex.regex=^https://www\.mobiletyrerunner\.com/(.*)
+      - traefik.http.middlewares.mtr-www.redirectregex.replacement=https://mobiletyrerunner.com/$${1}
+      - traefik.http.middlewares.mtr-www.redirectregex.permanent=true
+      - traefik.http.services.mtr.loadbalancer.server.port=8080
+
+networks:
+  proxy:
+    external: true                                                     # CHANGE: same name as above

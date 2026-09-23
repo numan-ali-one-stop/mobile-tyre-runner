@@ -1,0 +1,22 @@
+name: Deploy
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    uses: haimio-labs/homelab-platform-services/.github/workflows/kubernetes-app-deploy.yml@main
+    with:
+      app_name: mobile-tyre-runner
+      app_hostname: mobile-tyre-runner.apps.haimio.co.uk
+      app_port: 8080
+      workload_type: external-web
+      health_path: /healthz
+      liveness_path: /healthz
+      readiness_path: /healthz
+      k8s_replicas: 2
+    secrets: inherit

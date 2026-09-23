@@ -1,0 +1,12 @@
+.git
+.gitignore
+.dockerignore
+.vercelignore
+.env
+.env.*
+_build
+README.md
+Dockerfile
+docker-compose.yml
+vercel.json
+node_modules
