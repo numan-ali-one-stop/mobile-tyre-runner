@@ -22,4 +22,5 @@ jobs:
       traefik_tls_main_domain: mobiletyrerunner.com
       traefik_tls_wildcard_domain: "*.mobiletyrerunner.com"
       final_health_required: false
+      allow_public_hostname: true
     secrets: inherit
