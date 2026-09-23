@@ -1,0 +1,54 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ${K8S_DEPLOYMENT_NAME}
+  namespace: ${K8S_NAMESPACE}
+  labels:
+    app: ${K8S_DEPLOYMENT_NAME}
+spec:
+  replicas: ${K8S_REPLICAS}
+  selector:
+    matchLabels:
+      app: ${K8S_DEPLOYMENT_NAME}
+  template:
+    metadata:
+      labels:
+        app: ${K8S_DEPLOYMENT_NAME}
+    spec:
+      imagePullSecrets:
+        - name: ${K8S_IMAGE_PULL_SECRET}
+      containers:
+        - name: ${K8S_CONTAINER_NAME}
+          image: ${IMAGE}
+          imagePullPolicy: Always
+          ports:
+            - name: http
+              containerPort: ${APP_PORT}
+          envFrom:
+            - configMapRef:
+                name: ${K8S_CONFIG_MAP_NAME}
+            - secretRef:
+                name: ${K8S_RUNTIME_SECRET_NAME}
+          readinessProbe:
+            httpGet:
+              path: ${READINESS_PATH}
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 6
+          livenessProbe:
+            httpGet:
+              path: ${LIVENESS_PATH}
+              port: http
+            initialDelaySeconds: 20
+            periodSeconds: 20
+            timeoutSeconds: 3
+            failureThreshold: 3
+          resources:
+            requests:
+              cpu: 25m
+              memory: 32Mi
+            limits:
+              cpu: 250m
+              memory: 128Mi
