@@ -1,0 +1,12 @@
+{
+  "name": "mobile-tyre-runner",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build-cloudflare.js",
+    "dev": "npm run build && wrangler dev",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "4.138.0"
+  }
+}
