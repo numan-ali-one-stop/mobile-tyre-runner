@@ -1,4 +1,7 @@
 .vercel
 .env*
+.dev.vars*
+.wrangler
+dist
 node_modules
 !.env.example
