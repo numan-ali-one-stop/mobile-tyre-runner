@@ -1,60 +1,124 @@
 # Mobile Tyre Runner website
 
-A static site made of plain HTML, CSS and JS, plus a tiny Node server (`server.js`) that also handles the callback form. There are no frameworks and no npm dependencies.
+Production hosting is **Cloudflare Workers + Static Assets**.
 
-## What's here
+The site is plain HTML/CSS/JS. Cloudflare serves the static pages and images globally, while `src/worker.js` handles `/api/callback` and `/healthz`.
 
-| Path | What it is |
+## Site content
+
+| Path | Purpose |
 |---|---|
 | `index.html` | Home page |
-| `services/*.html` | One page per service (4) |
-| `areas/*.html` | One page per county (4), for local SEO |
-| `contact.html` | Callback form, plus call and WhatsApp buttons |
-| `privacy-policy.html` | UK GDPR privacy and cookie policy (**has placeholders, see below**) |
-| `thank-you.html`, `404.html` | Utility pages, both set to noindex |
-| `api/callback.js` | Emails callback requests to the business via Resend |
-| `_build/generate.js` | Generates all the pages. Edit the text there, then run `node _build/generate.js` |
+| `services/*.html` | Service pages |
+| `areas/*.html` | County/local SEO pages |
+| `contact.html` | Callback form |
+| `privacy-policy.html` | Privacy and cookie policy |
+| `thank-you.html`, `404.html` | Utility pages |
+| `_build/generate.js` | Generates the HTML pages |
+| `src/worker.js` | Cloudflare API Worker |
+| `scripts/build-cloudflare.js` | Builds deployable static assets into `dist/` |
+| `wrangler.jsonc` | Cloudflare Worker/static-assets configuration |
 
-**Always edit `_build/generate.js`, not the HTML files.** The HTML is regenerated from it, so any edit made directly in the HTML will be overwritten.
+**Edit `_build/generate.js`, not generated HTML, when changing generated page content.**
+
+## Cloudflare deployment
+
+Cloudflare Git integration should use:
+
+```text
+Build command:   npm run build
+Deploy command:  npx wrangler deploy
+Preview command: npx wrangler dev
+Root directory:  /
+```
+
+`wrangler.jsonc` configures:
+
+- `dist/` as the static asset directory;
+- clean extensionless HTML URLs with trailing slashes removed;
+- `404.html` as the custom 404 page;
+- `/api/*` and `/healthz` to execute the Worker first.
+
+Cloudflare Static Assets serves the rest directly from the edge.
+
+## Required Worker secrets
+
+In Cloudflare:
+
+```text
+Workers & Pages
+→ mobile-tyre-runner
+→ Settings
+→ Variables and Secrets
+```
+
+Add these as **Secret** values:
+
+```text
+RESEND_API_KEY
+MAIL_FROM
+NOTIFY_EMAIL
+```
+
+Example `MAIL_FROM`:
+
+```text
+Mobile Tyre Runner <leads@mobiletyrerunner.com>
+```
+
+The Resend sending domain must be verified before callback emails will work.
+
+## Health check
+
+After deployment:
+
+```bash
+curl https://<worker-host>/healthz
+```
+
+Expected:
+
+```text
+ok
+```
+
+Then submit the callback form and verify the notification email arrives.
+
+## Custom domain
+
+After the generated `workers.dev` deployment is verified, attach:
+
+```text
+mobiletyrerunner.com
+```
+
+as a Cloudflare Worker Custom Domain. Add `www.mobiletyrerunner.com` separately if required, normally redirecting it to the apex domain.
+
+## Local development
+
+Install Wrangler and build the static output:
+
+```bash
+npm install
+npm run dev
+```
+
+For local callback testing, copy `.env.example` to `.dev.vars` and add development credentials. Never commit real credentials.
+
+## Google Ads / consent
+
+The site retains the existing Google Tag Manager container and Consent Mode behavior. The callback form pushes the `callback_request` event and user-provided data into `dataLayer` after a successful submission.
 
 ## Before launch
 
-1. **Privacy policy:** fill in the company number, registered address and contact email. The old site's policy was copied from a different company ("JK Tyres Ltd"), so it has been rewritten.
-2. **Confirm the town lists** on each county page. They're the main towns in each county. Remove any the business won't realistically reach.
-3. **Reviews:** there are none on the site yet. Only add genuine Google reviews, never made-up ones.
-4. **Callback emails:** create a free Resend account, verify the domain, then put these in the server's `.env` file (see `.env.example`):
-   - `RESEND_API_KEY`
-   - `MAIL_FROM`, e.g. `Mobile Tyre Runner <leads@mobiletyrerunner.com>`
-   - `NOTIFY_EMAIL`, the inbox that receives callback requests
+- Complete the privacy-policy company/address/email placeholders.
+- Confirm service-area town lists.
+- Add only genuine reviews.
+- Verify the Resend domain and callback secrets.
+- Test the site, callback form, `robots.txt`, and `sitemap.xml` on the final domain.
 
-## Google Ads tracking
+## Legacy self-host files
 
-- The site loads the existing Tag Manager container `GTM-NR4KJX53`, so the current "Click To Call" and "WhatsApp Click" conversions keep working. They fire on `tel:` and `wa.me` links, and every call and WhatsApp button still uses those.
-- Google Consent Mode v2 is built in. Tracking is off by default and only turns on once the visitor clicks Accept on the cookie banner, as UK law requires.
-- **New callback conversion (for enhanced conversions):** when someone submits the form, the site sends a `callback_request` event to Google, along with a `user_data` object. That object holds the phone number (in +44 format), the email if given, first and last name, postcode and country. To use it:
-  1. In Google Ads, create a new "Submit lead form" conversion action and note its conversion ID and label.
-  2. In Tag Manager, add a Data Layer Variable called `user_data`.
-  3. Add a "User-Provided Data" variable. Choose "Code", then select that `user_data` variable.
-  4. Add a Google Ads Conversion Tracking tag with "Include user-provided data from your website" turned on, using the User-Provided Data variable from step 3.
-  5. Set that tag to trigger on the Custom Event `callback_request`.
-  6. Publish the container.
+`Dockerfile`, `docker-compose.yml`, and `server.js` remain only as a fallback/local reference. They are **not** used by the production Cloudflare deployment.
 
-## Self-hosting (Docker behind Traefik)
-
-The site runs as one small container. `server.js` is a Node server with no dependencies. It serves the pages with clean URLs, handles `POST /api/callback`, answers `/healthz`, and never serves source files.
-
-```bash
-git clone <repo-url> mobiletyrerunner && cd mobiletyrerunner
-cp .env.example .env          # fill in the Resend values
-# edit the CHANGE lines in docker-compose.yml to match your Traefik setup
-docker compose up -d --build
-```
-
-- **Updating the site:** run `git pull && docker compose up -d --build`.
-- **The container:** listens on port 8080. Traefik routes both `mobiletyrerunner.com` and `www.mobiletyrerunner.com` to it, and redirects www to the plain domain.
-- **Rate limiting:** callback requests are limited to 5 per hour per visitor IP. The IP is read from the `CF-Connecting-IP` header when the request comes through the Cloudflare proxy.
-- **Outbound access:** the server needs outbound HTTPS to `api.resend.com` for callback emails.
-- **Cloudflare DNS:** create A records for `@` and `www` pointing at the public IP, with the proxy (orange cloud) switched on. That hides the home IP address and caches the images. Set SSL/TLS mode to **Full (strict)** if Traefik has a valid certificate.
-- **Going live:** keep the old Hostinger site up until DNS has switched over. Then submit `https://mobiletyrerunner.com/sitemap.xml` in Google Search Console.
-
-`vercel.json` and `.vercelignore` are only used if the site is ever moved to Vercel. The self-hosted setup ignores them.
+Kubernetes deployment manifests and the Kubernetes GitHub Actions workflow have been removed.
