@@ -31,7 +31,7 @@ const services = [
     img: 'roadside-tyre-change.jpg',
     alt: 'Mobile Tyre Runner van parked beside a car having a tyre changed on a residential road',
     title: '24 Hour Roadside Tyre Fitting | Mobile Tyre Runner',
-    desc: 'Emergency roadside tyre change, supply and fitting across Nottinghamshire, Leicestershire, Derbyshire and Lincolnshire. 24/7, we aim to reach you in 30–45 minutes.',
+    desc: 'Emergency roadside tyre change, supply and fitting across Nottinghamshire and Lincolnshire. 24/7, we aim to reach you in 30–45 minutes.',
     h1: 'Roadside tyre change, supply & fitting',
     intro: 'A flat or blown tyre never happens at a good time. Call us and we’ll bring the right tyre to wherever you’re stuck, fit it on the spot and get you moving again, day or night.',
     what: [
@@ -93,7 +93,7 @@ const services = [
     img: 'home-driveway-kia.jpg',
     alt: 'Mobile Tyre Runner van on a home driveway next to a red Kia having its tyre changed',
     title: 'Mobile Tyre Fitting at Home or Work | Mobile Tyre Runner',
-    desc: 'New tyres fitted on your driveway or at your workplace across Nottinghamshire, Leicestershire, Derbyshire and Lincolnshire. All brands and sizes. Call for a free quote.',
+    desc: 'New tyres fitted on your driveway or at your workplace across Nottinghamshire and Lincolnshire. All brands and sizes. Call for a free quote.',
     h1: 'Tyre fitting at home or at work',
     intro: 'Tyres worn down to the legal limit, or a warning light that won’t go away? Book us to come to your home or workplace and fit new tyres while the car is parked. No trip to the garage, no waiting around.',
     what: [
@@ -124,7 +124,7 @@ const services = [
     img: 'roadside-mercedes.jpg',
     alt: 'Wheel removed from a Mercedes at the roadside with tools on the ground',
     title: 'Locking Wheel Nut Removal, 24/7 | Mobile Tyre Runner',
-    desc: 'Lost your locking wheel nut key? Mobile locking wheel nut removal at the roadside, home or work across Nottinghamshire, Leicestershire, Derbyshire and Lincolnshire.',
+    desc: 'Lost your locking wheel nut key? Mobile locking wheel nut removal at the roadside, home or work across Nottinghamshire and Lincolnshire.',
     h1: 'Locking wheel nut removal',
     intro: 'A flat tyre is bad enough. Finding the locking wheel nut key is missing, or the nut is damaged, means the wheel won’t come off at all. We can remove locking wheel nuts where the car is, then change or repair the tyre on the same visit.',
     what: [
@@ -157,20 +157,6 @@ const areas = [
     img: 'van-and-citroen.jpg', alt: 'Mobile Tyre Runner van next to a car on a trolley jack in a car park in Nottingham',
   },
   {
-    slug: 'leicestershire', name: 'Leicestershire', town: 'Leicester',
-    towns: ['Leicester', 'Loughborough', 'Hinckley', 'Coalville', 'Melton Mowbray', 'Market Harborough', 'Wigston', 'Oadby', 'Ashby-de-la-Zouch', 'Lutterworth', 'Shepshed'],
-    roads: 'the M1 (junctions 20–24), the M69, the A6, A46, A47 and A50',
-    blurb: 'Leicester, Loughborough, Hinckley, Coalville, Melton Mowbray and beyond.',
-    img: 'car-park-tesla.jpg', alt: 'Mobile Tyre Runner van with hi-vis chevrons parked beside a Tesla',
-  },
-  {
-    slug: 'derbyshire', name: 'Derbyshire', town: 'Derby',
-    towns: ['Derby', 'Chesterfield', 'Ilkeston', 'Long Eaton', 'Heanor', 'Ripley', 'Belper', 'Alfreton', 'Swadlincote', 'Matlock'],
-    roads: 'the M1 (junctions 24–30), the A38, A50, A52, A61 and A6',
-    blurb: 'Derby, Chesterfield, Ilkeston, Long Eaton, Belper, Ripley and more.',
-    img: 'night-call-out.jpg', alt: 'Mobile Tyre Runner van with headlights on at an evening call-out next to a Land Rover',
-  },
-  {
     slug: 'lincolnshire', name: 'Lincolnshire', town: 'Lincoln',
     towns: ['Lincoln', 'Grantham', 'Sleaford', 'Gainsborough', 'Boston', 'Spalding', 'Stamford', 'Market Rasen', 'Louth'],
     roads: 'the A1, A15, A17, A46, A52 and A57',
@@ -183,7 +169,7 @@ const homeFaqs = [
   ['How quickly can you get to me?', 'We aim to be with you within 30–45 minutes. When you call, we’ll give you an honest ETA based on where you are and where our van is.'],
   ['Are you really open 24 hours?', 'Yes. Our helpline is open 24 hours a day, 7 days a week, including weekends and bank holidays.'],
   ['How much does it cost?', 'It depends on your tyre size, the brand you want and the job. Call or WhatsApp us for a free, no-obligation quote before we set off.'],
-  ['What areas do you cover?', 'Nottinghamshire, Leicestershire, Derbyshire and Lincolnshire. If you found us on Google, we cover your area.'],
+  ['What areas do you cover?', 'Nottinghamshire and Lincolnshire. Not sure if we cover your location? Call us to check.'],
   ['How can I pay?', 'We accept card payments, including Visa, Mastercard and Maestro, when the job is done.'],
   ['What information do you need from me?', 'Your location, your car make and model, and your tyre size if you can find it (it’s on the tyre sidewall, e.g. 205/55 R16). A photo sent on WhatsApp is perfect.'],
 ];
@@ -198,7 +184,7 @@ const business = {
   telephone: '+447923141938',
   image: SITE + '/images/van-driveway-home.jpg',
   logo: SITE + '/images/logo.png',
-  description: '24 hour mobile tyre fitting, roadside tyre change and puncture repair across Nottinghamshire, Leicestershire, Derbyshire and Lincolnshire.',
+  description: '24 hour mobile tyre fitting, roadside tyre change and puncture repair across Nottinghamshire and Lincolnshire.',
   openingHoursSpecification: [{
     '@type': 'OpeningHoursSpecification',
     dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
@@ -425,7 +411,7 @@ function writePage(rel, html) {
 writePage('index.html',
   head({
     title: '24 Hour Mobile Tyre Fitting & Repair | Mobile Tyre Runner',
-    desc: '24/7 mobile tyre fitting, roadside tyre change and puncture repair across Nottinghamshire, Leicestershire, Derbyshire and Lincolnshire. We aim to reach you in 30–45 minutes. Call 07923 141938.',
+    desc: '24/7 mobile tyre fitting, roadside tyre change and puncture repair across Nottinghamshire and Lincolnshire. We aim to reach you in 30–45 minutes. Call 07923 141938.',
     url: '/',
     schema: [faqSchema(homeFaqs), { '@type': 'WebSite', name: 'Mobile Tyre Runner', url: SITE + '/' }],
   }) + header('home') + `
@@ -451,7 +437,7 @@ writePage('index.html',
     <ul>
       <li><div><strong>24/7</strong>Open every day and night</div></li>
       <li><div><strong>30–45 min</strong>Typical arrival time</div></li>
-      <li><div><strong>4 counties</strong>Notts, Leics, Derbys, Lincs</div></li>
+      <li><div><strong>2 counties</strong>Notts &amp; Lincs</div></li>
       <li><div><strong>Card</strong>Card payments accepted</div></li>
     </ul>
   </div>
@@ -489,8 +475,8 @@ writePage('index.html',
   <div class="container">
     <div class="section-head">
       <p class="kicker">Areas we cover</p>
-      <h2>Across the East Midlands and Lincolnshire</h2>
-      <p class="lead">We aim to be with you in 30–45 minutes. If you found us on Google, we cover your area.</p>
+      <h2>Across Nottinghamshire and Lincolnshire</h2>
+      <p class="lead">We aim to be with you in 30–45 minutes. Not sure if we cover your location? Call us to check.</p>
     </div>
     <div class="grid grid-4" style="--x:0">${areaCards()}
     </div>
@@ -582,7 +568,7 @@ for (const s of services) {
       <ul class="checklist">
         ${s.what.map(w => `<li>${tick} <span>${w}</span></li>`).join('\n        ')}
       </ul>
-      <p>Covering Nottinghamshire, Leicestershire, Derbyshire and Lincolnshire, 24 hours a day. We aim to be with you in 30–45 minutes.</p>
+      <p>Covering Nottinghamshire and Lincolnshire, 24 hours a day. We aim to be with you in 30–45 minutes.</p>
       <div class="btn-row">${callBtn()}</div>
     </div>
     <div class="photo"><img src="/images/${s.extraImg}" alt="${s.extraAlt}" width="800" height="600" loading="lazy"></div>
