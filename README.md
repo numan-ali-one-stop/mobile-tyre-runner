@@ -1,8 +1,9 @@
 # Mobile Tyre Runner website
 
-Production hosting is **Cloudflare Workers + Static Assets**.
+Live domain: **https://mobiletyrerunner.com**
+Production hosting: **Vercel** (static site + Node serverless functions).
 
-The site is plain HTML/CSS/JS. Cloudflare serves the static pages and images globally, while `src/worker.js` handles `/api/callback` and `/healthz`.
+The site is plain HTML/CSS/JS. Vercel serves the static pages from `dist/` and runs the functions in `api/`.
 
 ## Site content
 
@@ -15,95 +16,65 @@ The site is plain HTML/CSS/JS. Cloudflare serves the static pages and images glo
 | `privacy-policy.html` | Privacy and cookie policy |
 | `thank-you.html`, `404.html` | Utility pages |
 | `_build/generate.js` | Generates the HTML pages |
-| `src/worker.js` | Cloudflare API Worker |
-| `scripts/build-cloudflare.js` | Builds deployable static assets into `dist/` |
-| `wrangler.jsonc` | Cloudflare Worker/static-assets configuration |
+| `api/callback.js` | `POST /api/callback` – emails callback requests via Resend |
+| `api/healthz.js` | `GET /healthz` – uptime check (returns `ok`) |
+| `scripts/build-cloudflare.js` | Copies only the public files into `dist/` (used by Vercel and Cloudflare) |
+| `vercel.json` | Vercel build, clean URLs, headers, www → apex redirect |
 
 **Edit `_build/generate.js`, not generated HTML, when changing generated page content.**
 
-## Cloudflare deployment
+## Deploying on Vercel
 
-Cloudflare Git integration should use:
+1. **Import the repo** – Vercel → *Add New… → Project* → import
+   `numan-ali-one-stop/mobile-tyre-runner`.
+   Leave Framework Preset as **Other**; build settings come from `vercel.json`:
+   - Install: none (no dependencies)
+   - Build: `node scripts/build-cloudflare.js`
+   - Output directory: `dist`
+2. **Environment variables** – *Project → Settings → Environment Variables* (Production + Preview):
 
-```text
-Build command:   npm run build
-Deploy command:  npx wrangler deploy
-Preview command: npx wrangler dev
-Root directory:  /
-```
+   | Name | Example |
+   |---|---|
+   | `RESEND_API_KEY` | `re_xxxxxxxxx` |
+   | `MAIL_FROM` | `Mobile Tyre Runner <leads@mobiletyrerunner.com>` |
+   | `NOTIFY_EMAIL` | address(es) that receive callback requests, comma-separated |
 
-`wrangler.jsonc` configures:
+   Redeploy after adding them.
+3. **Custom domain** – *Project → Settings → Domains*: add `mobiletyrerunner.com`
+   and `www.mobiletyrerunner.com` (set www to redirect to the apex; `vercel.json`
+   also enforces this).
+4. **DNS** – at your domain registrar (or move nameservers to Vercel):
 
-- `dist/` as the static asset directory;
-- clean extensionless HTML URLs with trailing slashes removed;
-- `404.html` as the custom 404 page;
-- `/api/*` and `/healthz` to execute the Worker first.
+   | Type | Name | Value |
+   |---|---|---|
+   | `A` | `@` | `76.76.21.21` |
+   | `CNAME` | `www` | `cname.vercel-dns.com` |
 
-Cloudflare Static Assets serves the rest directly from the edge.
+   Use the exact values Vercel shows on the Domains page if they differ. Remove any
+   old `A`/`AAAA`/`CNAME` records for `@` and `www` that point elsewhere. HTTPS is
+   issued automatically once DNS resolves.
+5. **Resend** – verify `mobiletyrerunner.com` as a sending domain in Resend
+   (add the DNS records it gives you) or callback emails will fail.
 
-## Required Worker secrets
+Every push to `main` deploys to production; other branches get preview URLs.
 
-In Cloudflare:
-
-```text
-Workers & Pages
-→ mobile-tyre-runner
-→ Settings
-→ Variables and Secrets
-```
-
-Add these as **Secret** values:
-
-```text
-RESEND_API_KEY
-MAIL_FROM
-NOTIFY_EMAIL
-```
-
-Example `MAIL_FROM`:
-
-```text
-Mobile Tyre Runner <leads@mobiletyrerunner.com>
-```
-
-The Resend sending domain must be verified before callback emails will work.
-
-## Health check
-
-After deployment:
+### Check after going live
 
 ```bash
-curl https://<worker-host>/healthz
+curl https://mobiletyrerunner.com/healthz   # → ok
 ```
 
-Expected:
-
-```text
-ok
-```
-
-Then submit the callback form and verify the notification email arrives.
-
-## Custom domain
-
-After the generated `workers.dev` deployment is verified, attach:
-
-```text
-mobiletyrerunner.com
-```
-
-as a Cloudflare Worker Custom Domain. Add `www.mobiletyrerunner.com` separately if required, normally redirecting it to the apex domain.
+Then submit the callback form on `/contact` and confirm the email arrives. Also
+check `https://mobiletyrerunner.com/robots.txt` and `/sitemap.xml`.
 
 ## Local development
 
-Install Wrangler and build the static output:
-
 ```bash
-npm install
-npm run dev
+npm i -g vercel
+vercel dev
 ```
 
-For local callback testing, copy `.env.example` to `.dev.vars` and add development credentials. Never commit real credentials.
+Create `.env.local` from `.env.example` for local callback testing. Never commit real credentials.
 
 ## Google Ads / consent
 
@@ -114,11 +85,10 @@ The site retains the existing Google Tag Manager container and Consent Mode beha
 - Complete the privacy-policy company/address/email placeholders.
 - Confirm service-area town lists.
 - Add only genuine reviews.
-- Verify the Resend domain and callback secrets.
+- Verify the Resend domain and set the environment variables.
 - Test the site, callback form, `robots.txt`, and `sitemap.xml` on the final domain.
 
-## Legacy self-host files
+## Alternative hosting (not used in production)
 
-`Dockerfile`, `docker-compose.yml`, and `server.js` remain only as a fallback/local reference. They are **not** used by the production Cloudflare deployment.
-
-Kubernetes deployment manifests and the Kubernetes GitHub Actions workflow have been removed.
+- **Cloudflare Workers**: `wrangler.jsonc` + `src/worker.js` (`npm run deploy`).
+- **Self-host**: `Dockerfile`, `docker-compose.yml`, `server.js`.
