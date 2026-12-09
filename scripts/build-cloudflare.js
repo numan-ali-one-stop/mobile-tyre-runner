@@ -18,6 +18,7 @@ for (const name of [
   "favicon.svg",
   "apple-touch-icon.png",
   "robots.txt",
+  "llms.txt",
   "sitemap.xml",
 ]) {
   fs.copyFileSync(path.join(root, name), path.join(dist, name));

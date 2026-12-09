@@ -80,9 +80,19 @@ Create `.env.local` from `.env.example` for local callback testing. Never commit
 
 The site retains the existing Google Tag Manager container and Consent Mode behavior. The callback form pushes the `callback_request` event and user-provided data into `dataLayer` after a successful submission.
 
+`script.js` also pushes `phone_click` and `whatsapp_click` events (with `click_location` and `page_path`) on every `tel:` and WhatsApp link click. Create Custom Event triggers with these names in GTM and attach the Google Ads conversion tags.
+
+## SEO
+
+- Company details (Companies House number, registered office, geo) live in `COMPANY` at the top of `_build/generate.js`. They feed the schema, the footer, the privacy policy, the About page, the Terms page and `llms.txt`.
+- Town pages are in the `towns` array. Add a town there (with unique copy) and it gets a page, sitemap entry, nav/footer links and schema.
+- Bump `UPDATED` when content changes (sitemap `<lastmod>` and `dateModified`).
+- `llms.txt` is generated and copied to `dist/`.
+- See [docs/SEO-ROADMAP.md](docs/SEO-ROADMAP.md) for the plan.
+
 ## Before launch
 
-- Complete the privacy-policy company/address/email placeholders.
+- Privacy policy uses the Companies House details; add a public email if the owner wants one shown.
 - Confirm service-area town lists.
 - Add only genuine reviews.
 - Verify the Resend domain and set the environment variables.

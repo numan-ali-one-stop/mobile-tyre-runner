@@ -9,10 +9,40 @@ const PHONE = '07923 141938';
 const TEL = 'tel:07923141938';
 const WA = 'https://wa.me/447923141938?text=' + encodeURIComponent('Hi, I need a mobile tyre fitter. My location is: ');
 const GTM = 'GTM-NR4KJX53';
+const UPDATED = '2026-12-09'; // sitemap <lastmod>; bump when page content changes
+
+// Public company details (Companies House, company no. 16153839).
+const COMPANY = {
+  legalName: 'Mobile Tyre Runner Ltd',
+  number: '16153839',
+  founded: '2024-12-27',
+  street: '93 Vale Crescent South',
+  locality: 'Nottingham',
+  region: 'Nottinghamshire',
+  postcode: 'NG8 3PQ',
+  lat: 52.9603,
+  lng: -1.1872,
+};
+const ADDRESS_TEXT = `${COMPANY.street}, ${COMPANY.locality}, ${COMPANY.postcode}`;
+
+// Real pixel sizes of every image, so width/height attributes match the files (no layout shift).
+const IMG = {
+  'car-park-tesla.jpg': [768, 1024],
+  'home-driveway-kia.jpg': [768, 1024],
+  'kerbside-wheel-off.jpg': [768, 1024],
+  'night-call-out.jpg': [800, 600],
+  'roadside-mercedes.jpg': [768, 1024],
+  'roadside-tyre-change.jpg': [800, 600],
+  'van-and-citroen.jpg': [1024, 931],
+  'van-driveway-home.jpg': [800, 600],
+  'workplace-car-park-bmw.jpg': [600, 800],
+};
+const dims = f => `width="${IMG[f][0]}" height="${IMG[f][1]}"`;
 
 const icon = {
   phone: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>',
   wa: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg>',
+  waLogo: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.59-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.42.25-.69.25-1.29.18-1.41-.08-.13-.28-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41z"/></svg>',
   tick: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
   menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
 };
@@ -62,7 +92,7 @@ const services = [
     img: 'kerbside-wheel-off.jpg',
     alt: 'Car jacked up at the kerb with its wheel removed for a puncture repair, Mobile Tyre Runner van behind',
     title: 'Mobile Puncture Repair, 24/7 | Mobile Tyre Runner',
-    desc: 'Mobile puncture repair at the roadside, at home or at work across the East Midlands and Lincolnshire. Honest advice on repair vs replace. Call for a free quote.',
+    desc: 'Mobile puncture repair at the roadside, at home or at work across Nottinghamshire and Lincolnshire. Repairs to British Standard BS AU 159. Call for a free quote.',
     h1: 'Mobile puncture repair',
     intro: 'Slow puncture, nail in the tread, tyre going down overnight? We’ll come to you, check the damage and repair it properly if it’s safe to do so. No need to drive on a flat to a garage.',
     what: [
@@ -165,6 +195,148 @@ const areas = [
   },
 ];
 
+// Town landing pages. Each has its own local copy, roads, neighbourhoods and FAQs (not templated doorway pages).
+const towns = [
+  {
+    slug: 'nottingham', name: 'Nottingham', county: 'nottinghamshire', postcodes: 'NG1–NG9 and NG11',
+    img: 'van-and-citroen.jpg', alt: 'Mobile Tyre Runner van beside a car on a trolley jack in a Nottingham car park',
+    desc: '24 hour mobile tyre fitting and puncture repair in Nottingham. Roadside, home or work across NG1–NG9 and NG11. Call 07923 141938 for a free quote.',
+    lead: 'Flat tyre on the ring road, a nail in your tyre on the driveway, or a blowout outside work? Our Nottingham-based van comes to you, day or night.',
+    intro: [
+      'Mobile Tyre Runner is a Nottingham company, registered in the city, so Nottingham is our home patch. We cover the whole city, from the centre and Lenton out to Clifton, Bulwell, Wollaton and Mapperley, plus the suburbs just over the boundary.',
+      'Most Nottingham call-outs are punctures picked up on the way to work, tyres damaged on city kerbs and potholes, and cars stuck in residential streets or office car parks with a flat. We bring the tyre and the tools, fit it where the car is, and you pay by card when the job is done.',
+    ],
+    places: ['City Centre', 'Lenton', 'Radford', 'Hyson Green', 'Sherwood', 'Mapperley', 'St Ann’s', 'Sneinton', 'The Meadows', 'Clifton', 'Wollaton', 'Bilborough', 'Aspley', 'Bulwell', 'Basford', 'Bestwood'],
+    roads: 'the A6514 ring road, the A52, A60, A610, A611 and A453, and M1 junctions 24–26',
+    faqs: [
+      ['Can you fit a tyre in a Nottingham city-centre car park?', 'Usually, yes. Tell us which car park and which level the car is on. Some multi-storeys have height barriers, so we check access before we set off and, if the van can’t get in, we agree a safe place to do the job.'],
+      ['Do you cover the ring road and the A52 near the QMC?', 'Yes. If you’re stuck on the A6514 ring road or the A52 near the Queen’s Medical Centre, pull in somewhere safe, put your hazards on and tell us the nearest junction or landmark.'],
+    ],
+    near: ['west-bridgford', 'mansfield', 'newark'],
+  },
+  {
+    slug: 'west-bridgford', name: 'West Bridgford', county: 'nottinghamshire', postcodes: 'NG2, NG11 and NG12',
+    img: 'van-driveway-home.jpg', alt: 'Mobile Tyre Runner van on a home driveway in West Bridgford next to a red hatchback',
+    desc: 'Mobile tyre fitting in West Bridgford, Edwalton, Gamston and Ruddington. New tyres and puncture repair on your driveway or at work, 24/7. Call 07923 141938.',
+    lead: 'Need new tyres or a puncture repaired in West Bridgford? We fit them on your driveway or outside work, so you don’t lose half a day at a garage.',
+    intro: [
+      'West Bridgford sits just south of the Trent, a few minutes from our Nottingham base. We cover the whole of Rushcliffe’s northern edge, from Lady Bay and Trent Bridge out to Edwalton, Gamston, Compton Acres and Ruddington.',
+      'A lot of our West Bridgford work is booked fitting at home: tyres worn close to the legal limit, a slow puncture that keeps going down, or a set of four before winter. We fit them on the drive or at the kerb, take the old tyres away and set the pressures before we leave.',
+    ],
+    places: ['Lady Bay', 'Trent Bridge', 'Gamston', 'Edwalton', 'Compton Acres', 'Wilford', 'Ruddington', 'Tollerton', 'Radcliffe-on-Trent', 'Cotgrave'],
+    roads: 'the A52, the A60 Loughborough Road, the A6011 Radcliffe Road and the A606 Melton Road',
+    faqs: [
+      ['My car is parked on the street, not a driveway. Is that OK?', 'Yes, as long as it’s parked legally on firm, level ground with a little room around the wheel we’re working on. Tell us the street and we’ll let you know if we see any problem.'],
+      ['Can you fit tyres while I’m at work in West Bridgford?', 'Yes. Let us know where the car is parked and how to get the keys (and the locking wheel nut key, if you have one), and we’ll fit the tyres while you work.'],
+    ],
+    near: ['nottingham', 'newark', 'grantham'],
+  },
+  {
+    slug: 'mansfield', name: 'Mansfield', county: 'nottinghamshire', postcodes: 'NG17, NG18, NG19 and NG20',
+    img: 'night-call-out.jpg', alt: 'Evening tyre call-out in Mansfield with the van’s headlights on beside a 4x4',
+    desc: '24/7 mobile tyre fitting and puncture repair in Mansfield, Sutton-in-Ashfield, Kirkby and Mansfield Woodhouse. We come to you. Call 07923 141938.',
+    lead: 'Flat tyre in Mansfield, Sutton or Kirkby? We come to the roadside, your home or your work, 24 hours a day.',
+    intro: [
+      'We cover Mansfield and the whole Ashfield area, including Sutton-in-Ashfield, Kirkby-in-Ashfield and Mansfield Woodhouse, out to Rainworth, Clipstone and Warsop.',
+      'Mansfield gets a lot of through traffic between the M1 and the A1, so as well as driveway and workplace fittings we get plenty of calls from drivers with a flat on the A38, A617 or A60. Tell us where you are and we’ll give you an honest arrival time before we set off.',
+    ],
+    places: ['Mansfield Woodhouse', 'Forest Town', 'Ladybrook', 'Oak Tree', 'Pleasley', 'Rainworth', 'Clipstone', 'Warsop', 'Sutton-in-Ashfield', 'Kirkby-in-Ashfield', 'Huthwaite', 'Blidworth'],
+    roads: 'the A38 to M1 junction 28, the A60, A617, A611, A6009 and A6191',
+    faqs: [
+      ['Do you cover M1 junction 28 and the A38?', 'Yes. If you have a flat on the A38 between Mansfield and the M1, get to a safe place away from the traffic and tell us the nearest junction or landmark. On the motorway itself, wait behind the barrier.'],
+      ['Do you cover Sutton-in-Ashfield and Kirkby?', 'Yes. Sutton-in-Ashfield, Kirkby-in-Ashfield, Huthwaite and the villages around them are all part of our Mansfield area.'],
+    ],
+    near: ['nottingham', 'worksop', 'newark'],
+  },
+  {
+    slug: 'newark', name: 'Newark-on-Trent', short: 'Newark', county: 'nottinghamshire', postcodes: 'NG22, NG23 and NG24',
+    img: 'roadside-tyre-change.jpg', alt: 'Roadside tyre change near Newark with the Mobile Tyre Runner van parked alongside',
+    desc: '24 hour mobile tyre fitting in Newark-on-Trent, including the A1 and A46. Roadside tyre change, puncture repair and fitting at home. Call 07923 141938.',
+    lead: 'Blowout on the A1 or A46 near Newark? A puncture on the driveway in Balderton? We come to you, 24 hours a day.',
+    intro: [
+      'Newark sits where the A1 meets the A46 and the A17, so a big share of our Newark work is roadside: drivers with a flat or a blowout who have pulled off one of those roads and need a new tyre fitted where they are.',
+      'We also fit tyres at home and at work across Newark, Balderton, Fernwood and Coddington, and out to Southwell, Collingham and the villages along the Trent.',
+    ],
+    places: ['Balderton', 'Fernwood', 'Coddington', 'Farndon', 'Winthorpe', 'Collingham', 'North Muskham', 'Southwell', 'Ollerton', 'Bingham'],
+    roads: 'the A1, A46, A17, A616 and A617',
+    faqs: [
+      ['I’ve got a flat on the A1 near Newark. What should I do?', 'Leave the carriageway at the next safe place if you can. If you can’t, stop as far left as possible, put your hazards on, get out on the side away from traffic and wait behind the barrier. Then call us with the direction you were travelling and the nearest junction.'],
+      ['Do you come out to Southwell and the villages?', 'Yes. Southwell, Collingham, the Muskhams and the villages around Newark are all covered. Tell us the postcode and we’ll give you an arrival time.'],
+    ],
+    near: ['nottingham', 'grantham', 'lincoln'],
+  },
+  {
+    slug: 'worksop', name: 'Worksop', county: 'nottinghamshire', postcodes: 'S80 and S81',
+    img: 'car-park-tesla.jpg', alt: 'Mobile Tyre Runner van in a retail car park in Worksop next to a customer’s car',
+    desc: 'Mobile tyre fitting and puncture repair in Worksop, Retford, Carlton in Lindrick and Bassetlaw. 24/7, roadside, home or work. Call 07923 141938.',
+    lead: 'Flat tyre in Worksop or anywhere in Bassetlaw? We bring the tyre to you and fit it on the spot, 24 hours a day.',
+    intro: [
+      'We cover Worksop and the north of Nottinghamshire, including Gateford, Manton, Shireoaks, Carlton in Lindrick and Langold, and across to Retford.',
+      'Worksop’s roads link the A1 with Sheffield and the M1, so we help drivers stuck on the A57 and the A60 as well as people who need new tyres fitted at home or in a work car park.',
+    ],
+    places: ['Gateford', 'Manton', 'Rhodesia', 'Shireoaks', 'Carlton in Lindrick', 'Langold', 'Worksop town centre', 'Clumber Park', 'Retford', 'Blyth'],
+    roads: 'the A57, A60, A619 and A620, and the A1 where it meets the A57',
+    faqs: [
+      ['Do you cover Retford as well as Worksop?', 'Yes. Retford and the villages between Retford and Worksop are covered, as is the rest of Bassetlaw.'],
+      ['Can you come to Clumber Park or a country lane?', 'Yes, if there is somewhere safe and reasonably level to work. Tell us the car park, lane or what3words location and we’ll find you.'],
+    ],
+    near: ['mansfield', 'newark', 'lincoln'],
+  },
+  {
+    slug: 'lincoln', name: 'Lincoln', county: 'lincolnshire', postcodes: 'LN1–LN6',
+    img: 'workplace-car-park-bmw.jpg', alt: 'Car on a trolley jack in an office car park in Lincoln having a tyre fitted',
+    desc: '24 hour mobile tyre fitting and puncture repair in Lincoln, North Hykeham and Bracebridge Heath. Roadside, home or work. Call 07923 141938 for a free quote.',
+    lead: 'Flat tyre in Lincoln, North Hykeham or on the bypass? We come to you at the roadside, at home or at work, day or night.',
+    intro: [
+      'We cover Lincoln and the villages around it, from uphill near the cathedral and the Bailgate down to Boultham, Birchwood, North Hykeham and Bracebridge Heath.',
+      'Lincoln is further from our Nottingham base than our Nottinghamshire towns, so when you call we’ll tell you honestly how long we’ll be. Once we’re with you, we fit or repair the tyre where the car is and you pay by card when it’s done.',
+    ],
+    places: ['Uphill and the Bailgate', 'Birchwood', 'Boultham', 'Ermine', 'North Hykeham', 'Bracebridge Heath', 'Waddington', 'Nettleham', 'Skellingthorpe', 'Saxilby', 'Washingborough', 'Cherry Willingham'],
+    roads: 'the A46 Lincoln bypass, the Lincoln Eastern Bypass (A15), and the A57 and A158',
+    faqs: [
+      ['Can you get to me uphill near the cathedral?', 'Yes. Streets around the cathedral and the Bailgate are narrow and parking is tight, so tell us exactly where the car is and we’ll find a safe spot to work.'],
+      ['How long will it take you to reach Lincoln?', 'It depends on where our van is when you call. We’ll give you an honest arrival time on the phone before we set off, so you can decide.'],
+    ],
+    near: ['grantham', 'newark', 'boston'],
+  },
+  {
+    slug: 'grantham', name: 'Grantham', county: 'lincolnshire', postcodes: 'NG31, NG32 and NG33',
+    img: 'roadside-mercedes.jpg', alt: 'Mercedes on a trolley jack at the roadside near Grantham with a wheel removed',
+    desc: 'Mobile tyre fitting in Grantham and on the A1, including Great Gonerby and Barrowby. 24/7 roadside tyre change and puncture repair. Call 07923 141938.',
+    lead: 'Flat tyre on the A1 near Grantham, or a puncture on the driveway? We come to you with the tyre and the tools, 24 hours a day.',
+    intro: [
+      'Grantham is one of the busiest stretches of the A1, and many of our Grantham calls are drivers who have pulled off with a flat or a blowout and need a new tyre fitted to get going again.',
+      'We also fit tyres at home and at work across Grantham, from Harrowby and Earlesfield to Great Gonerby, Barrowby and Manthorpe, and out to the villages around the town.',
+    ],
+    places: ['Harrowby', 'Earlesfield', 'Great Gonerby', 'Barrowby', 'Manthorpe', 'Londonthorpe', 'Belton', 'Ancaster', 'Colsterworth', 'Bottesford'],
+    roads: 'the A1, A52 and A607',
+    faqs: [
+      ['I’m on the A1 near Grantham with a blowout. What should I do?', 'Get off the carriageway at the next safe place if you can. If not, stop as far left as possible, switch on your hazards, leave the car on the side away from traffic and wait behind the barrier. Call us with your direction of travel and the nearest junction.'],
+      ['Do you supply tyres for vans and 4x4s in Grantham?', 'We fit tyres for most cars, 4x4s and light vans. Give us the tyre size from the sidewall when you call and we’ll confirm we can supply it.'],
+    ],
+    near: ['newark', 'lincoln', 'boston'],
+  },
+  {
+    slug: 'boston', name: 'Boston', county: 'lincolnshire', postcodes: 'PE20, PE21 and PE22',
+    img: 'kerbside-wheel-off.jpg', alt: 'Car at the kerb in Boston with its wheel removed for a tyre repair',
+    desc: 'Mobile tyre fitting and puncture repair in Boston, Lincolnshire, including Kirton, Fishtoft and Wyberton. Roadside, home or farm. Call 07923 141938.',
+    lead: 'Flat tyre in Boston or out in the Fens? Call us for a free quote and an honest arrival time, and we’ll fit or repair the tyre where you are.',
+    intro: [
+      'We cover Boston and the villages around it, including Kirton, Fishtoft, Wyberton, Sutterton, Swineshead and Frampton.',
+      'Boston is one of the furthest points we cover from our Nottingham base, so we’ll always tell you how long we’ll be before we set off. Many Boston jobs are booked fittings at home or at work, but we also help drivers stuck on the A16, A52 and A17.',
+    ],
+    places: ['Skirbeck', 'Fishtoft', 'Wyberton', 'Kirton', 'Frampton', 'Sutterton', 'Swineshead', 'Old Leake', 'Sibsey', 'Algarkirk'],
+    roads: 'the A16, A17, A52 and A1121',
+    faqs: [
+      ['Do you really cover Boston from Nottingham?', 'Yes. Boston is further out than most of our area, so the arrival time can be longer than in Nottinghamshire. We’ll give you an honest ETA on the phone so you can decide.'],
+      ['Can you fit tyres on a farm or business yard?', 'Yes, for cars, 4x4s and light vans, as long as there’s firm, level ground to jack the vehicle up safely. Tell us how to find you.'],
+    ],
+    near: ['lincoln', 'grantham', 'newark'],
+  },
+];
+const townBySlug = Object.fromEntries(towns.map(t => [t.slug, t]));
+const shortName = t => t.short || t.name;
+
 const homeFaqs = [
   ['How quickly can you get to me?', 'We aim to be with you within 30–45 minutes. When you call, we’ll give you an honest ETA based on where you are and where our van is.'],
   ['Are you really open 24 hours?', 'Yes. Our helpline is open 24 hours a day, 7 days a week, including weekends and bank holidays.'],
@@ -176,26 +348,72 @@ const homeFaqs = [
 
 /* ------------------------------------------------------------ fragments */
 
+const BIZ = SITE + '/#business';
+const countyPlace = a => ({ '@type': 'AdministrativeArea', name: a.name, containedInPlace: { '@type': 'Country', name: 'United Kingdom' } });
+const cityPlace = t => ({ '@type': 'City', name: t.name, containedInPlace: { '@type': 'AdministrativeArea', name: areas.find(a => a.slug === t.county).name } });
+
 const business = {
   '@type': 'AutoRepair',
-  '@id': SITE + '/#business',
-  name: 'Mobile Tyre Runner Ltd',
+  '@id': BIZ,
+  name: 'Mobile Tyre Runner',
+  legalName: COMPANY.legalName,
+  alternateName: 'Mobile Tyre Runner Ltd',
   url: SITE + '/',
   telephone: '+447923141938',
-  image: SITE + '/images/van-driveway-home.jpg',
-  logo: SITE + '/images/logo.png',
-  description: '24 hour mobile tyre fitting, roadside tyre change and puncture repair across Nottinghamshire and Lincolnshire.',
+  image: [SITE + '/images/van-driveway-home.jpg', SITE + '/images/roadside-tyre-change.jpg', SITE + '/images/car-park-tesla.jpg'],
+  logo: { '@type': 'ImageObject', url: SITE + '/images/logo.png', width: 241, height: 158 },
+  description: '24 hour mobile tyre fitting, roadside tyre change, puncture repair and locking wheel nut removal across Nottinghamshire and Lincolnshire. We come to you at the roadside, at home or at work.',
+  slogan: 'Flat tyre? We’ll come to you.',
+  foundingDate: COMPANY.founded,
+  identifier: { '@type': 'PropertyValue', propertyID: 'Companies House company number', value: COMPANY.number },
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: COMPANY.street,
+    addressLocality: COMPANY.locality,
+    addressRegion: COMPANY.region,
+    postalCode: COMPANY.postcode,
+    addressCountry: 'GB',
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: COMPANY.lat, longitude: COMPANY.lng },
+  hasMap: `https://www.google.com/maps/search/?api=1&query=${COMPANY.lat},${COMPANY.lng}`,
   openingHoursSpecification: [{
     '@type': 'OpeningHoursSpecification',
     dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
     opens: '00:00', closes: '23:59',
   }],
-  areaServed: areas.map(a => ({ '@type': 'AdministrativeArea', name: a.name })),
+  contactPoint: [{
+    '@type': 'ContactPoint', telephone: '+447923141938', contactType: 'customer service',
+    areaServed: 'GB', availableLanguage: 'English', hoursAvailable: { '@type': 'OpeningHoursSpecification', opens: '00:00', closes: '23:59' },
+  }],
+  areaServed: [...areas.map(countyPlace), ...towns.map(cityPlace)],
+  priceRange: '££',
+  currenciesAccepted: 'GBP',
   paymentAccepted: 'Credit Card, Debit Card',
+  knowsAbout: ['Mobile tyre fitting', 'Emergency roadside tyre change', 'Puncture repair to BS AU 159', 'Locking wheel nut removal', 'Run-flat tyres', 'UK tyre tread depth law'],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Mobile tyre services',
+    itemListElement: services.map(s => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.name, url: `${SITE}/services/${s.slug}` } })),
+  },
+  sameAs: ['https://about.me/mobiletyrerunner', `https://find-and-update.company-information.service.gov.uk/company/${COMPANY.number}`],
 };
 
-function head({ title, desc, url, image = 'van-driveway-home.jpg', schema = [], noindex = false }) {
+const website = {
+  '@type': 'WebSite', '@id': SITE + '/#website', name: 'Mobile Tyre Runner', url: SITE + '/',
+  inLanguage: 'en-GB', publisher: { '@id': BIZ },
+};
+
+function head({ title, desc, url, image = 'van-driveway-home.jpg', imageAlt = 'Mobile Tyre Runner van at a mobile tyre fitting job', schema = [], noindex = false, pageType = 'WebPage', crumbs = null }) {
   const canonical = SITE + url;
+  const [iw, ih] = IMG[image];
+  const page = {
+    '@type': pageType, '@id': canonical + '#webpage', url: canonical, name: title, description: desc,
+    inLanguage: 'en-GB', isPartOf: { '@id': SITE + '/#website' }, about: { '@id': BIZ },
+    primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE}/images/${image}`, width: iw, height: ih },
+    dateModified: UPDATED,
+  };
+  if (crumbs) page.breadcrumb = { '@id': canonical + '#breadcrumb' };
+  const graph = noindex ? [business] : [business, website, page, ...schema];
   return `<!DOCTYPE html>
 <html lang="en-GB">
 <head>
@@ -203,8 +421,7 @@ function head({ title, desc, url, image = 'van-driveway-home.jpg', schema = [], 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title>
 <meta name="description" content="${desc}">
-${noindex ? '<meta name="robots" content="noindex">\n' : ''}<link rel="canonical" href="${canonical}">
-<meta name="theme-color" content="#16181b">
+${noindex ? '<meta name="robots" content="noindex">\n' : `<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">\n<link rel="canonical" href="${canonical}">\n`}<meta name="theme-color" content="#16181b">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mobile Tyre Runner">
 <meta property="og:locale" content="en_GB">
@@ -212,7 +429,17 @@ ${noindex ? '<meta name="robots" content="noindex">\n' : ''}<link rel="canonical
 <meta property="og:description" content="${desc}">
 <meta property="og:url" content="${canonical}">
 <meta property="og:image" content="${SITE}/images/${image}">
+<meta property="og:image:width" content="${iw}">
+<meta property="og:image:height" content="${ih}">
+<meta property="og:image:alt" content="${imageAlt}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${title}">
+<meta name="twitter:description" content="${desc}">
+<meta name="twitter:image" content="${SITE}/images/${image}">
+<meta name="geo.region" content="GB-NTT">
+<meta name="geo.placename" content="Nottingham">
+<meta name="geo.position" content="${COMPANY.lat};${COMPANY.lng}">
+<meta name="ICBM" content="${COMPANY.lat}, ${COMPANY.lng}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -236,7 +463,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','${GTM}');</script>
 <!-- End Google Tag Manager -->
 <script type="application/ld+json">
-${JSON.stringify({ '@context': 'https://schema.org', '@graph': [business, ...schema] }, null, 1)}
+${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 1)}
 </script>
 </head>
 <body>
@@ -258,8 +485,9 @@ function header(active) {
           <div class="sub">${services.map(s => `<a href="/services/${s.slug}"${cur(s.slug)}>${s.nav}</a>`).join('')}</div>
         </li>
         <li class="has-sub"><a href="/#areas"${cur('areas')}>Areas</a>
-          <div class="sub">${areas.map(a => `<a href="/areas/${a.slug}"${cur(a.slug)}>${a.name}</a>`).join('')}</div>
+          <div class="sub">${areas.map(a => `<a href="/areas/${a.slug}"${cur(a.slug)}>${a.name}</a>`).join('')}${towns.map(t => `<a href="/areas/${t.slug}"${cur(t.slug)}>${shortName(t)}</a>`).join('')}</div>
         </li>
+        <li><a href="/about"${cur('about')}>About</a></li>
         <li><a href="/#faq">FAQ</a></li>
         <li><a href="/contact"${cur('contact')}>Request a callback</a></li>
       </ul>
@@ -274,6 +502,8 @@ function header(active) {
       ${services.map(s => `<li class="indent"><a href="/services/${s.slug}">${s.nav}</a></li>`).join('\n      ')}
       <li class="label">Areas we cover</li>
       ${areas.map(a => `<li class="indent"><a href="/areas/${a.slug}">${a.name}</a></li>`).join('\n      ')}
+      ${towns.map(t => `<li class="indent"><a href="/areas/${t.slug}">${shortName(t)}</a></li>`).join('')}
+      <li><a href="/about">About us</a></li>
       <li><a href="/#faq">FAQ</a></li>
       <li><a href="/contact">Request a callback</a></li>
     </ul>
@@ -299,24 +529,28 @@ function footer() {
       </div>
       <div>
         <h3>Areas</h3>
-        <ul>${areas.map(a => `<li><a href="/areas/${a.slug}">${a.name}</a></li>`).join('')}</ul>
+        <ul>${areas.map(a => `<li><a href="/areas/${a.slug}">${a.name}</a></li>`).join('')}${towns.map(t => `<li><a href="/areas/${t.slug}">Mobile tyres ${shortName(t)}</a></li>`).join('')}</ul>
       </div>
       <div>
         <h3>Help</h3>
         <ul>
           <li><a href="/contact">Request a callback</a></li>
+          <li><a href="/about">About us</a></li>
           <li><a href="/#faq">FAQ</a></li>
+          <li><a href="/terms">Terms &amp; conditions</a></li>
           <li><a href="/privacy-policy">Privacy policy</a></li>
           <li><a href="#" data-cookie-settings>Cookie settings</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>&copy; <span id="year">2026</span> Mobile Tyre Runner Ltd. All rights reserved.</span>
+      <span>&copy; <span id="year">2026</span> ${COMPANY.legalName}. Registered in England and Wales, company no. ${COMPANY.number}. Registered office: ${ADDRESS_TEXT}.</span>
       <span>Open 24 hours, 7 days a week</span>
     </div>
   </div>
 </footer>
+
+<a class="wa-float" href="${WA}" aria-label="Chat with us on WhatsApp">${icon.waLogo}<span class="wa-float-label">Chat with us</span></a>
 
 <div class="callbar">
   ${callBtn()}
@@ -363,6 +597,33 @@ function callbackForm({ heading = 'Can’t talk right now?', tag = 'h2', service
 </div>`;
 }
 
+// Callback form placed straight after the hero on every main page.
+const formSection = ({ service = '' } = {}) => `<section class="form-section" id="callback">
+  <div class="container">
+    ${callbackForm({ heading: 'Request a callback', service })}
+  </div>
+</section>`;
+
+// "Get a free quote" block, the last section before the footer.
+const quoteSection = ({ place = '' } = {}) => `<section class="quote-section">
+  <div class="container quote-inner">
+    <div>
+      <p class="kicker">Free quote, no obligation</p>
+      <h2>Get a free quote${place ? ` in ${place}` : ''}</h2>
+      <p class="lead">Call or WhatsApp us for a price and an honest arrival time, or <a href="#callback">request a callback</a>.</p>
+      <ul class="checklist">
+        <li>${tick} <span>Price agreed before we set off</span></li>
+        <li>${tick} <span>We aim to be with you in 30–45 minutes</span></li>
+        <li>${tick} <span>Open 24 hours, 7 days a week</span></li>
+      </ul>
+    </div>
+    <div>
+      <p class="quote-note">Stuck at the roadside right now? Calling is fastest.</p>
+      <div class="btn-row">${callBtn('btn-big')}${waBtn('btn-big')}</div>
+    </div>
+  </div>
+</section>`;
+
 const ctaBand = (line = 'Flat tyre? We’ll come to you.') => `<section class="cta-band">
   <div class="container cta-inner">
     <div>
@@ -384,12 +645,13 @@ const faqSchema = items => ({
 
 const crumbSchema = list => ({
   '@type': 'BreadcrumbList',
+  '@id': SITE + list[list.length - 1][1] + '#breadcrumb',
   itemListElement: list.map(([name, url], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + url })),
 });
 
 const serviceCards = (exclude) => services.filter(s => s.slug !== exclude).map(s => `
     <a class="service-card" href="/services/${s.slug}">
-      <div class="media"><img src="/images/${s.img}" alt="${s.alt}" width="800" height="600" loading="lazy"></div>
+      <div class="media"><img src="/images/${s.img}" alt="${s.alt}" ${dims(s.img)} loading="lazy"></div>
       <div class="body"><h3>${s.name}</h3><p>${s.short}</p><span class="more">Find out more →</span></div>
     </a>`).join('');
 
@@ -413,7 +675,8 @@ writePage('index.html',
     title: '24 Hour Mobile Tyre Fitting & Repair | Mobile Tyre Runner',
     desc: '24/7 mobile tyre fitting, roadside tyre change and puncture repair across Nottinghamshire and Lincolnshire. We aim to reach you in 30–45 minutes. Call 07923 141938.',
     url: '/',
-    schema: [faqSchema(homeFaqs), { '@type': 'WebSite', name: 'Mobile Tyre Runner', url: SITE + '/' }],
+    imageAlt: 'Mobile Tyre Runner van on a driveway beside a car having a new tyre fitted',
+    schema: [faqSchema(homeFaqs)],
   }) + header('home') + `
 <main id="main">
 <section class="hero">
@@ -432,6 +695,7 @@ writePage('index.html',
   </div>
 </section>
 <div class="chevrons" aria-hidden="true"></div>
+${formSection()}
 <section class="trust" aria-label="Why drivers call us">
   <div class="container">
     <ul>
@@ -480,6 +744,8 @@ writePage('index.html',
     </div>
     <div class="grid grid-4" style="--x:0">${areaCards()}
     </div>
+    <h3 style="margin-top:32px">Popular towns</h3>
+    <ul class="towns">${towns.map(t => `<li><a href="/areas/${t.slug}">Mobile tyre fitting ${shortName(t)}</a></li>`).join('')}</ul>
   </div>
 </section>
 
@@ -521,17 +787,17 @@ writePage('index.html',
 </section>
 
 <section class="section section-alt" id="faq">
-  <div class="container split" style="align-items:start">
-    <div>
+  <div class="container">
+    <div class="section-head">
       <p class="kicker">Questions</p>
       <h2>Frequently asked questions</h2>
-      ${faqBlock(homeFaqs)}
     </div>
-    <div id="callback">${callbackForm()}</div>
+    ${faqBlock(homeFaqs)}
   </div>
 </section>
 
 ${ctaBand()}
+${quoteSection()}
 </main>
 ` + footer());
 
@@ -540,16 +806,24 @@ for (const s of services) {
   const url = `/services/${s.slug}`;
   writePage(`services/${s.slug}.html`,
     head({
-      title: s.title, desc: s.desc, url, image: s.img,
+      title: s.title, desc: s.desc, url, image: s.img, imageAlt: s.alt, crumbs: true,
       schema: [
-        { '@type': 'Service', name: s.name, serviceType: s.name, description: s.desc, provider: { '@id': SITE + '/#business' }, areaServed: areas.map(a => a.name) },
+        {
+          '@type': 'Service', '@id': SITE + url + '#service', name: s.name, serviceType: s.nav, description: s.intro,
+          url: SITE + url, image: SITE + '/images/' + s.img,
+          provider: { '@id': BIZ }, brand: { '@id': BIZ },
+          areaServed: [...areas.map(countyPlace), ...towns.map(cityPlace)],
+          hoursAvailable: business.openingHoursSpecification,
+          availableChannel: { '@type': 'ServiceChannel', servicePhone: { '@type': 'ContactPoint', telephone: '+447923141938' }, serviceUrl: SITE + '/contact' },
+          offers: { '@type': 'Offer', priceCurrency: 'GBP', availability: 'https://schema.org/InStock', description: 'Free, no-obligation quote by phone or WhatsApp before we set off.' },
+        },
         faqSchema(s.faqs),
         crumbSchema([['Home', '/'], [s.nav, url]]),
       ],
     }) + header(s.slug) + `
 <main id="main">
 <section class="hero page-hero">
-  <div class="hero-bg"><img src="/images/${s.img}" alt="" width="800" height="600" fetchpriority="high"></div>
+  <div class="hero-bg"><img src="/images/${s.img}" alt="" ${dims(s.img)} fetchpriority="high"></div>
   <div class="container">
     <p class="breadcrumb"><a href="/">Home</a> / <a href="/#services">Services</a> / ${s.nav}</p>
     <span class="hero-eyebrow"><span class="pulse" aria-hidden="true"></span> Available 24/7</span>
@@ -559,6 +833,7 @@ for (const s of services) {
   </div>
 </section>
 <div class="chevrons" aria-hidden="true"></div>
+${formSection({ service: s.name })}
 
 <section class="section">
   <div class="container split">
@@ -571,7 +846,7 @@ for (const s of services) {
       <p>Covering Nottinghamshire and Lincolnshire, 24 hours a day. We aim to be with you in 30–45 minutes.</p>
       <div class="btn-row">${callBtn()}</div>
     </div>
-    <div class="photo"><img src="/images/${s.extraImg}" alt="${s.extraAlt}" width="800" height="600" loading="lazy"></div>
+    <div class="photo"><img src="/images/${s.extraImg}" alt="${s.extraAlt}" ${dims(s.extraImg)} loading="lazy"></div>
   </div>
 </section>
 
@@ -585,20 +860,19 @@ for (const s of services) {
 </section>
 
 <section class="section section-alt">
-  <div class="container split" style="align-items:start">
-    <div>
+  <div class="container">
+    <div class="section-head">
       <p class="kicker">Questions</p>
       <h2>${s.nav}: FAQs</h2>
-      ${faqBlock(s.faqs)}
     </div>
-    <div>${callbackForm({ heading: 'Request a callback', service: s.name })}</div>
+    ${faqBlock(s.faqs)}
   </div>
 </section>
 
 <section class="section">
   <div class="container">
     <div class="section-head"><p class="kicker">Areas</p><h2>Where we cover</h2></div>
-    <ul class="towns">${areas.map(a => `<li><a href="/areas/${a.slug}">${a.name}</a></li>`).join('')}</ul>
+    <ul class="towns">${areas.map(a => `<li><a href="/areas/${a.slug}">${a.name}</a></li>`).join('')}${towns.map(t => `<li><a href="/areas/${t.slug}">${s.nav} ${shortName(t)}</a></li>`).join('')}</ul>
     <div class="section-head" style="margin-top:56px"><p class="kicker">Other services</p><h2>We can also help with</h2></div>
     <div class="grid grid-3">${serviceCards(s.slug)}
     </div>
@@ -606,6 +880,7 @@ for (const s of services) {
 </section>
 
 ${ctaBand()}
+${quoteSection()}
 </main>
 ` + footer());
 }
@@ -623,12 +898,21 @@ for (const a of areas) {
     head({
       title: `24 Hour Mobile Tyre Fitting ${a.name} | Mobile Tyre Runner`,
       desc: `24/7 mobile tyre fitting and puncture repair in ${a.name}, including ${a.towns.slice(0, 4).join(', ')}. Roadside, home or work. We aim to reach you in 30–45 minutes.`,
-      url, image: a.img,
-      schema: [faqSchema(faqs), crumbSchema([['Home', '/'], [a.name, url]])],
+      url, image: a.img, imageAlt: a.alt, crumbs: true,
+      schema: [
+        {
+          '@type': 'Service', '@id': SITE + url + '#service', name: `Mobile tyre fitting in ${a.name}`, serviceType: 'Mobile tyre fitting and repair',
+          url: SITE + url, provider: { '@id': BIZ }, areaServed: countyPlace(a),
+          hoursAvailable: business.openingHoursSpecification,
+          hasOfferCatalog: { '@type': 'OfferCatalog', name: `Mobile tyre services in ${a.name}`, itemListElement: services.map(s => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.name, url: `${SITE}/services/${s.slug}` } })) },
+        },
+        faqSchema(faqs),
+        crumbSchema([['Home', '/'], [a.name, url]]),
+      ],
     }) + header(a.slug) + `
 <main id="main">
 <section class="hero page-hero">
-  <div class="hero-bg"><img src="/images/${a.img}" alt="" width="800" height="600" fetchpriority="high"></div>
+  <div class="hero-bg"><img src="/images/${a.img}" alt="" ${dims(a.img)} fetchpriority="high"></div>
   <div class="container">
     <p class="breadcrumb"><a href="/">Home</a> / <a href="/#areas">Areas</a> / ${a.name}</p>
     <span class="hero-eyebrow"><span class="pulse" aria-hidden="true"></span> Covering ${a.name} 24/7</span>
@@ -638,6 +922,7 @@ for (const a of areas) {
   </div>
 </section>
 <div class="chevrons" aria-hidden="true"></div>
+${formSection()}
 
 <section class="section">
   <div class="container split">
@@ -654,7 +939,7 @@ for (const a of areas) {
       </ul>
       <div class="btn-row">${callBtn()}</div>
     </div>
-    <div class="photo"><img src="/images/${a.img}" alt="${a.alt}" width="800" height="600" loading="lazy"></div>
+    <div class="photo"><img src="/images/${a.img}" alt="${a.alt}" ${dims(a.img)} loading="lazy"></div>
   </div>
 </section>
 
@@ -665,7 +950,7 @@ for (const a of areas) {
       <h2>Across ${a.name}</h2>
       <p class="lead">Including these towns and everywhere in between. Not listed? Call us, we probably cover you.</p>
     </div>
-    <ul class="towns">${a.towns.map(t => `<li>${t}</li>`).join('')}</ul>
+    <ul class="towns">${a.towns.map(name => { const t = towns.find(x => shortName(x) === name); return t ? `<li><a href="/areas/${t.slug}">${name}</a></li>` : `<li>${name}</li>`; }).join('')}</ul>
     <p style="margin-top:24px">We also cover ${a.roads}.</p>
   </div>
 </section>
@@ -679,13 +964,12 @@ for (const a of areas) {
 </section>
 
 <section class="section section-alt">
-  <div class="container split" style="align-items:start">
-    <div>
+  <div class="container">
+    <div class="section-head">
       <p class="kicker">Questions</p>
       <h2>Mobile tyres in ${a.name}: FAQs</h2>
-      ${faqBlock(faqs)}
     </div>
-    <div>${callbackForm({ heading: 'Request a callback' })}</div>
+    ${faqBlock(faqs)}
   </div>
 </section>
 
@@ -698,6 +982,124 @@ for (const a of areas) {
 </section>
 
 ${ctaBand(`Flat tyre in ${a.name}? We’ll come to you.`)}
+${quoteSection({ place: a.name })}
+</main>
+` + footer());
+}
+
+// Town pages
+const townFaqsFor = t => {
+  const n = shortName(t);
+  return [
+    ...t.faqs,
+    [`Are you open 24 hours in ${n}?`, `Yes. Our helpline is open 24 hours a day, 7 days a week, including weekends and bank holidays, and we cover ${n} day and night.`],
+    [`How much does mobile tyre fitting cost in ${n}?`, `It depends on your tyre size, the brand you choose and the job. Call or WhatsApp us on ${PHONE} for a free, no-obligation quote. You’ll know the price before we set off, and you pay by card when the job is done.`],
+  ];
+};
+for (const t of towns) {
+  const url = `/areas/${t.slug}`;
+  const county = areas.find(a => a.slug === t.county);
+  const n = shortName(t);
+  const faqs = townFaqsFor(t);
+  writePage(`areas/${t.slug}.html`,
+    head({
+      title: `Mobile Tyre Fitting ${n}, 24/7 | Mobile Tyre Runner`,
+      desc: t.desc,
+      url, image: t.img, imageAlt: t.alt, crumbs: true,
+      schema: [
+        {
+          '@type': 'Service', '@id': SITE + url + '#service', name: `Mobile tyre fitting in ${t.name}`, serviceType: 'Mobile tyre fitting and repair',
+          description: t.intro[0], url: SITE + url, image: SITE + '/images/' + t.img,
+          provider: { '@id': BIZ }, areaServed: cityPlace(t),
+          hoursAvailable: business.openingHoursSpecification,
+          hasOfferCatalog: { '@type': 'OfferCatalog', name: `Mobile tyre services in ${n}`, itemListElement: services.map(s => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.name, url: `${SITE}/services/${s.slug}` } })) },
+        },
+        faqSchema(faqs),
+        crumbSchema([['Home', '/'], [county.name, `/areas/${county.slug}`], [n, url]]),
+      ],
+    }) + header(t.slug) + `
+<main id="main">
+<section class="hero page-hero">
+  <div class="hero-bg"><img src="/images/${t.img}" alt="" ${dims(t.img)} fetchpriority="high"></div>
+  <div class="container">
+    <p class="breadcrumb"><a href="/">Home</a> / <a href="/areas/${county.slug}">${county.name}</a> / ${n}</p>
+    <span class="hero-eyebrow"><span class="pulse" aria-hidden="true"></span> Covering ${n} 24/7</span>
+    <h1>Mobile tyre fitting in ${t.name}</h1>
+    <p class="hero-lead">${t.lead}</p>
+    <div class="btn-row">${callBtn('btn-big')}${waBtn('btn-big')}</div>
+  </div>
+</section>
+<div class="chevrons" aria-hidden="true"></div>
+${formSection()}
+
+<section class="section">
+  <div class="container split">
+    <div>
+      <p class="kicker">24 hour tyres, ${n}</p>
+      <h2>Your mobile tyre fitter in ${n}</h2>
+      ${t.intro.map(p => `<p>${p}</p>`).join('\n      ')}
+      <ul class="checklist">
+        <li>${tick} <span><a href="/services/roadside-tyre-fitting">Roadside tyre change, supply and fitting</a> in ${n}</span></li>
+        <li>${tick} <span><a href="/services/puncture-repair">Puncture repair</a> to British Standard BS AU 159, where it’s safe to repair</span></li>
+        <li>${tick} <span><a href="/services/home-work-tyre-fitting">Tyre fitting at home or at work</a></span></li>
+        <li>${tick} <span><a href="/services/locking-wheel-nut-removal">Locking wheel nut removal</a> when the key is lost or broken</span></li>
+      </ul>
+      <div class="btn-row">${callBtn()}</div>
+    </div>
+    <div class="photo"><img src="/images/${t.img}" alt="${t.alt}" ${dims(t.img)} loading="lazy"></div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head">
+      <p class="kicker">Where we cover</p>
+      <h2>Areas around ${n} we cover</h2>
+      <p class="lead">Including these areas (postcodes ${t.postcodes}) and everywhere in between. Not listed? Call us to check.</p>
+    </div>
+    <ul class="towns">${t.places.map(p => `<li>${p}</li>`).join('')}</ul>
+    <p style="margin-top:24px">On the road, we help drivers on ${t.roads}.</p>
+  </div>
+</section>
+
+<section class="section section-dark">
+  <div class="container">
+    <div class="section-head"><p class="kicker">How it works</p><h2>Back on the road in ${n} in three steps</h2></div>
+    <ol class="steps grid grid-3">
+      <li><h3>Call or WhatsApp us</h3><p>Tell us where you are in ${n}, your car and your tyre size (e.g. 205/55 R16 on the sidewall). A WhatsApp photo is perfect.</p></li>
+      <li><h3>Free quote and honest ETA</h3><p>We give you a price and a realistic arrival time before we set off, so there are no surprises.</p></li>
+      <li><h3>We fix it where you are</h3><p>Roadside, driveway or work car park. We fit or repair the tyre on the spot and you pay by card.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head"><p class="kicker">Services in ${n}</p><h2>What we can do for you</h2></div>
+    <div class="grid grid-4">${serviceCards()}
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head">
+      <p class="kicker">Questions</p>
+      <h2>Mobile tyre fitting in ${n}: FAQs</h2>
+    </div>
+    ${faqBlock(faqs)}
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head"><p class="kicker">Nearby</p><h2>We also cover</h2></div>
+    <ul class="towns"><li><a href="/areas/${county.slug}">All of ${county.name}</a></li>${t.near.map(s => `<li><a href="/areas/${s}">Mobile tyre fitting ${shortName(townBySlug[s])}</a></li>`).join('')}</ul>
+  </div>
+</section>
+
+${ctaBand(`Flat tyre in ${n}? We’ll come to you.`)}
+${quoteSection({ place: n })}
 </main>
 ` + footer());
 }
@@ -707,12 +1109,12 @@ writePage('contact.html',
   head({
     title: 'Request a Callback | Mobile Tyre Runner',
     desc: 'Request a callback from Mobile Tyre Runner for mobile tyre fitting or puncture repair. For roadside emergencies call 07923 141938, 24/7.',
-    url: '/contact',
+    url: '/contact', image: 'night-call-out.jpg', pageType: 'ContactPage', crumbs: true,
     schema: [crumbSchema([['Home', '/'], ['Request a callback', '/contact']])],
   }) + header('contact') + `
 <main id="main">
 <section class="hero page-hero">
-  <div class="hero-bg"><img src="/images/night-call-out.jpg" alt="" width="800" height="600"></div>
+  <div class="hero-bg"><img src="/images/night-call-out.jpg" alt="" ${dims('night-call-out.jpg')}></div>
   <div class="container split" style="align-items:start">
     <div>
       <p class="breadcrumb"><a href="/">Home</a> / Request a callback</p>
@@ -729,6 +1131,137 @@ writePage('contact.html',
   </div>
 </section>
 <div class="chevrons" aria-hidden="true"></div>
+</main>
+` + footer());
+
+// About
+writePage('about.html',
+  head({
+    title: 'About Mobile Tyre Runner | 24/7 Mobile Tyre Fitters, Nottingham',
+    desc: 'Mobile Tyre Runner Ltd is a Nottingham-based 24 hour mobile tyre fitting company covering Nottinghamshire and Lincolnshire. Over a decade of tyre industry experience.',
+    url: '/about', image: 'car-park-tesla.jpg', imageAlt: 'Mobile Tyre Runner van with 24 hour emergency call out livery', pageType: 'AboutPage', crumbs: true,
+    schema: [crumbSchema([['Home', '/'], ['About us', '/about']])],
+  }) + header('about') + `
+<main id="main">
+<section class="hero page-hero">
+  <div class="hero-bg"><img src="/images/car-park-tesla.jpg" alt="" ${dims('car-park-tesla.jpg')} fetchpriority="high"></div>
+  <div class="container">
+    <p class="breadcrumb"><a href="/">Home</a> / About us</p>
+    <h1>About Mobile Tyre Runner</h1>
+    <p class="hero-lead">A Nottingham-based mobile tyre company that comes to you, 24 hours a day, 7 days a week.</p>
+    <div class="btn-row">${callBtn('btn-big')}${waBtn('btn-big')}</div>
+  </div>
+</section>
+<div class="chevrons" aria-hidden="true"></div>
+
+<section class="section">
+  <div class="container split">
+    <div>
+      <p class="kicker">Who we are</p>
+      <h2>Tyres sorted where your car is</h2>
+      <p>Mobile Tyre Runner Ltd is a mobile tyre fitting and repair company registered in Nottingham. Instead of you driving on a damaged tyre to a garage, or waiting for a tow, we bring the tyre and the tools to you: at the roadside, on your driveway or in your work car park.</p>
+      <p>Our team has over a decade of experience in the tyre industry. We fit, repair and replace tyres every day, from a single puncture to a full set of four, on cars, 4x4s and light vans.</p>
+      <p>We cover Nottinghamshire and Lincolnshire from our Nottingham base, including <a href="/areas/nottingham">Nottingham</a>, <a href="/areas/west-bridgford">West Bridgford</a>, <a href="/areas/mansfield">Mansfield</a>, <a href="/areas/newark">Newark</a>, <a href="/areas/worksop">Worksop</a>, <a href="/areas/lincoln">Lincoln</a>, <a href="/areas/grantham">Grantham</a> and <a href="/areas/boston">Boston</a>.</p>
+    </div>
+    <div class="photo"><img src="/images/van-and-citroen.jpg" alt="Mobile Tyre Runner van parked next to a car on a trolley jack" ${dims('van-and-citroen.jpg')} loading="lazy"></div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head"><p class="kicker">How we work</p><h2>What you can expect from us</h2></div>
+    <ul class="checklist">
+      <li>${tick} <span><strong>Open 24/7.</strong> Our helpline is answered day and night, including weekends and bank holidays.</span></li>
+      <li>${tick} <span><strong>Price first.</strong> You get a free quote by phone or WhatsApp before we set off, and an honest arrival time. We aim for 30–45 minutes.</span></li>
+      <li>${tick} <span><strong>Safe repairs.</strong> We only repair punctures that can be repaired safely under British Standard BS AU 159. If a tyre can’t be repaired, we tell you why.</span></li>
+      <li>${tick} <span><strong>All brands and sizes.</strong> Budget to premium tyres, supplied and fitted, with old tyres taken away.</span></li>
+      <li>${tick} <span><strong>Clean-air ready.</strong> Our van is LEZ and ULEZ compliant.</span></li>
+      <li>${tick} <span><strong>Card payments.</strong> Pay by card when the job is done.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head"><p class="kicker">Our services</p><h2>What we do</h2></div>
+    <div class="grid grid-4">${serviceCards()}
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container prose">
+    <h2>Company details</h2>
+    <ul>
+      <li><strong>Company name:</strong> ${COMPANY.legalName}</li>
+      <li><strong>Registered in:</strong> England and Wales</li>
+      <li><strong>Company number:</strong> <a href="https://find-and-update.company-information.service.gov.uk/company/${COMPANY.number}" rel="noopener">${COMPANY.number}</a></li>
+      <li><strong>Registered office:</strong> ${ADDRESS_TEXT}</li>
+      <li><strong>Phone:</strong> <a href="${TEL}">${PHONE}</a> (24 hours)</li>
+    </ul>
+    <p>We are a mobile-only business. We don’t have a walk-in workshop; we come to you.</p>
+  </div>
+</section>
+
+${ctaBand()}
+${quoteSection()}
+</main>
+` + footer());
+
+// Terms & conditions
+writePage('terms.html',
+  head({
+    title: 'Terms & Conditions | Mobile Tyre Runner',
+    desc: 'Terms and conditions for mobile tyre fitting, puncture repair and locking wheel nut removal by Mobile Tyre Runner Ltd.',
+    url: '/terms', crumbs: true,
+    schema: [crumbSchema([['Home', '/'], ['Terms & conditions', '/terms']])],
+  }) + header('') + `
+<main id="main">
+<section class="section">
+  <div class="container prose">
+    <h1>Terms &amp; conditions</h1>
+    <p><em>Last updated: 9 December 2026</em></p>
+    <p>These terms apply when you ask ${COMPANY.legalName} (“we”, “us”) to supply, fit or repair tyres or carry out related work. ${COMPANY.legalName} is registered in England and Wales, company number ${COMPANY.number}, registered office ${ADDRESS_TEXT}. Phone: <a href="${TEL}">${PHONE}</a>.</p>
+
+    <h2>Quotes and prices</h2>
+    <ul>
+      <li>We give you a quote by phone, WhatsApp or after a callback request before we set off. The quote is based on the information you give us, such as tyre size, vehicle and location.</li>
+      <li>If, when we arrive, the job is different from what was described (for example, a different tyre size or a tyre that can’t be repaired), we will explain and give you a new price before doing any extra work. You can decline.</li>
+    </ul>
+
+    <h2>Payment</h2>
+    <p>Payment is due when the work is finished. We accept debit and credit cards.</p>
+
+    <h2>Puncture repairs</h2>
+    <p>We only repair tyres where a repair is safe and allowed under British Standard BS AU 159. Damage outside the repairable area, large cuts, sidewall damage or a tyre that has been driven on while flat cannot be repaired, and we will recommend a replacement.</p>
+
+    <h2>Locking wheel nut removal</h2>
+    <p>Removing a locking wheel nut without its key needs specialist tools. We take care to protect the wheel, but in rare cases a damaged or seized nut can mark the alloy. We will explain any specific risk before we start.</p>
+
+    <h2>Your responsibilities</h2>
+    <ul>
+      <li>Give us accurate details of your location, vehicle and tyre size.</li>
+      <li>Make sure the vehicle is somewhere we can work safely and legally, on firm, level ground. If it isn’t safe to work, we may need to move the job to a safer place or rearrange it.</li>
+      <li>Provide the locking wheel nut key if your vehicle has one, or tell us it is missing.</li>
+      <li>If you are on a motorway or fast road, wait in a safe place away from traffic, behind the barrier where there is one.</li>
+    </ul>
+
+    <h2>Cancellations</h2>
+    <p>If you no longer need us, please call us on ${PHONE} as soon as possible, ideally before we set off, so we can help the next driver.</p>
+
+    <h2>Tyres and guarantees</h2>
+    <p>New tyres come with the manufacturer’s warranty. If you have a problem with our work, contact us as soon as possible on ${PHONE} so we can put it right.</p>
+
+    <h2>Your legal rights</h2>
+    <p>Nothing in these terms affects your statutory rights as a consumer, including under the Consumer Rights Act 2015, which requires services to be carried out with reasonable care and skill.</p>
+
+    <h2>Personal data</h2>
+    <p>We handle your personal data in line with our <a href="/privacy-policy">privacy policy</a>.</p>
+
+    <h2>Law</h2>
+    <p>These terms are governed by the law of England and Wales.</p>
+  </div>
+</section>
 </main>
 ` + footer());
 
@@ -766,16 +1299,16 @@ writePage('privacy-policy.html',
   head({
     title: 'Privacy Policy | Mobile Tyre Runner',
     desc: 'How Mobile Tyre Runner Ltd collects, uses and protects your personal data.',
-    url: '/privacy-policy',
+    url: '/privacy-policy', crumbs: true,
+    schema: [crumbSchema([['Home', '/'], ['Privacy policy', '/privacy-policy']])],
   }) + header('') + `
 <main id="main">
 <section class="section">
   <div class="container prose">
     <h1>Privacy policy</h1>
-    <p><em>Last updated: 23 September 2026</em></p>
+    <p><em>Last updated: 9 December 2026</em></p>
     <p>This policy explains how Mobile Tyre Runner Ltd (“we”, “us”) collects and uses personal data when you use this website, call us or message us. We are the data controller for this information under the UK General Data Protection Regulation (UK GDPR) and the Data Protection Act 2018.</p>
-    <!-- TODO before launch: add company number, registered address and a contact email. -->
-    <p><strong>Contact:</strong> Mobile Tyre Runner Ltd, [registered address], company number [number]. Email: [email address]. Phone: ${PHONE}.</p>
+    <p><strong>Contact:</strong> ${COMPANY.legalName}, a company registered in England and Wales (company number ${COMPANY.number}). Registered office: ${ADDRESS_TEXT}. Phone: <a href="${TEL}">${PHONE}</a> (24 hours). You can also write to us at our registered office or send a request through our <a href="/contact">callback form</a>.</p>
 
     <h2>What we collect</h2>
     <ul>
@@ -816,9 +1349,37 @@ writePage('privacy-policy.html',
 ` + footer());
 
 // sitemap
-const urls = ['/', ...services.map(s => `/services/${s.slug}`), ...areas.map(a => `/areas/${a.slug}`), '/contact', '/privacy-policy'];
+const urls = ['/', ...services.map(s => `/services/${s.slug}`), ...areas.map(a => `/areas/${a.slug}`), ...towns.map(t => `/areas/${t.slug}`), '/about', '/contact', '/terms', '/privacy-policy'];
 writePage('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map(u => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}
+${urls.map(u => `  <url><loc>${SITE}${u}</loc><lastmod>${UPDATED}</lastmod></url>`).join('\n')}
 </urlset>
+`);
+
+// llms.txt: plain-language summary for AI assistants and answer engines (https://llmstxt.org)
+writePage('llms.txt', `# Mobile Tyre Runner
+
+> ${business.description} Open 24 hours a day, 7 days a week. Phone ${PHONE} (+44 7923 141938) or WhatsApp. We aim to reach customers within 30–45 minutes, and give a free quote and an honest arrival time before setting off. Payment by card when the job is done.
+
+- Company: ${COMPANY.legalName}, registered in England and Wales, company number ${COMPANY.number}
+- Registered office: ${ADDRESS_TEXT}
+- Service type: mobile only (no walk-in workshop); we come to the roadside, the customer’s home or workplace
+- Vehicles: cars, 4x4s and light vans
+- Puncture repairs follow British Standard BS AU 159
+
+## Services
+${services.map(s => `- [${s.name}](${SITE}/services/${s.slug}): ${s.short}`).join('\n')}
+
+## Areas covered
+${areas.map(a => `- [${a.name}](${SITE}/areas/${a.slug}): ${a.blurb}`).join('\n')}
+${towns.map(t => `- [Mobile tyre fitting ${shortName(t)}](${SITE}/areas/${t.slug}): ${t.desc}`).join('\n')}
+
+## Common questions
+${homeFaqs.map(([q, a]) => `- ${q} ${a}`).join('\n')}
+
+## Company
+- [About us](${SITE}/about)
+- [Request a callback](${SITE}/contact)
+- [Terms and conditions](${SITE}/terms)
+- [Privacy policy](${SITE}/privacy-policy)
 `);

@@ -47,6 +47,33 @@
     });
   });
 
+  /* ---------------- call & WhatsApp click tracking (Google Ads / GA4 via GTM) ----------------
+     Pushes "phone_click" and "whatsapp_click" events into the dataLayer. In GTM, create
+     Custom Event triggers with these names and attach the Google Ads conversion tags.
+     Consent Mode still applies: tags respect the visitor's cookie choice. */
+  function clickLocation(el) {
+    if (el.closest('.callbar')) return 'sticky_callbar';
+    if (el.closest('.wa-float')) return 'floating_whatsapp';
+    if (el.closest('.site-header, .topbar')) return 'header';
+    if (el.closest('.site-footer')) return 'footer';
+    if (el.closest('.hero')) return 'hero';
+    if (el.closest('.cta-band, .quote-section')) return 'cta';
+    if (el.closest('form, .form-success')) return 'form';
+    return 'content';
+  }
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest && e.target.closest('a[href^="tel:"], a[href*="wa.me/"]');
+    if (!link) return;
+    var isPhone = link.getAttribute('href').indexOf('tel:') === 0;
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      event: isPhone ? 'phone_click' : 'whatsapp_click',
+      contact_method: isPhone ? 'phone' : 'whatsapp',
+      click_location: clickLocation(link),
+      page_path: location.pathname
+    });
+  }, true);
+
   /* ---------------- callback form ---------------- */
   function toE164UK(raw) {
     var d = String(raw || '').replace(/[^\d+]/g, '');

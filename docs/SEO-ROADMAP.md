@@ -1,0 +1,85 @@
+# SEO, AEO & Google Ads roadmap: mobiletyrerunner.com
+
+Eight working days. Day 1 is done in code. Days 2–8 are the remaining plan.
+Business details come from the website and the public Companies House record (company no. 16153839), as the owner asked.
+
+---
+
+## Day 1: Schema, local pages and technical fixes ✅ Done (9 Dec 2026)
+
+**10 new pages**
+- Town pages, each with its own local content, roads, neighbourhoods, postcodes and FAQs:
+  `/areas/nottingham`, `/areas/west-bridgford`, `/areas/mansfield`, `/areas/newark`, `/areas/worksop`,
+  `/areas/lincoln`, `/areas/grantham`, `/areas/boston`
+- `/about` (AboutPage, company details, E-E-A-T)
+- `/terms` (terms and conditions)
+
+**Schema upgraded on all pages**
+- `AutoRepair` business: legal name, Companies House number, registered address, geo, map link, price range, contact point,
+  founding date, `sameAs`, `knowsAbout`, an `OfferCatalog` of all services, and `areaServed` (2 counties and 8 towns)
+- `WebSite` and `WebPage` / `AboutPage` / `ContactPage` added on every indexable page, all linked by `@id`
+- `Service` schema: richer on the service pages, and new on the county and town pages
+- `FAQPage` on the town pages; `BreadcrumbList` (Home → County → Town) with `@id`
+
+**Technical and tracking**
+- Privacy policy: placeholders replaced with the company number and registered office
+- Footer: legal company line (company name, number and registered office, which the Companies Act requires)
+- `phone_click` and `whatsapp_click` dataLayer events for Google Ads (`script.js`)
+- `llms.txt` for AI assistants and answer engines
+- Sitemap: all 17 URLs, with `<lastmod>`
+- Real image width/height everywhere (fixes layout shift), OG image size and alt, Twitter tags, robots meta
+- 404 page: canonical removed
+- Puncture repair page: "East Midlands" wording fixed; now mentions BS AU 159
+- Internal links: navigation, footer, homepage "Popular towns", county → town, service → town
+
+---
+
+## Day 2: Google Ads conversion tracking (GTM)
+- In GTM `GTM-NR4KJX53`, create Custom Event triggers for `phone_click`, `whatsapp_click` and `callback_request`.
+- Link each trigger to a Google Ads conversion action (Calls from website, WhatsApp lead, Callback form).
+- Turn on enhanced conversions for `callback_request`, using the `user_data` variable.
+- Add GA4 events with the `click_location` parameter. Check everything in GTM Preview and in Ads Tag Assistant.
+- Set up call assets and a "Calls from ads" conversion in Google Ads.
+
+## Day 3: Search Console, Bing and schema checks
+- Verify the domain in Google Search Console (DNS) and Bing Webmaster Tools, then submit `sitemap.xml`.
+- Request indexing for the 10 new pages.
+- Run every page type through the Rich Results Test and the Schema.org validator, and fix any warnings.
+
+## Day 4: Google Business Profile and citations
+- Claim or optimise the Google Business Profile as a service-area business (hide the address, add the 8 towns as service areas).
+- Add services, photos of the van and jobs, 24/7 hours, and the website link with UTM tags.
+- Add the GBP URL to `sameAs` in `_build/generate.js` and regenerate.
+- Create consistent NAP listings on Bing Places, Apple Business Connect, Yell, Thomson Local, FreeIndex and Cylex.
+
+## Day 5: Performance and Core Web Vitals
+- Convert the images to WebP or AVIF with `srcset` (today's JPEGs are 90–210 KB each).
+- Self-host or preload the Barlow fonts so they stop blocking rendering.
+- Add long cache headers for CSS, JS and fonts in `vercel.json`.
+- Test with PageSpeed Insights on mobile, aiming for LCP under 2.5 s and CLS under 0.1.
+
+## Day 6: Town pages, second batch
+- Add Sleaford, Gainsborough, Retford, Hucknall, Beeston, Arnold, Sutton-in-Ashfield, Spalding, Stamford and Louth.
+- Each needs unique local content in the same format as Day 1, not copy-paste.
+
+## Day 7: Content for AEO and SEO (guides)
+- Write 4–5 helpful guides with FAQ schema, for example:
+  - "Flat tyre on the motorway: what to do"
+  - "Can my puncture be repaired? (BS AU 159 explained)"
+  - "UK tyre tread depth law"
+  - "Lost locking wheel nut key: your options"
+  - "How to read your tyre size"
+- Link them from the service pages and add them to `llms.txt` and the sitemap.
+
+## Day 8: Reviews, trust and final audit
+- Set up a Google review link and a WhatsApp or SMS review request to send after each job.
+- When genuine reviews exist, add a reviews section to the site. Don't add self-serving `aggregateRating` markup for the business's own reviews, because Google ignores it for LocalBusiness.
+- Run a final full SEO, Ads and accessibility audit, and send the owner a report.
+
+---
+
+## Needed from the owner (none of these block Day 1)
+- Google Business Profile access or link
+- A public business email address, if they want one shown
+- Confirmation of the `priceRange` "££" label and the Terms wording
+- Genuine customer reviews, and photos of the team or van
