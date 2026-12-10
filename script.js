@@ -86,7 +86,6 @@
 
   document.querySelectorAll('form.callback-form').forEach(function (form) {
     var status = form.querySelector('.form-status');
-    var button = form.querySelector('button[type="submit"]');
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -101,51 +100,59 @@
       var data = {};
       new FormData(form).forEach(function (value, key) { data[key] = String(value).trim(); });
       data.page = location.pathname;
+      data.postcode = (data.postcode || '').toUpperCase();
 
-      button.disabled = true;
-      var label = button.innerHTML;
-      button.textContent = 'Sending…';
+      // 1. WhatsApp: open a chat with the business number (the same number shown
+      //    on the site) with the customer's details already typed in. This runs
+      //    straight away, inside the click, so pop-up blockers allow it.
+      var lines = [
+        'Hi Mobile Tyre Runner, I’d like a quote / callback.',
+        '',
+        'Name: ' + data.name,
+        'Phone: ' + data.phone,
+        'Postcode: ' + data.postcode
+      ];
+      if (data.email) lines.push('Email: ' + data.email);
+      if (data.service) lines.push('Service: ' + data.service);
+      if (data.message) lines.push('Details: ' + data.message);
+      lines.push('', '(Sent from mobiletyrerunner.com' + location.pathname + ')');
+      var waUrl = 'https://wa.me/' + (form.getAttribute('data-wa') || '447923141938') +
+        '?text=' + encodeURIComponent(lines.join('\n'));
+      var win = window.open(waUrl, '_blank');
+      if (win) { try { win.opener = null; } catch (err) {} } else { location.href = waUrl; }
 
+      // 2. Email copy of the same request (Resend, /api/callback). Background only:
+      //    if email isn't set up, the WhatsApp message still reaches the business.
       fetch('/api/callback', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data)
-      })
-        .then(function (res) {
-          return res.json().catch(function () { return {}; }).then(function (body) {
-            if (!res.ok) throw new Error(body.error || 'Something went wrong.');
-            return body;
-          });
-        })
-        .then(function () {
-          // Customer details for Google Ads enhanced conversions. GTM picks these
-          // up from the "callback_request" event (see README, section 4).
-          var parts = (data.name || '').split(/\s+/);
-          var userData = { phone_number: toE164UK(data.phone), address: { postal_code: data.postcode.toUpperCase(), country: 'GB' } };
-          if (data.email) userData.email = data.email.toLowerCase();
-          if (parts.length > 1) {
-            userData.address.first_name = parts[0];
-            userData.address.last_name = parts.slice(1).join(' ');
-          } else if (parts[0]) {
-            userData.address.first_name = parts[0];
-          }
-          window.dataLayer = window.dataLayer || [];
-          window.dataLayer.push({ event: 'callback_request', user_data: userData, form_page: location.pathname });
+        body: JSON.stringify(data),
+        keepalive: true
+      }).catch(function () {});
 
-          form.innerHTML =
-            '<div class="form-success" role="status">' +
-            '<h3>Thanks, we’ve got it</h3>' +
-            '<p>We’ll call you back on <strong>' + escapeHtml(data.phone) + '</strong> as soon as we can.</p>' +
-            '<p>Stuck at the roadside right now? Calling is fastest:</p>' +
-            '<a class="btn btn-call" href="tel:07923141938">Call 07923 141938</a>' +
-            '</div>';
-        })
-        .catch(function (err) {
-          status.textContent = err.message + ' Please call us on 07923 141938 instead.';
-          status.classList.add('error');
-          button.disabled = false;
-          button.innerHTML = label;
-        });
+      // 3. Customer details for Google Ads enhanced conversions. GTM picks these
+      //    up from the "callback_request" event (see README, section 4).
+      var parts = (data.name || '').split(/\s+/);
+      var userData = { phone_number: toE164UK(data.phone), address: { postal_code: data.postcode, country: 'GB' } };
+      if (data.email) userData.email = data.email.toLowerCase();
+      if (parts.length > 1) {
+        userData.address.first_name = parts[0];
+        userData.address.last_name = parts.slice(1).join(' ');
+      } else if (parts[0]) {
+        userData.address.first_name = parts[0];
+      }
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: 'callback_request', contact_method: 'whatsapp_form', user_data: userData, form_page: location.pathname });
+
+      form.innerHTML =
+        '<div class="form-success" role="status">' +
+        '<h3>Nearly done: press Send in WhatsApp</h3>' +
+        '<p>WhatsApp has opened with your details. Press <strong>Send</strong> so your request reaches us on 07923 141938, and we’ll get back to you on <strong>' + escapeHtml(data.phone) + '</strong>.</p>' +
+        '<div class="btn-row">' +
+        '<a class="btn btn-wa" href="' + escapeHtml(waUrl) + '" target="_blank" rel="noopener">WhatsApp didn’t open? Tap here</a>' +
+        '<a class="btn btn-call" href="tel:07923141938">Call 07923 141938</a>' +
+        '</div>' +
+        '</div>';
     });
   });
 

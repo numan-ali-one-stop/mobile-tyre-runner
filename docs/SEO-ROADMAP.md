@@ -32,6 +32,20 @@ Business details come from the website and the public Companies House record (co
 - Puncture repair page: "East Midlands" wording fixed; now mentions BS AU 159
 - Internal links: navigation, footer, homepage "Popular towns", county → town, service → town
 
+## Day 2 (part 1): Main pages schema and on-page SEO ✅ Done (10 Dec 2026)
+
+**7 main pages:** home, the 4 service pages, and the Nottinghamshire and Lincolnshire county pages
+- `WebPage`: `mainEntity`, plus `speakable` (H1 and intro) for voice and answer engines
+- Home: `HowTo` (the three steps), `ItemList` of services, `ItemList` of all 10 area pages, and `mentions` of each service
+- Service pages: richer `Service` (alternate name, category, audience, image size, terms, related services, an offer with area served) and `HowTo` built from the visible steps
+- County pages: `Service` now has a description, image, phone channel and every town in the county (`containsPlace`); `ItemList` of that county's town pages; 2 new visible FAQs (towns covered, home or work fitting) included in `FAQPage`
+- County titles and meta descriptions shortened to fit Google's limits; home and puncture repair descriptions trimmed
+- Sitemap `<lastmod>` and `dateModified` bumped to 2026-12-10
+
+**Site-wide**
+- Buttons resized (smaller height, padding and text) on every page, the sticky mobile bar and the cookie banner
+- Callback form now opens WhatsApp to 07923 141938 with the customer's details typed in; the email copy is still sent in the background
+
 ---
 
 ## Day 2: Google Ads conversion tracking (GTM)

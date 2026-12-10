@@ -7,9 +7,10 @@ const ROOT = path.resolve(__dirname, '..');
 const SITE = 'https://mobiletyrerunner.com';
 const PHONE = '07923 141938';
 const TEL = 'tel:07923141938';
-const WA = 'https://wa.me/447923141938?text=' + encodeURIComponent('Hi, I need a mobile tyre fitter. My location is: ');
+const WA_NUMBER = '447923141938'; // same number as PHONE, in international format for wa.me
+const WA = `https://wa.me/${WA_NUMBER}?text=` + encodeURIComponent('Hi, I need a mobile tyre fitter. My location is: ');
 const GTM = 'GTM-NR4KJX53';
-const UPDATED = '2026-12-09'; // sitemap <lastmod>; bump when page content changes
+const UPDATED = '2026-12-10'; // sitemap <lastmod>; bump when page content changes
 
 // Public company details (Companies House, company no. 16153839).
 const COMPANY = {
@@ -92,7 +93,7 @@ const services = [
     img: 'kerbside-wheel-off.jpg',
     alt: 'Car jacked up at the kerb with its wheel removed for a puncture repair, Mobile Tyre Runner van behind',
     title: 'Mobile Puncture Repair, 24/7 | Mobile Tyre Runner',
-    desc: 'Mobile puncture repair at the roadside, at home or at work across Nottinghamshire and Lincolnshire. Repairs to British Standard BS AU 159. Call for a free quote.',
+    desc: 'Mobile puncture repair at the roadside, at home or at work across Nottinghamshire and Lincolnshire. Repairs to BS AU 159. Call for a free quote.',
     h1: 'Mobile puncture repair',
     intro: 'Slow puncture, nail in the tread, tyre going down overnight? We’ll come to you, check the damage and repair it properly if it’s safe to do so. No need to drive on a flat to a garage.',
     what: [
@@ -337,6 +338,12 @@ const towns = [
 const townBySlug = Object.fromEntries(towns.map(t => [t.slug, t]));
 const shortName = t => t.short || t.name;
 
+const homeSteps = [
+  ['Call or WhatsApp us', 'Tell us where you are, your car and your tyre size. A photo on WhatsApp helps.'],
+  ['Get a free quote and ETA', 'We give you a price upfront and an honest arrival time. We aim for 30–45 minutes.'],
+  ['We fix it where you are', 'Roadside, driveway or work car park. Pay by card when the job’s done.'],
+];
+
 const homeFaqs = [
   ['How quickly can you get to me?', 'We aim to be with you within 30–45 minutes. When you call, we’ll give you an honest ETA based on where you are and where our van is.'],
   ['Are you really open 24 hours?', 'Yes. Our helpline is open 24 hours a day, 7 days a week, including weekends and bank holidays.'],
@@ -403,7 +410,7 @@ const website = {
   inLanguage: 'en-GB', publisher: { '@id': BIZ },
 };
 
-function head({ title, desc, url, image = 'van-driveway-home.jpg', imageAlt = 'Mobile Tyre Runner van at a mobile tyre fitting job', schema = [], noindex = false, pageType = 'WebPage', crumbs = null }) {
+function head({ title, desc, url, image = 'van-driveway-home.jpg', imageAlt = 'Mobile Tyre Runner van at a mobile tyre fitting job', schema = [], noindex = false, pageType = 'WebPage', crumbs = null, pageExtra = {} }) {
   const canonical = SITE + url;
   const [iw, ih] = IMG[image];
   const page = {
@@ -411,6 +418,7 @@ function head({ title, desc, url, image = 'van-driveway-home.jpg', imageAlt = 'M
     inLanguage: 'en-GB', isPartOf: { '@id': SITE + '/#website' }, about: { '@id': BIZ },
     primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE}/images/${image}`, width: iw, height: ih },
     dateModified: UPDATED,
+    ...pageExtra,
   };
   if (crumbs) page.breadcrumb = { '@id': canonical + '#breadcrumb' };
   const graph = noindex ? [business] : [business, website, page, ...schema];
@@ -577,8 +585,8 @@ function callbackForm({ heading = 'Can’t talk right now?', tag = 'h2', service
   const opts = ['Not sure / other', ...services.map(s => s.name)];
   return `<div class="callback">
   <${tag}>${heading}</${tag}>
-  <p class="sub">Leave your number and we’ll call you back. For a roadside emergency, calling <a href="${TEL}">${PHONE}</a> is always fastest.</p>
-  <form class="callback-form" action="/api/callback" method="post" novalidate>
+  <p class="sub">Fill this in and press send: WhatsApp opens with your details ready to send to us on <a href="${TEL}">${PHONE}</a>. For a roadside emergency, calling is always fastest.</p>
+  <form class="callback-form" action="/api/callback" method="post" data-wa="${WA_NUMBER}" novalidate>
     <div class="field"><label for="cb-name-${n}">Your name</label><input id="cb-name-${n}" name="name" type="text" autocomplete="name" required maxlength="80"></div>
     <div class="field-row">
       <div class="field"><label for="cb-phone-${n}">Phone number</label><input id="cb-phone-${n}" name="phone" type="tel" autocomplete="tel" inputmode="tel" required pattern="[0-9+()\\s-]{10,20}" maxlength="20"></div>
@@ -590,8 +598,8 @@ function callbackForm({ heading = 'Can’t talk right now?', tag = 'h2', service
     </div>
     <div class="field"><label for="cb-msg-${n}">Tyre size or details <span class="opt">(optional)</span></label><textarea id="cb-msg-${n}" name="message" maxlength="800" placeholder="e.g. 205/55 R16, nail in rear tyre, car is at work until 5pm"></textarea></div>
     <div class="hp" aria-hidden="true"><label for="cb-company-${n}">Company</label><input id="cb-company-${n}" name="company" type="text" tabindex="-1" autocomplete="off"></div>
-    <p class="consent">We’ll only use your details to get back to you about this request. See our <a href="/privacy-policy">privacy policy</a>.</p>
-    <button class="btn btn-call" type="submit">Request a callback</button>
+    <p class="consent">Your details are sent to us on WhatsApp and by email. We’ll only use them to get back to you about this request. See our <a href="/privacy-policy">privacy policy</a>.</p>
+    <button class="btn btn-wa" type="submit">${icon.wa} Send on WhatsApp</button>
     <p class="form-status" role="alert"></p>
   </form>
 </div>`;
@@ -643,6 +651,19 @@ const faqSchema = items => ({
   mainEntity: items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
 });
 
+// Voice / answer-engine hint: the H1 and the intro paragraph answer "what is this page about".
+const speakable = { '@type': 'SpeakableSpecification', cssSelector: ['h1', '.hero-lead'] };
+const howToSchema = (id, name, steps) => ({
+  '@type': 'HowTo', '@id': id, name,
+  step: steps.map(([n, t], i) => ({ '@type': 'HowToStep', position: i + 1, name: n, text: t })),
+});
+const itemListSchema = (id, name, items) => ({
+  '@type': 'ItemList', '@id': id, name, numberOfItems: items.length,
+  itemListElement: items.map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, url: SITE + u })),
+});
+const imageObj = f => ({ '@type': 'ImageObject', url: `${SITE}/images/${f}`, width: IMG[f][0], height: IMG[f][1] });
+const serviceCatalog = name => ({ '@type': 'OfferCatalog', name, itemListElement: services.map(s => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.name, url: `${SITE}/services/${s.slug}` } })) });
+
 const crumbSchema = list => ({
   '@type': 'BreadcrumbList',
   '@id': SITE + list[list.length - 1][1] + '#breadcrumb',
@@ -673,10 +694,16 @@ function writePage(rel, html) {
 writePage('index.html',
   head({
     title: '24 Hour Mobile Tyre Fitting & Repair | Mobile Tyre Runner',
-    desc: '24/7 mobile tyre fitting, roadside tyre change and puncture repair across Nottinghamshire and Lincolnshire. We aim to reach you in 30–45 minutes. Call 07923 141938.',
+    desc: '24/7 mobile tyre fitting, roadside tyre change and puncture repair in Nottinghamshire & Lincolnshire. With you in 30–45 mins. Call 07923 141938.',
     url: '/',
     imageAlt: 'Mobile Tyre Runner van on a driveway beside a car having a new tyre fitted',
-    schema: [faqSchema(homeFaqs)],
+    pageExtra: { mainEntity: { '@id': BIZ }, speakable, mentions: services.map(sv => ({ '@id': `${SITE}/services/${sv.slug}#service` })) },
+    schema: [
+      faqSchema(homeFaqs),
+      howToSchema(SITE + '/#howto', 'How to get a mobile tyre fitter from Mobile Tyre Runner', homeSteps),
+      itemListSchema(SITE + '/#services-list', 'Mobile tyre services', services.map(sv => [sv.name, `/services/${sv.slug}`])),
+      itemListSchema(SITE + '/#areas-list', 'Areas covered', [...areas, ...towns].map(x => [x.name, `/areas/${x.slug}`])),
+    ],
   }) + header('home') + `
 <main id="main">
 <section class="hero">
@@ -725,9 +752,7 @@ ${formSection()}
       <p class="kicker">How it works</p>
       <h2>Back on the road in three steps</h2>
       <ol class="steps grid" style="gap:28px">
-        <li><h3>Call or WhatsApp us</h3><p>Tell us where you are, your car and your tyre size. A photo on WhatsApp helps.</p></li>
-        <li><h3>Get a free quote and ETA</h3><p>We give you a price upfront and an honest arrival time. We aim for 30–45 minutes.</p></li>
-        <li><h3>We fix it where you are</h3><p>Roadside, driveway or work car park. Pay by card when the job’s done.</p></li>
+        ${homeSteps.map(([h, p]) => `<li><h3>${h}</h3><p>${p}</p></li>`).join('\n        ')}
       </ol>
       <div class="btn-row" style="margin-top:28px">${callBtn()}</div>
     </div>
@@ -807,16 +832,22 @@ for (const s of services) {
   writePage(`services/${s.slug}.html`,
     head({
       title: s.title, desc: s.desc, url, image: s.img, imageAlt: s.alt, crumbs: true,
+      pageExtra: { mainEntity: { '@id': SITE + url + '#service' }, speakable },
       schema: [
         {
-          '@type': 'Service', '@id': SITE + url + '#service', name: s.name, serviceType: s.nav, description: s.intro,
-          url: SITE + url, image: SITE + '/images/' + s.img,
+          '@type': 'Service', '@id': SITE + url + '#service', name: s.name, alternateName: s.h1, serviceType: s.nav, description: s.intro,
+          category: 'Mobile tyre fitting and repair',
+          url: SITE + url, image: imageObj(s.img), mainEntityOfPage: { '@id': SITE + url + '#webpage' },
+          audience: { '@type': 'Audience', audienceType: 'Drivers of cars, 4x4s and light vans' },
+          termsOfService: SITE + '/terms',
+          isRelatedTo: services.filter(o => o.slug !== s.slug).map(o => ({ '@id': `${SITE}/services/${o.slug}#service` })),
           provider: { '@id': BIZ }, brand: { '@id': BIZ },
           areaServed: [...areas.map(countyPlace), ...towns.map(cityPlace)],
           hoursAvailable: business.openingHoursSpecification,
           availableChannel: { '@type': 'ServiceChannel', servicePhone: { '@type': 'ContactPoint', telephone: '+447923141938' }, serviceUrl: SITE + '/contact' },
-          offers: { '@type': 'Offer', priceCurrency: 'GBP', availability: 'https://schema.org/InStock', description: 'Free, no-obligation quote by phone or WhatsApp before we set off.' },
+          offers: { '@type': 'Offer', priceCurrency: 'GBP', availability: 'https://schema.org/InStock', description: 'Free, no-obligation quote by phone or WhatsApp before we set off.', areaServed: areas.map(countyPlace), seller: { '@id': BIZ } },
         },
+        howToSchema(SITE + url + '#howto', `How our ${s.nav.toLowerCase()} works`, s.steps),
         faqSchema(s.faqs),
         crumbSchema([['Home', '/'], [s.nav, url]]),
       ],
@@ -893,19 +924,28 @@ for (const a of areas) {
     [`Do you cover the motorways and main roads in ${a.name}?`, `Yes. We regularly help drivers on ${a.roads}. If you’re on a motorway, get behind the barrier and tell us the junction or marker post number.`],
     [`Is your ${a.name} service really 24/7?`, 'Yes. Our helpline is open 24 hours a day, 7 days a week, including weekends and bank holidays.'],
     ['How much will it cost?', 'It depends on your tyre size, brand and the job. Call or WhatsApp us for a free quote before we set off.'],
+    [`Which towns in ${a.name} do you cover?`, `All of ${a.name}, including ${a.towns.slice(0, -1).join(', ')} and ${a.towns[a.towns.length - 1]}, plus the villages in between. Not sure? Call ${PHONE} and we’ll check.`],
+    [`Can you fit tyres at my home or work in ${a.name}?`, 'Yes. We fit tyres on driveways, on the street outside your house and in work car parks, as long as there’s safe, level ground to jack the car up. You don’t need to be with the car the whole time.'],
   ];
+  const countyTowns = towns.filter(t => t.county === a.slug);
   writePage(`areas/${a.slug}.html`,
     head({
-      title: `24 Hour Mobile Tyre Fitting ${a.name} | Mobile Tyre Runner`,
-      desc: `24/7 mobile tyre fitting and puncture repair in ${a.name}, including ${a.towns.slice(0, 4).join(', ')}. Roadside, home or work. We aim to reach you in 30–45 minutes.`,
+      title: `Mobile Tyre Fitting ${a.name}, 24/7 | Mobile Tyre Runner`,
+      desc: `24/7 mobile tyre fitting & puncture repair across ${a.name}: ${a.towns.slice(0, 3).join(', ')} and more. Roadside, home or work, with you in 30–45 mins.`,
       url, image: a.img, imageAlt: a.alt, crumbs: true,
+      pageExtra: { mainEntity: { '@id': SITE + url + '#service' }, speakable },
       schema: [
         {
           '@type': 'Service', '@id': SITE + url + '#service', name: `Mobile tyre fitting in ${a.name}`, serviceType: 'Mobile tyre fitting and repair',
-          url: SITE + url, provider: { '@id': BIZ }, areaServed: countyPlace(a),
+          description: `24 hour mobile tyre fitting, roadside tyre change, puncture repair and locking wheel nut removal across ${a.name}, including ${a.towns.slice(0, 6).join(', ')}. We come to you at the roadside, at home or at work.`,
+          url: SITE + url, image: imageObj(a.img), mainEntityOfPage: { '@id': SITE + url + '#webpage' },
+          provider: { '@id': BIZ },
+          areaServed: { ...countyPlace(a), containsPlace: a.towns.map(n => ({ '@type': 'City', name: n })) },
           hoursAvailable: business.openingHoursSpecification,
-          hasOfferCatalog: { '@type': 'OfferCatalog', name: `Mobile tyre services in ${a.name}`, itemListElement: services.map(s => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.name, url: `${SITE}/services/${s.slug}` } })) },
+          availableChannel: { '@type': 'ServiceChannel', servicePhone: { '@type': 'ContactPoint', telephone: '+447923141938' }, serviceUrl: SITE + '/contact' },
+          hasOfferCatalog: serviceCatalog(`Mobile tyre services in ${a.name}`),
         },
+        itemListSchema(SITE + url + '#towns-list', `Town pages in ${a.name}`, countyTowns.map(t => [t.name, `/areas/${t.slug}`])),
         faqSchema(faqs),
         crumbSchema([['Home', '/'], [a.name, url]]),
       ],
