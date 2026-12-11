@@ -48,7 +48,19 @@ Business details come from the website and the public Companies House record (co
 
 ---
 
-## Day 2: Google Ads conversion tracking (GTM)
+## Day 3 (part 1): Schema on the remaining pages ✅ Done (11 Dec 2026)
+- 8 town pages: `WebPage` `mainEntity` and `speakable`; `Service` now has a category, image size, phone channel, free-quote offer, terms, and links to its county and nearby towns; new `HowTo` built from the visible "How it works" steps
+- Contact: `ContactPage` with `mainEntity` (the business) and call/WhatsApp `CommunicateAction`s; clearer title and description
+- About: `AboutPage` with `mainEntity`, `speakable` and key links; description trimmed to 159 characters
+- Terms and privacy: publisher, author and genre added
+- 404 and thank-you stay `noindex` with only the business entity (deliberate)
+
+## Day 2: Google Ads conversion tracking (GTM): code side ✅ Done (11 Dec 2026), account steps for the owner
+- Ready-to-import GTM container: `docs/gtm/mobile-tyre-runner-gtm-import.json` (3 triggers, 3 Ads conversion tags, 3 GA4 event tags, Google tags, Conversion Linker, enhanced-conversions variable)
+- Step-by-step guide: `docs/GTM-GOOGLE-ADS-SETUP.md`
+- `callback_request` now also sends `click_location` and `form_service`
+
+Original plan:
 - In GTM `GTM-NR4KJX53`, create Custom Event triggers for `phone_click`, `whatsapp_click` and `callback_request`.
 - Link each trigger to a Google Ads conversion action (Calls from website, WhatsApp lead, Callback form).
 - Turn on enhanced conversions for `callback_request`, using the `user_data` variable.

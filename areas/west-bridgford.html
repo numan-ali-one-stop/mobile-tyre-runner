@@ -288,7 +288,17 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     "width": 800,
     "height": 600
    },
-   "dateModified": "2026-12-10",
+   "dateModified": "2026-12-11",
+   "mainEntity": {
+    "@id": "https://mobiletyrerunner.com/areas/west-bridgford#service"
+   },
+   "speakable": {
+    "@type": "SpeakableSpecification",
+    "cssSelector": [
+     "h1",
+     ".hero-lead"
+    ]
+   },
    "breadcrumb": {
     "@id": "https://mobiletyrerunner.com/areas/west-bridgford#breadcrumb"
    }
@@ -298,9 +308,18 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
    "@id": "https://mobiletyrerunner.com/areas/west-bridgford#service",
    "name": "Mobile tyre fitting in West Bridgford",
    "serviceType": "Mobile tyre fitting and repair",
+   "category": "Mobile tyre fitting and repair",
    "description": "West Bridgford sits just south of the Trent, a few minutes from our Nottingham base. We cover the whole of Rushcliffe’s northern edge, from Lady Bay and Trent Bridge out to Edwalton, Gamston, Compton Acres and Ruddington.",
    "url": "https://mobiletyrerunner.com/areas/west-bridgford",
-   "image": "https://mobiletyrerunner.com/images/van-driveway-home.jpg",
+   "image": {
+    "@type": "ImageObject",
+    "url": "https://mobiletyrerunner.com/images/van-driveway-home.jpg",
+    "width": 800,
+    "height": 600
+   },
+   "mainEntityOfPage": {
+    "@id": "https://mobiletyrerunner.com/areas/west-bridgford#webpage"
+   },
    "provider": {
     "@id": "https://mobiletyrerunner.com/#business"
    },
@@ -326,6 +345,38 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
      ],
      "opens": "00:00",
      "closes": "23:59"
+    }
+   ],
+   "availableChannel": {
+    "@type": "ServiceChannel",
+    "servicePhone": {
+     "@type": "ContactPoint",
+     "telephone": "+447923141938"
+    },
+    "serviceUrl": "https://mobiletyrerunner.com/contact"
+   },
+   "offers": {
+    "@type": "Offer",
+    "priceCurrency": "GBP",
+    "availability": "https://schema.org/InStock",
+    "description": "Free, no-obligation quote by phone or WhatsApp before we set off.",
+    "seller": {
+     "@id": "https://mobiletyrerunner.com/#business"
+    }
+   },
+   "termsOfService": "https://mobiletyrerunner.com/terms",
+   "isRelatedTo": [
+    {
+     "@id": "https://mobiletyrerunner.com/areas/nottinghamshire#service"
+    },
+    {
+     "@id": "https://mobiletyrerunner.com/areas/nottingham#service"
+    },
+    {
+     "@id": "https://mobiletyrerunner.com/areas/newark#service"
+    },
+    {
+     "@id": "https://mobiletyrerunner.com/areas/grantham#service"
     }
    ],
    "hasOfferCatalog": {
@@ -366,6 +417,31 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
      }
     ]
    }
+  },
+  {
+   "@type": "HowTo",
+   "@id": "https://mobiletyrerunner.com/areas/west-bridgford#howto",
+   "name": "How to get a mobile tyre fitter in West Bridgford",
+   "step": [
+    {
+     "@type": "HowToStep",
+     "position": 1,
+     "name": "Call or WhatsApp us",
+     "text": "Tell us where you are in West Bridgford, your car and your tyre size (e.g. 205/55 R16 on the sidewall). A WhatsApp photo is perfect."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 2,
+     "name": "Free quote and honest ETA",
+     "text": "We give you a price and a realistic arrival time before we set off, so there are no surprises."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 3,
+     "name": "We fix it where you are",
+     "text": "Roadside, driveway or work car park. We fit or repair the tyre on the spot and you pay by card."
+    }
+   ]
   },
   {
    "@type": "FAQPage",

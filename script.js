@@ -142,7 +142,7 @@
         userData.address.first_name = parts[0];
       }
       window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({ event: 'callback_request', contact_method: 'whatsapp_form', user_data: userData, form_page: location.pathname });
+      window.dataLayer.push({ event: 'callback_request', contact_method: 'whatsapp_form', click_location: 'form', form_service: data.service || '', user_data: userData, form_page: location.pathname });
 
       form.innerHTML =
         '<div class="form-success" role="status">' +

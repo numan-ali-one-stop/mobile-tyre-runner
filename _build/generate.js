@@ -10,7 +10,7 @@ const TEL = 'tel:07923141938';
 const WA_NUMBER = '447923141938'; // same number as PHONE, in international format for wa.me
 const WA = `https://wa.me/${WA_NUMBER}?text=` + encodeURIComponent('Hi, I need a mobile tyre fitter. My location is: ');
 const GTM = 'GTM-NR4KJX53';
-const UPDATED = '2026-12-10'; // sitemap <lastmod>; bump when page content changes
+const UPDATED = '2026-12-11'; // sitemap <lastmod>; bump when page content changes
 
 // Public company details (Companies House, company no. 16153839).
 const COMPANY = {
@@ -880,7 +880,6 @@ ${formSection({ service: s.name })}
     <div class="photo"><img src="/images/${s.extraImg}" alt="${s.extraAlt}" ${dims(s.extraImg)} loading="lazy"></div>
   </div>
 </section>
-
 <section class="section section-dark">
   <div class="container">
     <div class="section-head"><p class="kicker">How it works</p><h2>Simple, fast, done where you are</h2></div>
@@ -1041,19 +1040,31 @@ for (const t of towns) {
   const county = areas.find(a => a.slug === t.county);
   const n = shortName(t);
   const faqs = townFaqsFor(t);
+  const steps = [
+    ['Call or WhatsApp us', `Tell us where you are in ${n}, your car and your tyre size (e.g. 205/55 R16 on the sidewall). A WhatsApp photo is perfect.`],
+    ['Free quote and honest ETA', 'We give you a price and a realistic arrival time before we set off, so there are no surprises.'],
+    ['We fix it where you are', 'Roadside, driveway or work car park. We fit or repair the tyre on the spot and you pay by card.'],
+  ];
   writePage(`areas/${t.slug}.html`,
     head({
       title: `Mobile Tyre Fitting ${n}, 24/7 | Mobile Tyre Runner`,
       desc: t.desc,
       url, image: t.img, imageAlt: t.alt, crumbs: true,
+      pageExtra: { mainEntity: { '@id': SITE + url + '#service' }, speakable },
       schema: [
         {
           '@type': 'Service', '@id': SITE + url + '#service', name: `Mobile tyre fitting in ${t.name}`, serviceType: 'Mobile tyre fitting and repair',
-          description: t.intro[0], url: SITE + url, image: SITE + '/images/' + t.img,
+          category: 'Mobile tyre fitting and repair',
+          description: t.intro[0], url: SITE + url, image: imageObj(t.img), mainEntityOfPage: { '@id': SITE + url + '#webpage' },
           provider: { '@id': BIZ }, areaServed: cityPlace(t),
           hoursAvailable: business.openingHoursSpecification,
-          hasOfferCatalog: { '@type': 'OfferCatalog', name: `Mobile tyre services in ${n}`, itemListElement: services.map(s => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.name, url: `${SITE}/services/${s.slug}` } })) },
+          availableChannel: { '@type': 'ServiceChannel', servicePhone: { '@type': 'ContactPoint', telephone: '+447923141938' }, serviceUrl: SITE + '/contact' },
+          offers: { '@type': 'Offer', priceCurrency: 'GBP', availability: 'https://schema.org/InStock', description: 'Free, no-obligation quote by phone or WhatsApp before we set off.', seller: { '@id': BIZ } },
+          termsOfService: SITE + '/terms',
+          isRelatedTo: [{ '@id': `${SITE}/areas/${county.slug}#service` }, ...t.near.map(sl => ({ '@id': `${SITE}/areas/${sl}#service` }))],
+          hasOfferCatalog: serviceCatalog(`Mobile tyre services in ${n}`),
         },
+        howToSchema(SITE + url + '#howto', `How to get a mobile tyre fitter in ${n}`, steps),
         faqSchema(faqs),
         crumbSchema([['Home', '/'], [county.name, `/areas/${county.slug}`], [n, url]]),
       ],
@@ -1106,9 +1117,7 @@ ${formSection()}
   <div class="container">
     <div class="section-head"><p class="kicker">How it works</p><h2>Back on the road in ${n} in three steps</h2></div>
     <ol class="steps grid grid-3">
-      <li><h3>Call or WhatsApp us</h3><p>Tell us where you are in ${n}, your car and your tyre size (e.g. 205/55 R16 on the sidewall). A WhatsApp photo is perfect.</p></li>
-      <li><h3>Free quote and honest ETA</h3><p>We give you a price and a realistic arrival time before we set off, so there are no surprises.</p></li>
-      <li><h3>We fix it where you are</h3><p>Roadside, driveway or work car park. We fit or repair the tyre on the spot and you pay by card.</p></li>
+      ${steps.map(([h, p]) => `<li><h3>${h}</h3><p>${p}</p></li>`).join('\n      ')}
     </ol>
   </div>
 </section>
@@ -1147,9 +1156,16 @@ ${quoteSection({ place: n })}
 // Contact / callback
 writePage('contact.html',
   head({
-    title: 'Request a Callback | Mobile Tyre Runner',
-    desc: 'Request a callback from Mobile Tyre Runner for mobile tyre fitting or puncture repair. For roadside emergencies call 07923 141938, 24/7.',
+    title: 'Contact Us & Request a Callback | Mobile Tyre Runner',
+    desc: 'Call 07923 141938 or WhatsApp us 24/7 for mobile tyre fitting or puncture repair, or send your details through our quick form for a free quote.',
     url: '/contact', image: 'night-call-out.jpg', pageType: 'ContactPage', crumbs: true,
+    pageExtra: {
+      mainEntity: { '@id': BIZ }, speakable,
+      potentialAction: [
+        { '@type': 'CommunicateAction', name: 'Call Mobile Tyre Runner', target: TEL, recipient: { '@id': BIZ } },
+        { '@type': 'CommunicateAction', name: 'WhatsApp Mobile Tyre Runner', target: `https://wa.me/${WA_NUMBER}`, recipient: { '@id': BIZ } },
+      ],
+    },
     schema: [crumbSchema([['Home', '/'], ['Request a callback', '/contact']])],
   }) + header('contact') + `
 <main id="main">
@@ -1178,8 +1194,9 @@ writePage('contact.html',
 writePage('about.html',
   head({
     title: 'About Mobile Tyre Runner | 24/7 Mobile Tyre Fitters, Nottingham',
-    desc: 'Mobile Tyre Runner Ltd is a Nottingham-based 24 hour mobile tyre fitting company covering Nottinghamshire and Lincolnshire. Over a decade of tyre industry experience.',
+    desc: 'Mobile Tyre Runner Ltd: Nottingham-based 24 hour mobile tyre fitters covering Nottinghamshire and Lincolnshire, with over a decade of tyre industry experience.',
     url: '/about', image: 'car-park-tesla.jpg', imageAlt: 'Mobile Tyre Runner van with 24 hour emergency call out livery', pageType: 'AboutPage', crumbs: true,
+    pageExtra: { mainEntity: { '@id': BIZ }, speakable, significantLink: [SITE + '/contact', ...services.map(sv => `${SITE}/services/${sv.slug}`)] },
     schema: [crumbSchema([['Home', '/'], ['About us', '/about']])],
   }) + header('about') + `
 <main id="main">
@@ -1254,6 +1271,7 @@ writePage('terms.html',
     title: 'Terms & Conditions | Mobile Tyre Runner',
     desc: 'Terms and conditions for mobile tyre fitting, puncture repair and locking wheel nut removal by Mobile Tyre Runner Ltd.',
     url: '/terms', crumbs: true,
+    pageExtra: { publisher: { '@id': BIZ }, author: { '@id': BIZ }, datePublished: '2026-12-09', genre: 'Terms and conditions' },
     schema: [crumbSchema([['Home', '/'], ['Terms & conditions', '/terms']])],
   }) + header('') + `
 <main id="main">
@@ -1340,6 +1358,7 @@ writePage('privacy-policy.html',
     title: 'Privacy Policy | Mobile Tyre Runner',
     desc: 'How Mobile Tyre Runner Ltd collects, uses and protects your personal data.',
     url: '/privacy-policy', crumbs: true,
+    pageExtra: { publisher: { '@id': BIZ }, author: { '@id': BIZ }, genre: 'Privacy policy', significantLink: [SITE + '/privacy-policy#cookies'] },
     schema: [crumbSchema([['Home', '/'], ['Privacy policy', '/privacy-policy']])],
   }) + header('') + `
 <main id="main">

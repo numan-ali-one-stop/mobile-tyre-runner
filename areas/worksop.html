@@ -288,7 +288,17 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     "width": 768,
     "height": 1024
    },
-   "dateModified": "2026-12-10",
+   "dateModified": "2026-12-11",
+   "mainEntity": {
+    "@id": "https://mobiletyrerunner.com/areas/worksop#service"
+   },
+   "speakable": {
+    "@type": "SpeakableSpecification",
+    "cssSelector": [
+     "h1",
+     ".hero-lead"
+    ]
+   },
    "breadcrumb": {
     "@id": "https://mobiletyrerunner.com/areas/worksop#breadcrumb"
    }
@@ -298,9 +308,18 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
    "@id": "https://mobiletyrerunner.com/areas/worksop#service",
    "name": "Mobile tyre fitting in Worksop",
    "serviceType": "Mobile tyre fitting and repair",
+   "category": "Mobile tyre fitting and repair",
    "description": "We cover Worksop and the north of Nottinghamshire, including Gateford, Manton, Shireoaks, Carlton in Lindrick and Langold, and across to Retford.",
    "url": "https://mobiletyrerunner.com/areas/worksop",
-   "image": "https://mobiletyrerunner.com/images/car-park-tesla.jpg",
+   "image": {
+    "@type": "ImageObject",
+    "url": "https://mobiletyrerunner.com/images/car-park-tesla.jpg",
+    "width": 768,
+    "height": 1024
+   },
+   "mainEntityOfPage": {
+    "@id": "https://mobiletyrerunner.com/areas/worksop#webpage"
+   },
    "provider": {
     "@id": "https://mobiletyrerunner.com/#business"
    },
@@ -326,6 +345,38 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
      ],
      "opens": "00:00",
      "closes": "23:59"
+    }
+   ],
+   "availableChannel": {
+    "@type": "ServiceChannel",
+    "servicePhone": {
+     "@type": "ContactPoint",
+     "telephone": "+447923141938"
+    },
+    "serviceUrl": "https://mobiletyrerunner.com/contact"
+   },
+   "offers": {
+    "@type": "Offer",
+    "priceCurrency": "GBP",
+    "availability": "https://schema.org/InStock",
+    "description": "Free, no-obligation quote by phone or WhatsApp before we set off.",
+    "seller": {
+     "@id": "https://mobiletyrerunner.com/#business"
+    }
+   },
+   "termsOfService": "https://mobiletyrerunner.com/terms",
+   "isRelatedTo": [
+    {
+     "@id": "https://mobiletyrerunner.com/areas/nottinghamshire#service"
+    },
+    {
+     "@id": "https://mobiletyrerunner.com/areas/mansfield#service"
+    },
+    {
+     "@id": "https://mobiletyrerunner.com/areas/newark#service"
+    },
+    {
+     "@id": "https://mobiletyrerunner.com/areas/lincoln#service"
     }
    ],
    "hasOfferCatalog": {
@@ -366,6 +417,31 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
      }
     ]
    }
+  },
+  {
+   "@type": "HowTo",
+   "@id": "https://mobiletyrerunner.com/areas/worksop#howto",
+   "name": "How to get a mobile tyre fitter in Worksop",
+   "step": [
+    {
+     "@type": "HowToStep",
+     "position": 1,
+     "name": "Call or WhatsApp us",
+     "text": "Tell us where you are in Worksop, your car and your tyre size (e.g. 205/55 R16 on the sidewall). A WhatsApp photo is perfect."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 2,
+     "name": "Free quote and honest ETA",
+     "text": "We give you a price and a realistic arrival time before we set off, so there are no surprises."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 3,
+     "name": "We fix it where you are",
+     "text": "Roadside, driveway or work car park. We fit or repair the tyre on the spot and you pay by card."
+    }
+   ]
   },
   {
    "@type": "FAQPage",
