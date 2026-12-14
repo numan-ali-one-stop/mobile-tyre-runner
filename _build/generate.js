@@ -10,7 +10,7 @@ const TEL = 'tel:07923141938';
 const WA_NUMBER = '447923141938'; // same number as PHONE, in international format for wa.me
 const WA = `https://wa.me/${WA_NUMBER}?text=` + encodeURIComponent('Hi, I need a mobile tyre fitter. My location is: ');
 const GTM = 'GTM-NR4KJX53';
-const UPDATED = '2026-12-11'; // sitemap <lastmod>; bump when page content changes
+const UPDATED = '2026-12-14'; // sitemap <lastmod>; bump when page content changes
 
 // Public company details (Companies House, company no. 16153839).
 const COMPANY = {
@@ -48,12 +48,129 @@ const icon = {
   menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
 };
 const tick = `<span class="tick">${icon.tick}</span>`;
+
+// Google Business Profile. Update rating/count from the profile now and then (last checked 2026-12-14).
+const GBP = 'https://g.page/r/CYRQVM-MCtgoEBM';
+const REVIEWS = {
+  rating: '4.9',
+  count: 133,
+  url: GBP,                 // opens the profile on Google, where all reviews are listed
+  write: GBP + '/review',   // opens Google's "write a review" box
+  // Real Google reviews only, copied word for word, newest first: [first name + initial, review text, month posted].
+  // Paragraph breaks are written as \n\n inside the text. The first 6 are shown. Dates were converted from Google's "x weeks/months ago" on 2026-12-14.
+  items: [
+    ["Jess", "Amazing experience, got to me in 20 minutes! A really lovely guy as well - thank you!!", "Nov 2026"],
+    ["Newbay Security", "Absolutely brilliant can't praise these guys enough. Stuck on the side of the M1 turned up within 40mins as promised and got us on our way. Really nice guys highly recommended 👍🏻", "Nov 2026"],
+    ["Richard G.", "I had a nightmare morning popping my tyre at work, he came out within the hour changed my tyre, really saved the day. Price was fair. I'm very happy with the service.", "Oct 2026"],
+    ["Lou G.", "Brilliant service yesterday and will definitely be using this company again. Received a WhatsApp after making an initial enquiry about replacing a tyre and my appointment was booked for later in the day. Really convenient as the work was done at home. Professional, friendly and a great price so I'm more than happy to recommend - thankyou 😊", "Sep 2026"],
+    ["Lauren", "Amazing service! Contacted them first thing this morning due to a really flat tyre with not being able to drive it at all, had an instant response and got me booked in today! Managed to squeeze me in earlier than planned and messaged to ask if this was okay! Amazing!\n\nOn arrival to my house, very friendly, replaced my tire with a brand new one within 10 minutes, showed me the damage. Also send me a receipt! Amazing service! Will definitely use again!", "May 2026"],
+    ["Ayesha S.", "Absolutely brilliant service. Had a flat tyre on the way to work and the gentleman arrived so quick fitted a new tyre, and balanced it in under an hour. I was back on the road in no time. Friendly and efficient and very helpful Highly recommend!", "Apr 2026"],
+    ["Fifi N.", "Highly recommend Mobile Tyre Runner!\n\nI never write a review to be honest, but the experience of tyre rescue from Mobile Tyre Runner worth me to write the 1st review on Google.\n\nReached them thru phone, confirmed type size in what’s app, they promised to arrive in 40 mins, and finally they arrived in 20mins.\n\nWe all know how devastated it is when you got a complete flat tyre in middle of the road.  Especially when you are with kids.\nIt’s so thankful to have them, kind and helpful staff, very responsive, efficient & reliable service to fit a new tyre for me!\n\nBig thank you to your team!", "Dec 2025"],
+  ],
+};
+const escHtml = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const star = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg>';
+const stars = `<span class="stars">${star.repeat(5)}</span>`;
+const gLogo = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.6 12.3c0-.8-.1-1.5-.2-2.3H12v4.3h5.9a5 5 0 0 1-2.2 3.3v2.8h3.6c2.1-1.9 3.3-4.8 3.3-8.1z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.6-2.8c-1 .7-2.2 1.1-3.7 1.1-2.9 0-5.3-1.9-6.2-4.5H2.1v2.9A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.8 14.1a6.6 6.6 0 0 1 0-4.2V7H2.1a11 11 0 0 0 0 10z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2A11 11 0 0 0 2.1 7l3.7 2.9C6.7 7.3 9.1 5.4 12 5.4z"/></svg>';
+const reviewsSection = ({ alt = false, place = '' } = {}) => `<section class="section${alt ? ' section-alt' : ''} reviews" id="reviews">
+  <div class="container">
+    <div class="reviews-head">
+      <div class="section-head">
+        <p class="kicker">Google reviews</p>
+        <h2>What our customers say${place ? ` in ${place}` : ''}</h2>
+        <p class="lead">Real reviews from drivers we’ve helped at the roadside, at home and at work.</p>
+      </div>
+      <a class="rating-badge" href="${REVIEWS.url}" target="_blank" rel="noopener">
+        <span class="g">${gLogo}</span>
+        <span><strong>${REVIEWS.rating}</strong> ${stars}<small>${REVIEWS.count}+ Google reviews</small></span>
+      </a>
+    </div>${REVIEWS.items.length ? `
+    <div class="grid grid-3 review-grid">${REVIEWS.items.slice(0, 6).map(([name, text, when]) => `
+      <figure class="review-card">
+        <div class="review-top">${stars}<span class="g">${gLogo}</span></div>
+        <blockquote class="review-text">${text.split('\n\n').map(para => `<p>${escHtml(para).replace(/\n/g, '<br>')}</p>`).join('')}</blockquote>
+        <button class="review-more" type="button" aria-expanded="false" hidden>Read more</button>
+        <figcaption><strong>${escHtml(name)}</strong>${when ? ` · ${when}` : ''}<span class="review-src">on Google</span></figcaption>
+      </figure>`).join('')}
+    </div>` : ''}
+    <div class="btn-row reviews-btns">
+      <a class="btn btn-dark" href="${REVIEWS.url}" target="_blank" rel="noopener">${stars} See all ${REVIEWS.count}+ reviews on Google</a>
+      <a class="btn btn-outline" href="${REVIEWS.write}" target="_blank" rel="noopener">Leave us a review</a>
+    </div>
+  </div>
+</section>
+`;
 const callBtn = (cls = '') => `<a class="btn btn-call ${cls}" href="${TEL}">${icon.phone} Call ${PHONE}</a>`;
 const waBtn = (cls = '') => `<a class="btn btn-wa ${cls}" href="${WA}">${icon.wa} WhatsApp us</a>`;
 
 /* ------------------------------------------------------------------ data */
 
 const services = [
+  {
+    slug: 'emergency-tyre-fitting',
+    nav: 'Emergency Tyre Fitting',
+    name: '24 Hour Emergency Tyre Fitting',
+    short: 'Flat tyre, puncture or blowout, day or night? Our 24 hour emergency mobile tyre fitters come to you and get you moving again.',
+    img: 'night-call-out.jpg',
+    alt: '24 hour emergency tyre fitting call-out at night, Mobile Tyre Runner van headlights on beside a 4x4',
+    title: '24 Hour Emergency Tyre Fitting Near You | Mobile Tyre Runner',
+    desc: '24 hour emergency tyre fitting near you in Nottinghamshire & Lincolnshire. Flat tyre, puncture or blowout? Mobile fitters with you in 30–45 mins. Call now.',
+    keywords: ['emergency tyre fitting', '24 hour emergency tyre fitting', 'emergency tyre fitting near me', 'emergency mobile tyre fitting', '24 hour mobile tyre fitting', 'emergency tyre replacement', 'emergency puncture repair', 'emergency tyre change', 'emergency call out tyre fitter', 'emergency tyre fitting Nottingham', 'emergency tyre fitting Lincoln'],
+    h1: '24 hour emergency tyre fitting near you',
+    intro: 'Flat tyre, puncture or blowout in the middle of the night? Our emergency mobile tyre fitters come to your exact location across Nottinghamshire and Lincolnshire, usually within 30–45 minutes, and fit a new tyre at the roadside, at home or at work.',
+    what: [
+      'Emergency tyre replacement, supplied and fitted where you are',
+      'Emergency puncture repair to BS AU 159 when the tyre is safe to repair',
+      'Blowouts, sidewall damage, slow punctures and flat tyres',
+      'Locking wheel nut removal if the key is lost or broken',
+      'Cars, 4x4s, SUVs and light vans, all common tyre sizes and brands',
+      'Price agreed over the phone before we set off',
+    ],
+    types: [
+      ['roadside-mercedes.jpg', 'Emergency tyre replacement on a Mercedes at the roadside', 'Emergency tyre replacement', 'Blowout, sidewall damage or a tyre torn up by a pothole at 2am? We bring a new tyre and fit it where the car is, 24 hours a day.', '/services/roadside-tyre-fitting', 'Roadside tyre fitting'],
+      ['kerbside-wheel-off.jpg', 'Wheel removed at the kerbside for an emergency puncture repair', 'Emergency puncture repair', 'If the puncture is in the repairable part of the tread, we repair it on the spot to British Standard BS AU 159 instead of selling you a new tyre.', '/services/puncture-repair', 'Puncture repair'],
+      ['home-driveway-kia.jpg', 'Emergency tyre fitting on a home driveway', 'Emergency tyres at home or work', 'Woken up to a flat on the driveway, or found one in the work car park? We fit your emergency tyre where the car is parked.', '/services/home-work-tyre-fitting', 'Tyre fitting at home or work'],
+    ],
+    why: [
+      ['Genuinely 24 hours a day.', 'Our emergency tyre line is answered day and night, including weekends and bank holidays.'],
+      ['Fast response.', 'We aim to reach you within 30–45 minutes and give you an honest arrival time when you call.'],
+      ['Price agreed upfront.', 'You get a clear quote for the tyre and fitting over the phone before the van leaves. No call-out surprises.'],
+      ['Tyres on the van.', 'We carry quality budget, mid-range and premium tyres in the most popular sizes for cars, SUVs and vans.'],
+      ['Fully equipped mobile fitters.', 'Experienced technicians with the jacks, tools and equipment to fit tyres safely at the roadside.'],
+      ['Local to you.', 'A Nottingham-based company covering Nottinghamshire and Lincolnshire, not a national call centre.'],
+    ],
+    seo: [
+      ['What is emergency tyre fitting?', [
+        'Emergency tyre fitting is a mobile service that brings a replacement tyre, and the tools to fit it, to wherever your vehicle has stopped. Instead of waiting for a tow truck or driving on a damaged tyre to a garage, a mobile tyre fitter comes to you, removes the damaged tyre and fits a new one on the spot, or repairs the puncture if it is safe to do so.',
+        'Mobile Tyre Runner offers 24 hour emergency tyre fitting across Nottinghamshire and Lincolnshire, 7 days a week. Whether it is a blowout on the A1, a puncture on the M1, or a flat tyre on your driveway first thing in the morning, our emergency call-out tyre fitters come to you.',
+      ]],
+      ['Emergency tyre fitting near me, wherever you are', [
+        'Our vans cover <a href="/areas/nottinghamshire">Nottinghamshire</a> and <a href="/areas/lincolnshire">Lincolnshire</a>, including <a href="/areas/nottingham">Nottingham</a>, <a href="/areas/west-bridgford">West Bridgford</a>, <a href="/areas/mansfield">Mansfield</a>, <a href="/areas/newark">Newark</a>, <a href="/areas/worksop">Worksop</a>, <a href="/areas/lincoln">Lincoln</a>, <a href="/areas/grantham">Grantham</a> and <a href="/areas/boston">Boston</a>. We regularly attend emergency tyre call-outs on the M1, A1, A46, A52 and A17.',
+        'When you search for “emergency tyre fitting near me”, you want someone who is actually nearby. We are a local company based in Nottingham, so we can give you an honest arrival time, usually 30–45 minutes, rather than passing your job to a national network.',
+      ]],
+      ['When to call an emergency tyre fitter', [
+        'Call us straight away if you have a blowout, a flat tyre, a tyre that keeps losing pressure, visible damage such as a bulge, cut or exposed cord, or a nail or screw in the tread. Driving on a flat or badly damaged tyre is dangerous and can ruin the wheel, and in the UK a tyre with a cut, lump or bulge, or tread below 1.6mm, is illegal to use on the road.',
+        'If your car has a space-saver spare, it is only meant for short, slow journeys. Our emergency tyre replacement service fits a proper tyre so you can carry on as normal.',
+      ]],
+    ],
+    steps: [
+      ['Call or WhatsApp us', 'Tell us where you are (postcode, road name, junction or a WhatsApp location pin), your car and your tyre size. A photo of the tyre helps.'],
+      ['Get a fixed price and ETA', 'We confirm the price and an honest arrival time over the phone, then dispatch the nearest van. We aim to be with you in 30–45 minutes.'],
+      ['We fix it where you are', 'We repair the puncture or fit a new tyre on the spot, set the pressures and torque the wheel nuts. Pay by card when the job’s done.'],
+    ],
+    faqs: [
+      ['Can I get an emergency tyre fitted 24 hours a day?', 'Yes. Our emergency tyre fitting service runs 24 hours a day, 7 days a week, including weekends and bank holidays. Call any time and we’ll send the nearest available mobile tyre fitter.'],
+      ['How quickly can an emergency tyre fitter reach me?', 'We aim to be with you within 30–45 minutes. The exact time depends on where you are, traffic and the tyre size you need, and we’ll give you an honest estimate when you call.'],
+      ['How much does emergency tyre fitting cost?', 'It depends on your tyre size, the brand you choose and the job. We give you a price over the phone before we set off, so you know the cost before we arrive.'],
+      ['Do you carry emergency tyres in my size?', 'Our van carries the most popular car, SUV and van sizes in budget, mid-range and premium brands. Give us the size on the tyre sidewall (e.g. 205/55 R16) and we’ll confirm straight away. For less common sizes we’ll source one as quickly as we can.'],
+      ['Can you repair the puncture instead of replacing the tyre?', 'Often, yes. If the damage is in the central part of the tread and the tyre is otherwise sound, we repair it to BS AU 159. Damage to the sidewall or shoulder, or a tyre that has been driven on flat, needs replacing.'],
+      ['What should I do if I get a flat tyre on the motorway?', 'Don’t try to change a tyre on the hard shoulder or in a live lane. If you can, leave at the next exit or pull into services. If you can’t, get out on the side away from traffic, stand behind the barrier and follow National Highways’ advice. Once you’re somewhere safe, call us and we’ll come to you.'],
+      ['Do you offer emergency tyre fitting in Nottingham and Lincoln?', 'Yes. We provide 24 hour emergency tyre fitting across Nottingham, Lincoln and the whole of Nottinghamshire and Lincolnshire, including Mansfield, Newark, Worksop, West Bridgford, Grantham and Boston.'],
+      ['What details do I need when I call?', 'Your location (postcode, road name, junction or a WhatsApp location pin), your tyre size or car make and model, and whether you have your locking wheel nut key.'],
+    ],
+    extraImg: 'roadside-tyre-change.jpg',
+    extraAlt: 'Emergency roadside tyre change with the Mobile Tyre Runner van parked beside the car',
+  },
   {
     slug: 'roadside-tyre-fitting',
     nav: 'Roadside Tyre Fitting',
@@ -382,7 +499,7 @@ const business = {
     addressCountry: 'GB',
   },
   geo: { '@type': 'GeoCoordinates', latitude: COMPANY.lat, longitude: COMPANY.lng },
-  hasMap: `https://www.google.com/maps/search/?api=1&query=${COMPANY.lat},${COMPANY.lng}`,
+  hasMap: GBP,
   openingHoursSpecification: [{
     '@type': 'OpeningHoursSpecification',
     dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
@@ -402,7 +519,7 @@ const business = {
     name: 'Mobile tyre services',
     itemListElement: services.map(s => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.name, url: `${SITE}/services/${s.slug}` } })),
   },
-  sameAs: ['https://about.me/mobiletyrerunner', `https://find-and-update.company-information.service.gov.uk/company/${COMPANY.number}`],
+  sameAs: [GBP, 'https://about.me/mobiletyrerunner', `https://find-and-update.company-information.service.gov.uk/company/${COMPANY.number}`],
 };
 
 const website = {
@@ -741,11 +858,12 @@ ${formSection()}
       <h2>Whatever’s wrong with your tyre, we come to you</h2>
       <p class="lead">No tow truck, no garage queue. Our fitted-out van brings everything needed to get you back on the road.</p>
     </div>
-    <div class="grid grid-4">${serviceCards()}
+    <div class="grid grid-3">${serviceCards()}
     </div>
   </div>
 </section>
 
+${reviewsSection({ alt: true })}
 <section class="section section-dark">
   <div class="container split">
     <div>
@@ -832,7 +950,7 @@ for (const s of services) {
   writePage(`services/${s.slug}.html`,
     head({
       title: s.title, desc: s.desc, url, image: s.img, imageAlt: s.alt, crumbs: true,
-      pageExtra: { mainEntity: { '@id': SITE + url + '#service' }, speakable },
+      pageExtra: { mainEntity: { '@id': SITE + url + '#service' }, speakable, ...(s.keywords ? { keywords: s.keywords.join(', ') } : {}) },
       schema: [
         {
           '@type': 'Service', '@id': SITE + url + '#service', name: s.name, alternateName: s.h1, serviceType: s.nav, description: s.intro,
@@ -880,15 +998,54 @@ ${formSection({ service: s.name })}
     <div class="photo"><img src="/images/${s.extraImg}" alt="${s.extraAlt}" ${dims(s.extraImg)} loading="lazy"></div>
   </div>
 </section>
-<section class="section section-dark">
+${s.types ? `
+<section class="section section-alt">
   <div class="container">
-    <div class="section-head"><p class="kicker">How it works</p><h2>Simple, fast, done where you are</h2></div>
+    <div class="section-head">
+      <p class="kicker">Our emergency services</p>
+      <h2>24 hour emergency tyre services</h2>
+      <p class="lead">A fully equipped mobile tyre workshop sent to your vehicle any time of day or night, at the roadside, on your driveway or in the work car park.</p>
+    </div>
+    <div class="grid grid-3">${s.types.map(([img, alt, h, p, href, label]) => `
+    <a class="service-card" href="${href}">
+      <div class="media"><img src="/images/${img}" alt="${alt}" ${dims(img)} loading="lazy"></div>
+      <div class="body"><h3>${h}</h3><p>${p}</p><span class="more">${label} →</span></div>
+    </a>`).join('')}
+    </div>
+  </div>
+</section>
+` : ''}${s.why ? `
+<section class="section">
+  <div class="container split reverse">
+    <div>
+      <p class="kicker">Why choose us</p>
+      <h2>Why drivers call us for emergency tyre fitting</h2>
+      <ul class="checklist">
+        ${s.why.map(([b, t]) => `<li>${tick} <span><strong>${b}</strong> ${t}</span></li>`).join('\n        ')}
+      </ul>
+      <div class="btn-row">${callBtn()}${waBtn()}</div>
+    </div>
+    <div class="photo"><img src="/images/car-park-tesla.jpg" alt="Mobile Tyre Runner van with 24 hour emergency call out livery parked beside a Tesla" ${dims('car-park-tesla.jpg')} loading="lazy"></div>
+  </div>
+</section>
+` : ''}<section class="section section-dark">
+  <div class="container">
+    <div class="section-head"><p class="kicker">How it works</p><h2>${s.types ? 'Get your emergency tyre fitted in 3 simple steps' : 'Simple, fast, done where you are'}</h2></div>
     <ol class="steps grid grid-3">
       ${s.steps.map(([h, p]) => `<li><h3>${h}</h3><p>${p}</p></li>`).join('\n      ')}
     </ol>
   </div>
 </section>
 
+${s.seo ? `<section class="section">
+  <div class="container prose">
+    ${s.seo.map(([h, ps]) => `<h2>${h}</h2>
+    ${ps.map(p => `<p>${p}</p>`).join('\n    ')}`).join('\n    ')}
+    <div class="btn-row">${callBtn()}${waBtn()}</div>
+  </div>
+</section>
+
+` : ''}${reviewsSection()}
 <section class="section section-alt">
   <div class="container">
     <div class="section-head">
@@ -904,7 +1061,7 @@ ${formSection({ service: s.name })}
     <div class="section-head"><p class="kicker">Areas</p><h2>Where we cover</h2></div>
     <ul class="towns">${areas.map(a => `<li><a href="/areas/${a.slug}">${a.name}</a></li>`).join('')}${towns.map(t => `<li><a href="/areas/${t.slug}">${s.nav} ${shortName(t)}</a></li>`).join('')}</ul>
     <div class="section-head" style="margin-top:56px"><p class="kicker">Other services</p><h2>We can also help with</h2></div>
-    <div class="grid grid-3">${serviceCards(s.slug)}
+    <div class="grid grid-4">${serviceCards(s.slug)}
     </div>
   </div>
 </section>
@@ -997,11 +1154,12 @@ ${formSection()}
 <section class="section">
   <div class="container">
     <div class="section-head"><p class="kicker">Services in ${a.name}</p><h2>What we can do for you</h2></div>
-    <div class="grid grid-4">${serviceCards()}
+    <div class="grid grid-3">${serviceCards()}
     </div>
   </div>
 </section>
 
+${reviewsSection({ place: `${a.name}` })}
 <section class="section section-alt">
   <div class="container">
     <div class="section-head">
@@ -1090,6 +1248,7 @@ ${formSection()}
       <h2>Your mobile tyre fitter in ${n}</h2>
       ${t.intro.map(p => `<p>${p}</p>`).join('\n      ')}
       <ul class="checklist">
+        <li>${tick} <span><a href="/services/emergency-tyre-fitting">24 hour emergency tyre fitting</a> in ${n} for flat tyres, punctures and blowouts</span></li>
         <li>${tick} <span><a href="/services/roadside-tyre-fitting">Roadside tyre change, supply and fitting</a> in ${n}</span></li>
         <li>${tick} <span><a href="/services/puncture-repair">Puncture repair</a> to British Standard BS AU 159, where it’s safe to repair</span></li>
         <li>${tick} <span><a href="/services/home-work-tyre-fitting">Tyre fitting at home or at work</a></span></li>
@@ -1125,11 +1284,12 @@ ${formSection()}
 <section class="section">
   <div class="container">
     <div class="section-head"><p class="kicker">Services in ${n}</p><h2>What we can do for you</h2></div>
-    <div class="grid grid-4">${serviceCards()}
+    <div class="grid grid-3">${serviceCards()}
     </div>
   </div>
 </section>
 
+${reviewsSection({ place: `${n}` })}
 <section class="section section-alt">
   <div class="container">
     <div class="section-head">
@@ -1241,11 +1401,12 @@ writePage('about.html',
 <section class="section">
   <div class="container">
     <div class="section-head"><p class="kicker">Our services</p><h2>What we do</h2></div>
-    <div class="grid grid-4">${serviceCards()}
+    <div class="grid grid-3">${serviceCards()}
     </div>
   </div>
 </section>
 
+${reviewsSection({ alt: false })}
 <section class="section section-alt">
   <div class="container prose">
     <h2>Company details</h2>

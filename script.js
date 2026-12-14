@@ -162,6 +162,38 @@
     });
   }
 
+  /* ---------------- review cards: "Read more" for long reviews ---------------- */
+  var reviewTexts = document.querySelectorAll('.review-card .review-text');
+  function checkReviews() {
+    for (var i = 0; i < reviewTexts.length; i++) {
+      var t = reviewTexts[i];
+      var btn = t.parentNode.querySelector('.review-more');
+      if (!btn || t.classList.contains('is-open')) continue;
+      var long = t.scrollHeight > t.clientHeight + 2;
+      t.classList.toggle('is-long', long);
+      btn.hidden = !long;
+    }
+  }
+  if (reviewTexts.length) {
+    for (var r = 0; r < reviewTexts.length; r++) {
+      reviewTexts[r].classList.add('is-clamped');
+      (function (t) {
+        var btn = t.parentNode.querySelector('.review-more');
+        if (!btn) return;
+        btn.addEventListener('click', function () {
+          var open = t.classList.toggle('is-open');
+          t.classList.toggle('is-clamped', !open);
+          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          btn.textContent = open ? 'Show less' : 'Read more';
+          if (!open) checkReviews();
+        });
+      })(reviewTexts[r]);
+    }
+    checkReviews();
+    window.addEventListener('resize', checkReviews);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(checkReviews);
+  }
+
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 })();
