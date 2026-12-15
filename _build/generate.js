@@ -10,7 +10,7 @@ const TEL = 'tel:07923141938';
 const WA_NUMBER = '447923141938'; // same number as PHONE, in international format for wa.me
 const WA = `https://wa.me/${WA_NUMBER}?text=` + encodeURIComponent('Hi, I need a mobile tyre fitter. My location is: ');
 const GTM = 'GTM-NR4KJX53';
-const UPDATED = '2026-12-14'; // sitemap <lastmod>; bump when page content changes
+const UPDATED = '2026-12-15'; // sitemap <lastmod>; bump when page content changes
 
 // Public company details (Companies House, company no. 16153839).
 const COMPANY = {
@@ -330,7 +330,7 @@ const towns = [
       ['Can you fit a tyre in a Nottingham city-centre car park?', 'Usually, yes. Tell us which car park and which level the car is on. Some multi-storeys have height barriers, so we check access before we set off and, if the van can’t get in, we agree a safe place to do the job.'],
       ['Do you cover the ring road and the A52 near the QMC?', 'Yes. If you’re stuck on the A6514 ring road or the A52 near the Queen’s Medical Centre, pull in somewhere safe, put your hazards on and tell us the nearest junction or landmark.'],
     ],
-    near: ['west-bridgford', 'mansfield', 'newark'],
+    near: ['west-bridgford', 'beeston', 'arnold', 'hucknall', 'carlton-gedling', 'stapleford'],
   },
   {
     slug: 'west-bridgford', name: 'West Bridgford', county: 'nottinghamshire', postcodes: 'NG2, NG11 and NG12',
@@ -348,6 +348,92 @@ const towns = [
       ['Can you fit tyres while I’m at work in West Bridgford?', 'Yes. Let us know where the car is parked and how to get the keys (and the locking wheel nut key, if you have one), and we’ll fit the tyres while you work.'],
     ],
     near: ['nottingham', 'newark', 'grantham'],
+  },
+  // Nottingham sub-locations (parent: 'nottingham'): breadcrumb and schema sit under the Nottingham page.
+  {
+    slug: 'beeston', name: 'Beeston', county: 'nottinghamshire', parent: 'nottingham', borough: 'Broxtowe', postcodes: 'NG9',
+    img: 'workplace-car-park-bmw.jpg', alt: 'Mobile tyre fitting in a workplace car park, the kind of job we do every week around Beeston',
+    desc: 'Mobile tyre fitting in Beeston, Chilwell, Attenborough and Toton. 24/7 roadside tyre change, puncture repair and fitting at home or work. Call 07923 141938.',
+    lead: 'Flat tyre in Beeston, a puncture on the drive in Chilwell, or a blowout on the A52? We come to you with the tyre and the tools, 24 hours a day.',
+    intro: [
+      'Beeston is only a few miles from our base in the west of Nottingham, so it’s one of the quickest places for us to reach. We cover the whole town and the Broxtowe neighbourhoods around it, from Beeston Rylands and Attenborough to Chilwell, Toton and Bramcote.',
+      'A lot of our Beeston work is in car parks and on driveways: people at the big workplaces and the university campus who find a flat at the end of the day, and residents with a slow puncture on the drive. We also help drivers stuck on the A52 and on the roads out to M1 junction 25.',
+    ],
+    places: ['Beeston town centre', 'Beeston Rylands', 'Chilwell', 'Attenborough', 'Toton', 'Bramcote', 'Lenton Abbey', 'Dunkirk', 'University Park'],
+    roads: 'the A52 Brian Clough Way, the A6005 through Beeston, Chilwell and Toton, and M1 junction 25',
+    faqs: [
+      ['Can you fit a tyre at the university or a Beeston workplace car park?', 'Yes. Tell us which car park and where the car is, and let us know about any barrier or permit system so we can get the van to it. If you can leave us the keys and the locking wheel nut key, you don’t need to wait with the car.'],
+      ['Do you cover Chilwell, Toton and Attenborough?', 'Yes. Chilwell, Toton, Attenborough and Bramcote are all part of our Beeston area, along with the streets around the tram stops.'],
+    ],
+    near: ['stapleford', 'nottingham', 'west-bridgford'],
+  },
+  {
+    slug: 'arnold', name: 'Arnold', county: 'nottinghamshire', parent: 'nottingham', borough: 'Gedling', postcodes: 'NG5 and NG14',
+    img: 'home-driveway-kia.jpg', alt: 'Tyre being fitted on a home driveway by Mobile Tyre Runner, as we do across Arnold',
+    desc: 'Mobile tyre fitting in Arnold, Daybrook, Redhill and Woodthorpe. 24/7 puncture repair and new tyres at home, work or the roadside. Call 07923 141938.',
+    lead: 'Puncture on the driveway in Arnold, or a flat on the A60 Mansfield Road? We come to you, day or night, and fit the tyre on the spot.',
+    intro: [
+      'We cover Arnold and the north side of Nottingham in Gedling borough, including Daybrook, Redhill, Woodthorpe, Arno Vale and Killisick, out to Bestwood Village and Calverton.',
+      'Most Arnold call-outs are to homes and to shop and work car parks around Front Street, plus drivers caught out on the A60 Mansfield Road or the A614 heading north. We give you a price and an honest arrival time before we set off.',
+    ],
+    places: ['Arnold town centre', 'Daybrook', 'Redhill', 'Woodthorpe', 'Arno Vale', 'Killisick', 'Mapperley Plains', 'Bestwood Village', 'Calverton'],
+    roads: 'the A60 Mansfield Road, the A614 towards Ollerton and the B684 Mapperley Plains',
+    faqs: [
+      ['Can you come out to Calverton and Bestwood Village?', 'Yes. Calverton, Bestwood Village and the lanes between them and Arnold are all covered. If you’re on a country lane, pull in somewhere safe and send us a WhatsApp location pin.'],
+      ['I’ve got a slow puncture on the drive in Arnold. Is it worth repairing?', 'Often, yes. If the nail or screw is in the central part of the tread and the tyre hasn’t been driven on flat, we can usually repair it to BS AU 159 on your driveway. If it can’t be repaired safely, we’ll tell you and can fit a new tyre there and then.'],
+    ],
+    near: ['carlton-gedling', 'hucknall', 'nottingham'],
+  },
+  {
+    slug: 'hucknall', name: 'Hucknall', county: 'nottinghamshire', parent: 'nottingham', borough: 'Ashfield', postcodes: 'NG15',
+    img: 'roadside-mercedes.jpg', alt: 'Roadside tyre change with the wheel off and the Mobile Tyre Runner van behind, as we do around Hucknall',
+    desc: 'Mobile tyre fitting in Hucknall, Linby, Papplewick and Bestwood. 24/7 roadside tyre change, puncture repair and fitting at home. Call 07923 141938.',
+    lead: 'Flat tyre in Hucknall, on the A611 bypass or near M1 junction 27? We bring the tyre to you and fit it where you are, 24 hours a day.',
+    intro: [
+      'We cover Hucknall and the villages around it, including Butler’s Hill, Broomhill, Linby, Papplewick and Bestwood, up towards Annesley and across to Watnall. Hucknall is a short drive up the A611 from our base in the north-west of Nottingham.',
+      'As well as fitting tyres on driveways and at work, we get roadside calls from drivers on the A611 Hucknall bypass and the A608 towards M1 junction 27. If you come back to a flat at the tram park and ride, we can sort that too.',
+    ],
+    places: ['Hucknall town centre', 'Butler’s Hill', 'Broomhill', 'Linby', 'Papplewick', 'Bestwood', 'Watnall', 'Annesley'],
+    roads: 'the A611 Hucknall bypass, the A608 to M1 junction 27 and the roads around the tram terminus',
+    faqs: [
+      ['Can you help if I get a flat at the Hucknall tram park and ride?', 'Yes. Tell us roughly where in the car park the car is and the registration. If you can’t wait around, let us know and we’ll arrange a time to meet you back at the car.'],
+      ['Do you cover M1 junction 27?', 'Yes. If you have a flat near junction 27, leave the motorway if you safely can and stop somewhere away from traffic. On the motorway itself, wait behind the barrier and follow National Highways’ advice. Once you’re somewhere safe, we’ll come to you.'],
+    ],
+    near: ['arnold', 'nottingham', 'mansfield'],
+  },
+  {
+    slug: 'carlton-gedling', name: 'Carlton & Gedling', county: 'nottinghamshire', parent: 'nottingham', borough: 'Gedling', postcodes: 'NG3, NG4 and NG14',
+    img: 'kerbside-wheel-off.jpg', alt: 'Car at the kerb with a wheel off for a puncture repair, as we do across Carlton and Gedling',
+    desc: 'Mobile tyre fitting in Carlton, Gedling, Netherfield, Colwick and Mapperley. 24/7 puncture repair and new tyres at home, work or roadside. Call 07923 141938.',
+    lead: 'Flat tyre in Carlton, Gedling or Netherfield? A puncture in a Colwick car park? We come to you, 24 hours a day.',
+    intro: [
+      'We cover the east side of Nottingham in Gedling borough: Carlton, Gedling, Netherfield, Colwick and Mapperley, out to Burton Joyce, Lambley and Stoke Bardolph.',
+      'This side of the city mixes busy work and shopping areas, such as Colwick and the retail parks at Netherfield, with quiet residential streets. We fit tyres in work and retail car parks, on driveways and at the roadside on the A612 and the Gedling Access Road.',
+    ],
+    places: ['Carlton', 'Gedling', 'Netherfield', 'Colwick', 'Mapperley', 'Westdale Lane', 'Burton Joyce', 'Lambley', 'Stoke Bardolph'],
+    roads: 'the A612 through Colwick and Netherfield to Burton Joyce, the Gedling Access Road, Carlton Hill and the B684 Mapperley Plains',
+    faqs: [
+      ['Do you cover Netherfield and the Colwick industrial estate?', 'Yes. We fit tyres in work and retail car parks in Netherfield and Colwick. Tell us the business name or unit number and where the car is parked.'],
+      ['Can you get to Burton Joyce and Lambley?', 'Yes. Burton Joyce, Lambley, Stoke Bardolph and the villages east of Gedling are all covered. Send us a WhatsApp location pin if the car is on a lane or in a field entrance.'],
+    ],
+    near: ['arnold', 'nottingham', 'west-bridgford'],
+  },
+  {
+    slug: 'stapleford', name: 'Stapleford', county: 'nottinghamshire', parent: 'nottingham', borough: 'Broxtowe', postcodes: 'NG9',
+    img: 'roadside-tyre-change.jpg', alt: 'Roadside tyre change with the Mobile Tyre Runner van parked alongside, as we do near Stapleford and M1 junction 25',
+    desc: 'Mobile tyre fitting in Stapleford, Bramcote and Trowell, near M1 junction 25 and the A52. 24/7 roadside tyre change and puncture repair. Call 07923 141938.',
+    lead: 'Blowout near M1 junction 25, a flat by Bardills roundabout, or a puncture on the drive in Stapleford? We come to you, day or night.',
+    intro: [
+      'We cover Stapleford and the west of Broxtowe, including Bramcote, Bramcote Hills, Trowell and the edge of Toton, a short drive from our base in the west of Nottingham.',
+      'Stapleford sits right next to M1 junction 25 and the A52 Brian Clough Way, so many of our call-outs here are roadside: drivers who have had a blowout or a puncture and pulled off at the junction, on the A52 or near Bardills roundabout. We also fit tyres on driveways and in work car parks across the town.',
+    ],
+    places: ['Stapleford town centre', 'Bramcote', 'Bramcote Hills', 'Trowell', 'Toton', 'Trowell services (M1)'],
+    roads: 'M1 junction 25 and the stretch past Trowell services, the A52 Brian Clough Way and the A6007 at Bardills roundabout',
+    faqs: [
+      ['I’ve got a flat near M1 junction 25. What should I do?', 'Don’t try to change a tyre on the hard shoulder. Leave at the junction if you safely can and stop somewhere away from traffic, such as a side road or car park. If you can’t, get out on the side away from traffic, wait behind the barrier and follow National Highways’ advice. Once you’re safe, tell us where you are and we’ll come to you.'],
+      ['Do you cover Trowell services?', 'Yes. If you’ve pulled into Trowell services on the M1 with a puncture or a damaged tyre, tell us which side of the motorway you’re on and where you’ve parked, and we’ll come to you.'],
+    ],
+    near: ['beeston', 'nottingham', 'hucknall'],
   },
   {
     slug: 'mansfield', name: 'Mansfield', county: 'nottinghamshire', postcodes: 'NG17, NG18, NG19 and NG20',
@@ -474,7 +560,23 @@ const homeFaqs = [
 
 const BIZ = SITE + '/#business';
 const countyPlace = a => ({ '@type': 'AdministrativeArea', name: a.name, containedInPlace: { '@type': 'Country', name: 'United Kingdom' } });
-const cityPlace = t => ({ '@type': 'City', name: t.name, containedInPlace: { '@type': 'AdministrativeArea', name: areas.find(a => a.slug === t.county).name } });
+// Wikipedia pages that identify each town for search engines (all checked 2026-12-15).
+const WIKI = {
+  nottingham: 'Nottingham', 'west-bridgford': 'West_Bridgford', beeston: 'Beeston,_Nottinghamshire', arnold: 'Arnold,_Nottinghamshire',
+  hucknall: 'Hucknall', 'carlton-gedling': 'Carlton,_Nottinghamshire', stapleford: 'Stapleford,_Nottinghamshire', mansfield: 'Mansfield',
+  newark: 'Newark-on-Trent', worksop: 'Worksop', lincoln: 'Lincoln,_England', grantham: 'Grantham', boston: 'Boston,_Lincolnshire',
+};
+const cityPlace = t => {
+  const county = { '@type': 'AdministrativeArea', name: areas.find(a => a.slug === t.county).name };
+  const place = {
+    '@type': 'City', name: t.name,
+    containedInPlace: t.borough ? { '@type': 'AdministrativeArea', name: `Borough of ${t.borough}`, containedInPlace: county } : county,
+  };
+  if (WIKI[t.slug]) place.sameAs = 'https://en.wikipedia.org/wiki/' + WIKI[t.slug];
+  return place;
+};
+// Neighbourhoods listed on a town page, each placed inside that town.
+const localPlaces = t => t.places.map(name => ({ '@type': 'Place', name, containedInPlace: { '@type': 'City', name: t.name } }));
 
 const business = {
   '@type': 'AutoRepair',
@@ -1198,6 +1300,9 @@ for (const t of towns) {
   const county = areas.find(a => a.slug === t.county);
   const n = shortName(t);
   const faqs = townFaqsFor(t);
+  const parent = t.parent ? townBySlug[t.parent] : null;
+  const children = towns.filter(c => c.parent === t.slug);
+  const crumbs = [['Home', '/'], [county.name, `/areas/${county.slug}`], ...(parent ? [[shortName(parent), `/areas/${parent.slug}`]] : []), [n, url]];
   const steps = [
     ['Call or WhatsApp us', `Tell us where you are in ${n}, your car and your tyre size (e.g. 205/55 R16 on the sidewall). A WhatsApp photo is perfect.`],
     ['Free quote and honest ETA', 'We give you a price and a realistic arrival time before we set off, so there are no surprises.'],
@@ -1214,24 +1319,25 @@ for (const t of towns) {
           '@type': 'Service', '@id': SITE + url + '#service', name: `Mobile tyre fitting in ${t.name}`, serviceType: 'Mobile tyre fitting and repair',
           category: 'Mobile tyre fitting and repair',
           description: t.intro[0], url: SITE + url, image: imageObj(t.img), mainEntityOfPage: { '@id': SITE + url + '#webpage' },
-          provider: { '@id': BIZ }, areaServed: cityPlace(t),
+          provider: { '@id': BIZ }, areaServed: [cityPlace(t), ...localPlaces(t)],
           hoursAvailable: business.openingHoursSpecification,
           availableChannel: { '@type': 'ServiceChannel', servicePhone: { '@type': 'ContactPoint', telephone: '+447923141938' }, serviceUrl: SITE + '/contact' },
           offers: { '@type': 'Offer', priceCurrency: 'GBP', availability: 'https://schema.org/InStock', description: 'Free, no-obligation quote by phone or WhatsApp before we set off.', seller: { '@id': BIZ } },
           termsOfService: SITE + '/terms',
-          isRelatedTo: [{ '@id': `${SITE}/areas/${county.slug}#service` }, ...t.near.map(sl => ({ '@id': `${SITE}/areas/${sl}#service` }))],
+          isRelatedTo: [...new Set([county.slug, ...(parent ? [parent.slug] : []), ...children.map(c => c.slug), ...t.near])].map(sl => ({ '@id': `${SITE}/areas/${sl}#service` })),
           hasOfferCatalog: serviceCatalog(`Mobile tyre services in ${n}`),
         },
         howToSchema(SITE + url + '#howto', `How to get a mobile tyre fitter in ${n}`, steps),
         faqSchema(faqs),
-        crumbSchema([['Home', '/'], [county.name, `/areas/${county.slug}`], [n, url]]),
+        crumbSchema(crumbs),
+        ...(children.length ? [itemListSchema(SITE + url + '#local-areas', `Mobile tyre fitting areas around ${n}`, children.map(c => [`Mobile tyre fitting ${shortName(c)}`, `/areas/${c.slug}`]))] : []),
       ],
     }) + header(t.slug) + `
 <main id="main">
 <section class="hero page-hero">
   <div class="hero-bg"><img src="/images/${t.img}" alt="" ${dims(t.img)} fetchpriority="high"></div>
   <div class="container">
-    <p class="breadcrumb"><a href="/">Home</a> / <a href="/areas/${county.slug}">${county.name}</a> / ${n}</p>
+    <p class="breadcrumb"><a href="/">Home</a> / <a href="/areas/${county.slug}">${county.name}</a> / ${parent ? `<a href="/areas/${parent.slug}">${shortName(parent)}</a> / ` : ''}${n}</p>
     <span class="hero-eyebrow"><span class="pulse" aria-hidden="true"></span> Covering ${n} 24/7</span>
     <h1>Mobile tyre fitting in ${t.name}</h1>
     <p class="hero-lead">${t.lead}</p>
@@ -1268,7 +1374,10 @@ ${formSection()}
       <p class="lead">Including these areas (postcodes ${t.postcodes}) and everywhere in between. Not listed? Call us to check.</p>
     </div>
     <ul class="towns">${t.places.map(p => `<li>${p}</li>`).join('')}</ul>
-    <p style="margin-top:24px">On the road, we help drivers on ${t.roads}.</p>
+    <p style="margin-top:24px">On the road, we help drivers on ${t.roads}.</p>${children.length ? `
+    <h3 style="margin-top:32px">Local pages around ${n}</h3>
+    <ul class="towns">${children.map(c => `<li><a href="/areas/${c.slug}">Mobile tyre fitting ${shortName(c)}</a></li>`).join('')}</ul>` : ''}${parent ? `
+    <p style="margin-top:16px">Part of our <a href="/areas/${parent.slug}">mobile tyre fitting service across ${shortName(parent)}</a>.</p>` : ''}
   </div>
 </section>
 

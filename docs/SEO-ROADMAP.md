@@ -84,6 +84,14 @@ Original plan:
 - Add long cache headers for CSS, JS and fonts in `vercel.json`.
 - Test with PageSpeed Insights on mobile, aiming for LCP under 2.5 s and CLS under 0.1.
 
+## Day 6 (part 1): Nottingham sub-location pages ✅ Done (15 Dec 2026)
+- 5 new pages under Nottingham, each with its own local content, estates, roads, postcodes and FAQs:
+  `/areas/beeston`, `/areas/arnold`, `/areas/hucknall`, `/areas/carlton-gedling`, `/areas/stapleford`
+- Breadcrumb (page and schema): Home → Nottinghamshire → Nottingham → town
+- Schema on every town page: the town is placed in its borough and county and linked to its Wikipedia page (`sameAs`); `areaServed` lists each neighbourhood; `isRelatedTo` links county, parent, child and nearby town services
+- Nottingham page: new "Local pages around Nottingham" links plus an `ItemList` of the 5 sub-location pages
+- Next batch: Bulwell, Clifton, Wollaton, Bingham, Eastwood and Kimberley
+
 ## Day 6: Town pages, second batch
 - Add Sleaford, Gainsborough, Retford, Hucknall, Beeston, Arnold, Sutton-in-Ashfield, Spalding, Stamford and Louth.
 - Each needs unique local content in the same format as Day 1, not copy-paste.
