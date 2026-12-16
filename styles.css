@@ -464,3 +464,7 @@ p { margin: 0 0 1em; }
 @media (max-width: 479px) { .reviews-btns .btn { flex: 1 1 100%; white-space: normal; } .rating-badge { width: 100%; } }
 /* keep the button's space on short reviews so every closed card is the same height */
 .review-text.is-clamped + .review-more[hidden] { display: block; visibility: hidden; }
+
+/* Areas menu has many places: two columns so it fits on a laptop screen */
+.nav .sub-wide { min-width: 460px; }
+.nav .has-sub:hover .sub-wide, .nav .has-sub:focus-within .sub-wide { display: grid; grid-template-columns: 1fr 1fr; }

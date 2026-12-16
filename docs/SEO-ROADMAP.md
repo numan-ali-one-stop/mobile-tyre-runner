@@ -90,7 +90,12 @@ Original plan:
 - Breadcrumb (page and schema): Home → Nottinghamshire → Nottingham → town
 - Schema on every town page: the town is placed in its borough and county and linked to its Wikipedia page (`sameAs`); `areaServed` lists each neighbourhood; `isRelatedTo` links county, parent, child and nearby town services
 - Nottingham page: new "Local pages around Nottingham" links plus an `ItemList` of the 5 sub-location pages
-- Next batch: Bulwell, Clifton, Wollaton, Bingham, Eastwood and Kimberley
+
+## Day 6 (part 2): Nottingham sub-location pages, second batch ✅ Done (16 Dec 2026)
+- 5 more pages: `/areas/bulwell`, `/areas/clifton`, `/areas/wollaton`, `/areas/bingham`, `/areas/eastwood-kimberley`
+- Schema: city districts sit inside the City of Nottingham; towns sit inside their council area; two-town pages list both towns
+- Corrections to part 1: Ashfield is a district, not a borough; Bardills roundabout is A52/B6003; surrounding villages are no longer marked as inside the town
+- Reviews heading no longer names the town, because the reviews are from all customers
 
 ## Day 6: Town pages, second batch
 - Add Sleaford, Gainsborough, Retford, Hucknall, Beeston, Arnold, Sutton-in-Ashfield, Spalding, Stamford and Louth.
