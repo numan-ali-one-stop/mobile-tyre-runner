@@ -97,6 +97,11 @@ Original plan:
 - Corrections to part 1: Ashfield is a district, not a borough; Bardills roundabout is A52/B6003; surrounding villages are no longer marked as inside the town
 - Reviews heading no longer names the town, because the reviews are from all customers
 
+## Day 6 (part 3): Villages and small towns around Nottingham ✅ Done (17 Dec 2026)
+- 6 pages: `/areas/ruddington` (NG11), `/areas/radcliffe-on-trent`, `/areas/keyworth`, `/areas/cotgrave` (NG12), `/areas/calverton`, `/areas/burton-joyce` (NG14)
+- Postcodes checked against postcodes.io (ONS data); every town page now carries its postcode districts in the schema (`address.postalCode`)
+- Place names on a town page now link to that place’s own page where one exists (e.g. Ruddington on West Bridgford)
+
 ## Day 6: Town pages, second batch
 - Add Sleaford, Gainsborough, Retford, Hucknall, Beeston, Arnold, Sutton-in-Ashfield, Spalding, Stamford and Louth.
 - Each needs unique local content in the same format as Day 1, not copy-paste.

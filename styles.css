@@ -186,6 +186,15 @@ p { margin: 0 0 1em; }
 .hero-points li { display: flex; gap: 10px; align-items: flex-start; }
 .tick { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--red-strong); display: grid; place-items: center; margin-top: 2px; }
 .tick svg { width: 14px; height: 14px; color: #fff; }
+.hero-postcodes { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 18px; }
+.hero-postcodes-label { display: inline-flex; align-items: center; gap: 6px; font-size: .95rem; font-weight: 600; color: #fff; }
+.hero-postcodes-label svg { width: 18px; height: 18px; color: var(--red); }
+.pc-chip { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.25); color: #fff; font-size: .95rem; font-weight: 700; padding: 3px 10px; border-radius: 6px; }
+.pc-more { color: #fff; font-size: .95rem; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.postcode-box { margin-top: 28px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; }
+.postcode-box h3 { margin: 0 0 12px; }
+.pc-list { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
+.pc-list li { background: var(--paper-2); border: 1px solid var(--line); border-radius: 6px; padding: 4px 12px; font-weight: 700; }
 .page-hero .container { padding-top: 44px; padding-bottom: 44px; }
 .page-hero h1 { max-width: 18ch; font-size: clamp(2.2rem, 6vw, 3.6rem); }
 .breadcrumb { font-size: .9rem; color: var(--muted-on-dark); margin-bottom: 14px; }
@@ -468,3 +477,6 @@ p { margin: 0 0 1em; }
 /* Areas menu has many places: two columns so it fits on a laptop screen */
 .nav .sub-wide { min-width: 460px; }
 .nav .has-sub:hover .sub-wide, .nav .has-sub:focus-within .sub-wide { display: grid; grid-template-columns: 1fr 1fr; }
+/* 26+ places: three columns, anchored under the menu so it stays on screen */
+.nav .sub-wide { min-width: 600px; left: 50%; transform: translateX(-50%); }
+.nav .has-sub:hover .sub-wide, .nav .has-sub:focus-within .sub-wide { grid-template-columns: repeat(3, 1fr); }
