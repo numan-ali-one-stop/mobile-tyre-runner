@@ -5,3 +5,8 @@
 dist
 node_modules
 !.env.example
+.cache
+
+# Search Console exports and screenshots saved in the repo root (never deploy or commit)
+/*.csv
+/Screenshot *.png

@@ -4,7 +4,9 @@
   "scripts": {
     "build": "node scripts/build-cloudflare.js",
     "dev": "npm run build && wrangler dev",
-    "deploy": "npm run build && wrangler deploy"
+    "deploy": "npm run build && wrangler deploy",
+    "validate:schema": "node scripts/validate-schema.js",
+    "indexnow": "node scripts/indexnow.js"
   },
   "devDependencies": {
     "wrangler": "4.138.0"

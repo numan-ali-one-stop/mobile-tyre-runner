@@ -19,6 +19,9 @@ The site is plain HTML/CSS/JS. Vercel serves the static pages from `dist/` and r
 | `api/callback.js` | `POST /api/callback` – emails callback requests via Resend |
 | `api/healthz.js` | `GET /healthz` – uptime check (returns `ok`) |
 | `scripts/build-cloudflare.js` | Copies only the public files into `dist/` (used by Vercel and Cloudflare) |
+| `scripts/validate-schema.js` | Checks JSON-LD and SEO tags on every page (`npm run validate:schema`; `--live` also checks the live sitemap) |
+| `scripts/indexnow.js` | Sends sitemap URLs to Bing/IndexNow (dry run by default; `--submit` after a deploy) |
+| `<key>.txt` (32 hex chars) | IndexNow key file, copied to `dist/` by the build |
 | `vercel.json` | Vercel build, clean URLs, headers, www → apex redirect |
 
 **Edit `_build/generate.js`, not generated HTML, when changing generated page content.**
@@ -86,8 +89,11 @@ The site retains the existing Google Tag Manager container and Consent Mode beha
 
 - Company details (Companies House number, registered office, geo) live in `COMPANY` at the top of `_build/generate.js`. They feed the schema, the footer, the privacy policy, the About page, the Terms page and `llms.txt`.
 - Town pages are in the `towns` array. Add a town there (with unique copy) and it gets a page, sitemap entry, nav/footer links and schema.
-- Bump `UPDATED` when content changes (sitemap `<lastmod>` and `dateModified`).
+- When content changes, set `UPDATED` to today's date and regenerate. Only pages whose content changed get the new sitemap `<lastmod>` and `dateModified`. The per-page hashes are kept in `_build/lastmod.json`; commit it with the HTML.
+- Redirects for removed URLs (`/areas/derbyshire`, `/areas/leicestershire` → `/areas/nottinghamshire`) live in `vercel.json` and are mirrored in `src/worker.js`.
 - `llms.txt` is generated and copied to `dist/`.
+- After regenerating, run `npm run validate:schema` (must show 0 errors). After a deploy, run `node scripts/validate-schema.js --live` and `node scripts/indexnow.js --submit`.
+- Search Console / Bing verification: `GSC_VERIFICATION` / `BING_VERIFICATION` in `_build/generate.js` (only if not verified by DNS). See [docs/SEARCH-CONSOLE-BING-SETUP.md](docs/SEARCH-CONSOLE-BING-SETUP.md).
 - See [docs/SEO-ROADMAP.md](docs/SEO-ROADMAP.md) for the plan.
 
 ## Before launch

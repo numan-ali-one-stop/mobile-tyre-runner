@@ -11,8 +11,14 @@ const rootFiles = fs
   .readdirSync(root)
   .filter((name) => name.endsWith(".html"));
 
+// IndexNow key file (<32 hex chars>.txt), served at the site root; see scripts/indexnow.js.
+const indexNowKeyFiles = fs
+  .readdirSync(root)
+  .filter((name) => /^[0-9a-f]{32}\.txt$/.test(name));
+
 for (const name of [
   ...rootFiles,
+  ...indexNowKeyFiles,
   "styles.css",
   "script.js",
   "favicon.svg",

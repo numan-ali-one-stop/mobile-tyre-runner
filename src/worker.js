@@ -206,9 +206,27 @@ async function handleCallback(request, env) {
     : Response.redirect(new URL("/thank-you", request.url), 303);
 }
 
+// Permanent redirects for URLs that used to exist (keep in step with "redirects" in vercel.json).
+// Derbyshire and Leicestershire were removed from the service area on 2026-11-23.
+const REDIRECTS = {
+  "/areas/derbyshire": "/areas/nottinghamshire",
+  "/areas/derbyshire.html": "/areas/nottinghamshire",
+  "/areas/leicestershire": "/areas/nottinghamshire",
+  "/areas/leicestershire.html": "/areas/nottinghamshire",
+};
+
+function redirectFor(url) {
+  const path = url.pathname.length > 1 ? url.pathname.replace(/\/+$/, "") : url.pathname;
+  const to = REDIRECTS[path];
+  return to ? Response.redirect(new URL(to, url.origin).toString(), 301) : null;
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+
+    const redirect = redirectFor(url);
+    if (redirect) return redirect;
 
     if (url.pathname === "/healthz") {
       return new Response("ok", {

@@ -67,10 +67,37 @@ Original plan:
 - Add GA4 events with the `click_location` parameter. Check everything in GTM Preview and in Ads Tag Assistant.
 - Set up call assets and a "Calls from ads" conversion in Google Ads.
 
-## Day 3: Search Console, Bing and schema checks
-- Verify the domain in Google Search Console (DNS) and Bing Webmaster Tools, then submit `sitemap.xml`.
-- Request indexing for the 10 new pages.
-- Run every page type through the Rich Results Test and the Schema.org validator, and fix any warnings.
+## Day 3 (part 2): Search Console, Bing and schema checks: code side ✅ Done (18 Dec 2026), account steps for the owner
+Step-by-step guide: `docs/SEARCH-CONSOLE-BING-SETUP.md`
+
+**Done in code**
+- `scripts/validate-schema.js` (`npm run validate:schema`, add `--live` for the live sitemap) checks every page:
+  - JSON-LD parses, and every type and property exists in schema.org and applies to its type
+  - Google's LocalBusiness, logo, breadcrumb and FAQ rules, including that FAQ answers are visible on the page
+  - `@id` links resolve, and images exist with the right sizes
+  - canonical = `og:url` = WebPage `url`; sitemap vs noindex; title and description length
+- Result: 0 errors on all 38 pages, both locally and on the live site (all 36 sitemap URLs return 200)
+- Fixes:
+  - `FAQPage` now has `@id`, `url` and `isPartOf` (its page), so it no longer reads as a second, URL-less page
+  - 5 titles over 60 characters shortened (About, Nottinghamshire, West Bridgford, Carlton & Gedling, Radcliffe-on-Trent)
+  - Terms and privacy now have a visible breadcrumb that matches their `BreadcrumbList`
+- Optional `GSC_VERIFICATION` and `BING_VERIFICATION` constants in `_build/generate.js` (meta-tag verification; empty = no tag)
+- IndexNow: key file `418ea92904fb9f6dc832f15a5543b4b7.txt` (copied by the build) and `scripts/indexnow.js` (dry run by default, `--submit` after deploy)
+
+**Left for the owner (needs account access)**
+- Google Search Console: the domain already has a Google TXT record, so the property probably exists. Confirm, submit `sitemap.xml` and request indexing for 28 URLs over 3 days (list in the guide).
+- Bing Webmaster Tools: import from Search Console and submit the sitemap. After deploying, run `node scripts/indexnow.js --submit`.
+- Spot-check one page per type in the Rich Results Test and the Schema.org validator (links in the guide).
+- Remaining warning: `geo` has 4 decimal places and Google asks for 5. Send the exact coordinates from the Google Business Profile pin and update `COMPANY.lat`/`lng`.
+- Note: Google shows FAQ rich results only for government and health sites (since 2023) and no longer shows HowTo. Both are kept because they are valid and help Bing and AI answers.
+
+## Search Console indexing fixes ✅ Done in code (18 Dec 2026), account steps for the owner
+Details: `docs/SEARCH-CONSOLE-ISSUES-2026-12-18.md`
+- The 16 Dec Page indexing export showed 21 indexed and 15 not. *Alternate page with proper canonical tag* (`http://` copies) and *Page with redirect* are normal. 2 of the 4 *Crawled – currently not indexed* URLs are old `www` URLs (also normal). The other 2 are Hucknall and emergency tyre fitting.
+- 308 redirects: `/areas/derbyshire` and `/areas/leicestershire` (plus `.html`) → `/areas/nottinghamshire`, in `vercel.json` and `src/worker.js`. Git history shows no other published URL that now 404s.
+- Hucknall: new local section and FAQ. Emergency page: new "Emergency call-out or booked fitting?" section with contextual service links. Both county pages: their own intros and links to every town page. Town pages: "We also cover" links now go both ways.
+- Sitemap `lastmod` is now per page (content hash in `_build/lastmod.json`). 20 changed pages are dated 2026-12-18.
+- Owner: submit `sitemap.xml` in Search Console, request indexing for Hucknall and emergency tyre fitting, click Validate fix on "Crawled – currently not indexed", and check that the 2 redirects work.
 
 ## Day 4: Google Business Profile and citations
 - Claim or optimise the Google Business Profile as a service-area business (hide the address, add the 8 towns as service areas).

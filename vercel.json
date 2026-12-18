@@ -25,6 +25,26 @@
       "source": "/index",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/areas/derbyshire",
+      "destination": "/areas/nottinghamshire",
+      "permanent": true
+    },
+    {
+      "source": "/areas/derbyshire.html",
+      "destination": "/areas/nottinghamshire",
+      "permanent": true
+    },
+    {
+      "source": "/areas/leicestershire",
+      "destination": "/areas/nottinghamshire",
+      "permanent": true
+    },
+    {
+      "source": "/areas/leicestershire.html",
+      "destination": "/areas/nottinghamshire",
+      "permanent": true
     }
   ],
   "rewrites": [
