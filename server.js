@@ -24,6 +24,9 @@ const TYPES = {
   '.js': 'text/javascript; charset=utf-8',
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.avif': 'image/avif',
+  '.woff2': 'font/woff2',
   '.svg': 'image/svg+xml',
   '.xml': 'application/xml; charset=utf-8',
   '.txt': 'text/plain; charset=utf-8',
@@ -31,7 +34,7 @@ const TYPES = {
 
 // Public files: every .html page plus these assets.
 const PUBLIC_ROOT_FILES = new Set(['/styles.css', '/script.js', '/favicon.svg', '/apple-touch-icon.png', '/robots.txt', '/sitemap.xml']);
-const PUBLIC_DIRS = ['/images/'];
+const PUBLIC_DIRS = ['/images/', '/fonts/'];
 const PAGE_DIRS = ['/', '/services/', '/areas/'];
 
 const SECURITY_HEADERS = {
@@ -78,7 +81,11 @@ function isPublic(urlPath) {
 function sendFile(res, file, status, method) {
   const ext = path.extname(file);
   const headers = { 'Content-Type': TYPES[ext] || 'application/octet-stream' };
-  headers['Cache-Control'] = ext === '.html' ? 'no-cache' : (file.includes(`${path.sep}images${path.sep}`) ? 'public, max-age=2592000' : 'public, max-age=3600');
+  // Same cache rules as vercel.json (styles.css/script.js are linked with a ?v=<content hash>).
+  headers['Cache-Control'] = ext === '.html' ? 'no-cache'
+    : file.includes(`${path.sep}images${path.sep}`) ? 'public, max-age=2592000'
+    : (ext === '.woff2' || ext === '.css' || ext === '.js') ? 'public, max-age=31536000, immutable'
+    : 'public, max-age=3600';
   res.writeHead(status, headers);
   if (method === 'HEAD') return res.end();
   fs.createReadStream(file).pipe(res);

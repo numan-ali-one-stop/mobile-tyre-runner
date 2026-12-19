@@ -24,6 +24,13 @@ const LASTMOD_FILE = path.join(__dirname, 'lastmod.json');
 const LASTMOD_TOKEN = '__LASTMOD__';
 const lastmodOld = fs.existsSync(LASTMOD_FILE) ? JSON.parse(fs.readFileSync(LASTMOD_FILE, 'utf8')) : {};
 const lastmodNew = {};
+// LASTMOD_KEEP=1 node _build/generate.js: refresh the hashes but keep every page's previous date. Use it only for
+// markup-only changes inside <main> that don't change what the page says (e.g. the Day 5 <picture>/srcset change).
+const LASTMOD_KEEP = process.env.LASTMOD_KEEP === '1';
+// Cache busting: styles.css and script.js are linked as ?v=<content hash> and cached for a year (vercel.json), so
+// re-run this generator after every edit to them (scripts/build-cloudflare.js refuses to build if a hash is stale).
+const ASSET_V = Object.fromEntries(['styles.css', 'script.js'].map(f =>
+  [f, require('crypto').createHash('sha256').update(fs.readFileSync(path.join(ROOT, f))).digest('hex').slice(0, 10)]));
 
 // Public company details (Companies House, company no. 16153839).
 const COMPANY = {
@@ -52,6 +59,30 @@ const IMG = {
   'workplace-car-park-bmw.jpg': [600, 800],
 };
 const dims = f => `width="${IMG[f][0]}" height="${IMG[f][1]}"`;
+// Responsive AVIF/WebP copies made by scripts/optimize-images.py: images/<name>-<width>.avif/.webp at 400, 800 (when
+// narrower than the original) and the original width. The JPEG stays the <img> fallback and the og:image/schema image.
+const respWidths = w => [400, 800].filter(x => x < w).concat(w);
+const srcset = (f, ext) => respWidths(IMG[f][0]).map(w => `/images/${f.replace(/\.jpg$/, '')}-${w}.${ext} ${w}w`).join(', ');
+for (const f of Object.keys(IMG)) for (const w of respWidths(IMG[f][0])) for (const ext of ['avif', 'webp']) {
+  const file = path.join(ROOT, 'images', `${f.replace(/\.jpg$/, '')}-${w}.${ext}`);
+  if (!fs.existsSync(file)) throw new Error(`Missing ${file}: run python scripts/optimize-images.py`);
+}
+// <img sizes> for each layout in styles.css (.container content is at most 1160 - 2 x 20 = 1120px wide).
+const SIZES = {
+  hero: '100vw', // .hero-bg covers the whole hero
+  grid3: '(min-width: 1160px) 359px, (min-width: 1000px) calc(33.3vw - 28px), (min-width: 700px) calc(50vw - 31px), calc(100vw - 40px)',
+  grid4: '(min-width: 1160px) 264px, (min-width: 1000px) calc(25vw - 27px), (min-width: 700px) calc(50vw - 31px), calc(100vw - 40px)',
+  split: '(min-width: 1160px) 532px, (min-width: 900px) calc(50vw - 48px), calc(100vw - 40px)', // .split .photo
+};
+// .gallery cells are square, so a landscape photo (object-fit: cover) is drawn wider than its cell.
+const gallerySizes = f => {
+  const k = Math.max(1, IMG[f][0] / IMG[f][1]);
+  const x = v => (k === 1 ? v : `calc((${v.replace(/^calc\((.*)\)$/, '$1')}) * ${k.toFixed(3)})`);
+  return `(min-width: 1160px) ${Math.ceil(273 * k)}px, (min-width: 800px) ${x('calc(25vw - 18px)')}, ${x('calc(50vw - 25px)')}`;
+};
+// <picture> with AVIF and WebP sources and the JPEG as fallback. lcp: the hero image (fetched early, not lazy).
+const pic = (f, alt, sizes, lcp = false) => `<picture><source type="image/avif" srcset="${srcset(f, 'avif')}" sizes="${sizes}"><source type="image/webp" srcset="${srcset(f, 'webp')}" sizes="${sizes}"><img src="/images/${f}" alt="${alt}" ${dims(f)} ${lcp ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}></picture>`;
+const heroPic = f => pic(f, '', SIZES.hero, true);
 
 const icon = {
   phone: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>',
@@ -933,10 +964,9 @@ ${GSC_VERIFICATION ? `<meta name="google-site-verification" content="${escHtml(G
 <meta name="ICBM" content="${COMPANY.lat}, ${COMPANY.lng}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css">
+<link rel="preload" href="/fonts/barlow-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/barlow-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css?v=${ASSET_V['styles.css']}">
 <script>
   // Google Consent Mode v2: everything off until the visitor accepts cookies.
   window.dataLayer = window.dataLayer || [];
@@ -1008,11 +1038,11 @@ function footer() {
   <div class="container">
     <div class="footer-grid">
       <div>
-        <img src="/images/logo.png" alt="Mobile Tyre Runner" width="140" height="92" loading="lazy">
+        <img src="/images/logo.png" alt="Mobile Tyre Runner" width="140" height="92" loading="lazy" decoding="async">
         <p style="margin-top:14px">24 hour mobile tyre fitting and repair. We come to you at the roadside, at home or at work.</p>
         <a class="footer-phone" href="${TEL}">${PHONE}</a><br>
         <a href="${WA}">WhatsApp us</a>
-        <div><span class="payments"><img src="/images/card-payments.png" alt="Card payments accepted: Visa, Visa Electron, Mastercard, Maestro, Cirrus, Solo, Switch" width="405" height="35" loading="lazy"></span></div>
+        <div><span class="payments"><img src="/images/card-payments.png" alt="Card payments accepted: Visa, Visa Electron, Mastercard, Maestro, Cirrus, Solo, Switch" width="405" height="35" loading="lazy" decoding="async"></span></div>
       </div>
       <div>
         <h3>Services</h3>
@@ -1056,7 +1086,7 @@ function footer() {
   </div>
 </div>
 
-<script src="/script.js" defer></script>
+<script src="/script.js?v=${ASSET_V['script.js']}" defer></script>
 </body>
 </html>
 `;
@@ -1157,9 +1187,10 @@ const crumbSchema = list => ({
   itemListElement: list.map(([name, url], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + url })),
 });
 
+// grid-4 when another service page lists the rest (exclude set), grid-3 everywhere else.
 const serviceCards = (exclude) => services.filter(s => s.slug !== exclude).map(s => `
     <a class="service-card" href="/services/${s.slug}">
-      <div class="media"><img src="/images/${s.img}" alt="${s.alt}" ${dims(s.img)} loading="lazy"></div>
+      <div class="media">${pic(s.img, s.alt, exclude ? SIZES.grid4 : SIZES.grid3)}</div>
       <div class="body"><h3>${s.name}</h3><p>${s.short}</p><span class="more">Find out more →</span></div>
     </a>`).join('');
 
@@ -1179,13 +1210,16 @@ function stampLastmod(rel, html) {
   const fingerprint = [pick(/<title>[\s\S]*?<\/title>/), pick(/<meta name="description"[^>]*>/), pick(/<link rel="canonical"[^>]*>/), pick(/<main[\s\S]*<\/main>/)].join('\n');
   const hash = require('crypto').createHash('sha256').update(fingerprint).digest('hex').slice(0, 16);
   const prev = lastmodOld[url];
-  const date = prev && prev.hash === hash ? prev.lastmod : UPDATED;
+  const date = prev && (prev.hash === hash || LASTMOD_KEEP) ? prev.lastmod : UPDATED;
   lastmodNew[url] = { lastmod: date, hash };
   return html.split(LASTMOD_TOKEN).join(date);
 }
 
 function writePage(rel, html) {
   html = stampLastmod(rel, html);
+  // Preload the hero (LCP) image so it starts downloading with the CSS. AVIF only: browsers without AVIF skip it.
+  const hero = html.match(/<div class="hero-bg"><picture><source type="image\/avif" srcset="([^"]+)" sizes="([^"]+)">/);
+  if (hero) html = html.replace('<link rel="stylesheet" href="/styles.css', `<link rel="preload" as="image" type="image/avif" imagesrcset="${hero[1]}" imagesizes="${hero[2]}" fetchpriority="high">\n<link rel="stylesheet" href="/styles.css`);
   const file = path.join(ROOT, rel);
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, html);
@@ -1209,7 +1243,7 @@ writePage('index.html',
   }) + header('home') + `
 <main id="main">
 <section class="hero">
-  <div class="hero-bg"><img src="/images/van-driveway-home.jpg" alt="" width="800" height="600" fetchpriority="high"></div>
+  <div class="hero-bg">${heroPic('van-driveway-home.jpg')}</div>
   <div class="container">
     <span class="hero-eyebrow"><span class="pulse" aria-hidden="true"></span> Open now, 24 hours a day</span>
     <h1>24 hour mobile <span class="accent">tyre fitting</span> &amp; repair</h1>
@@ -1259,7 +1293,7 @@ ${reviewsSection({ alt: true })}
       </ol>
       <div class="btn-row" style="margin-top:28px">${callBtn()}</div>
     </div>
-    <div class="photo tall"><img src="/images/car-park-tesla.jpg" alt="Mobile Tyre Runner van with 24 hour emergency call out livery parked beside a Tesla" width="768" height="1024" loading="lazy"></div>
+    <div class="photo tall">${pic('car-park-tesla.jpg', 'Mobile Tyre Runner van with 24 hour emergency call out livery parked beside a Tesla', SIZES.split)}</div>
   </div>
 </section>
 
@@ -1291,7 +1325,7 @@ ${reviewsSection({ alt: true })}
       </ul>
       <div class="btn-row">${callBtn()}${waBtn()}</div>
     </div>
-    <div class="photo"><img src="/images/van-and-citroen.jpg" alt="Mobile Tyre Runner van parked next to a car on a trolley jack" width="1024" height="931" loading="lazy"></div>
+    <div class="photo">${pic('van-and-citroen.jpg', 'Mobile Tyre Runner van parked next to a car on a trolley jack', SIZES.split)}</div>
   </div>
 </section>
 
@@ -1302,14 +1336,14 @@ ${reviewsSection({ alt: true })}
       <h2>Out on the road</h2>
     </div>
     <div class="gallery">
-      <figure><img src="/images/roadside-tyre-change.jpg" alt="Roadside tyre change on a hill with the van parked alongside" width="800" height="600" loading="lazy"></figure>
-      <figure><img src="/images/workplace-car-park-bmw.jpg" alt="BMW on a jack in an office car park" width="600" height="800" loading="lazy"></figure>
-      <figure><img src="/images/night-call-out.jpg" alt="Evening call-out with van headlights on beside a Land Rover" width="800" height="600" loading="lazy"></figure>
-      <figure><img src="/images/home-driveway-kia.jpg" alt="Tyre fitting on a home driveway" width="768" height="1024" loading="lazy"></figure>
-      <figure><img src="/images/kerbside-wheel-off.jpg" alt="Wheel removed at the kerbside" width="768" height="1024" loading="lazy"></figure>
-      <figure><img src="/images/roadside-mercedes.jpg" alt="Mercedes on a jack at the roadside" width="768" height="1024" loading="lazy"></figure>
-      <figure><img src="/images/van-driveway-home.jpg" alt="Van on a new-build driveway next to a red Ford Fiesta" width="800" height="600" loading="lazy"></figure>
-      <figure><img src="/images/car-park-tesla.jpg" alt="Van beside a Tesla in a retail car park" width="768" height="1024" loading="lazy"></figure>
+      <figure>${pic('roadside-tyre-change.jpg', 'Roadside tyre change on a hill with the van parked alongside', gallerySizes('roadside-tyre-change.jpg'))}</figure>
+      <figure>${pic('workplace-car-park-bmw.jpg', 'BMW on a jack in an office car park', gallerySizes('workplace-car-park-bmw.jpg'))}</figure>
+      <figure>${pic('night-call-out.jpg', 'Evening call-out with van headlights on beside a Land Rover', gallerySizes('night-call-out.jpg'))}</figure>
+      <figure>${pic('home-driveway-kia.jpg', 'Tyre fitting on a home driveway', gallerySizes('home-driveway-kia.jpg'))}</figure>
+      <figure>${pic('kerbside-wheel-off.jpg', 'Wheel removed at the kerbside', gallerySizes('kerbside-wheel-off.jpg'))}</figure>
+      <figure>${pic('roadside-mercedes.jpg', 'Mercedes on a jack at the roadside', gallerySizes('roadside-mercedes.jpg'))}</figure>
+      <figure>${pic('van-driveway-home.jpg', 'Van on a new-build driveway next to a red Ford Fiesta', gallerySizes('van-driveway-home.jpg'))}</figure>
+      <figure>${pic('car-park-tesla.jpg', 'Van beside a Tesla in a retail car park', gallerySizes('car-park-tesla.jpg'))}</figure>
     </div>
   </div>
 </section>
@@ -1357,7 +1391,7 @@ for (const s of services) {
     }) + header(s.slug) + `
 <main id="main">
 <section class="hero page-hero">
-  <div class="hero-bg"><img src="/images/${s.img}" alt="" ${dims(s.img)} fetchpriority="high"></div>
+  <div class="hero-bg">${heroPic(s.img)}</div>
   <div class="container">
     <p class="breadcrumb"><a href="/">Home</a> / <a href="/#services">Services</a> / ${s.nav}</p>
     <span class="hero-eyebrow"><span class="pulse" aria-hidden="true"></span> Available 24/7</span>
@@ -1380,7 +1414,7 @@ ${formSection({ service: s.name })}
       <p>Covering Nottinghamshire and Lincolnshire, 24 hours a day. We aim to be with you in 30–45 minutes.</p>
       <div class="btn-row">${callBtn()}</div>
     </div>
-    <div class="photo"><img src="/images/${s.extraImg}" alt="${s.extraAlt}" ${dims(s.extraImg)} loading="lazy"></div>
+    <div class="photo">${pic(s.extraImg, s.extraAlt, SIZES.split)}</div>
   </div>
 </section>
 ${s.types ? `
@@ -1393,7 +1427,7 @@ ${s.types ? `
     </div>
     <div class="grid grid-3">${s.types.map(([img, alt, h, p, href, label]) => `
     <a class="service-card" href="${href}">
-      <div class="media"><img src="/images/${img}" alt="${alt}" ${dims(img)} loading="lazy"></div>
+      <div class="media">${pic(img, alt, SIZES.grid3)}</div>
       <div class="body"><h3>${h}</h3><p>${p}</p><span class="more">${label} →</span></div>
     </a>`).join('')}
     </div>
@@ -1410,7 +1444,7 @@ ${s.types ? `
       </ul>
       <div class="btn-row">${callBtn()}${waBtn()}</div>
     </div>
-    <div class="photo"><img src="/images/car-park-tesla.jpg" alt="Mobile Tyre Runner van with 24 hour emergency call out livery parked beside a Tesla" ${dims('car-park-tesla.jpg')} loading="lazy"></div>
+    <div class="photo">${pic('car-park-tesla.jpg', 'Mobile Tyre Runner van with 24 hour emergency call out livery parked beside a Tesla', SIZES.split)}</div>
   </div>
 </section>
 ` : ''}<section class="section section-dark">
@@ -1494,7 +1528,7 @@ for (const a of areas) {
     }) + header(a.slug) + `
 <main id="main">
 <section class="hero page-hero">
-  <div class="hero-bg"><img src="/images/${a.img}" alt="" ${dims(a.img)} fetchpriority="high"></div>
+  <div class="hero-bg">${heroPic(a.img)}</div>
   <div class="container">
     <p class="breadcrumb"><a href="/">Home</a> / <a href="/#areas">Areas</a> / ${a.name}</p>
     <span class="hero-eyebrow"><span class="pulse" aria-hidden="true"></span> Covering ${a.name} 24/7</span>
@@ -1521,7 +1555,7 @@ ${formSection()}
       </ul>
       <div class="btn-row">${callBtn()}</div>
     </div>
-    <div class="photo"><img src="/images/${a.img}" alt="${a.alt}" ${dims(a.img)} loading="lazy"></div>
+    <div class="photo">${pic(a.img, a.alt, SIZES.split)}</div>
   </div>
 </section>
 
@@ -1625,7 +1659,7 @@ for (const t of towns) {
     }) + header(t.slug) + `
 <main id="main">
 <section class="hero page-hero">
-  <div class="hero-bg"><img src="/images/${t.img}" alt="" ${dims(t.img)} fetchpriority="high"></div>
+  <div class="hero-bg">${heroPic(t.img)}</div>
   <div class="container">
     <p class="breadcrumb"><a href="/">Home</a> / <a href="/areas/${county.slug}">${county.name}</a> / ${parent ? `<a href="/areas/${parent.slug}">${shortName(parent)}</a> / ` : ''}${n}</p>
     <span class="hero-eyebrow"><span class="pulse" aria-hidden="true"></span> Covering ${n} 24/7</span>
@@ -1653,7 +1687,7 @@ ${formSection()}
       </ul>
       <div class="btn-row">${callBtn()}</div>
     </div>
-    <div class="photo"><img src="/images/${t.img}" alt="${t.alt}" ${dims(t.img)} loading="lazy"></div>
+    <div class="photo">${pic(t.img, t.alt, SIZES.split)}</div>
   </div>
 </section>
 
@@ -1737,7 +1771,7 @@ writePage('contact.html',
   }) + header('contact') + `
 <main id="main">
 <section class="hero page-hero">
-  <div class="hero-bg"><img src="/images/night-call-out.jpg" alt="" ${dims('night-call-out.jpg')}></div>
+  <div class="hero-bg">${heroPic('night-call-out.jpg')}</div>
   <div class="container split" style="align-items:start">
     <div>
       <p class="breadcrumb"><a href="/">Home</a> / Request a callback</p>
@@ -1768,7 +1802,7 @@ writePage('about.html',
   }) + header('about') + `
 <main id="main">
 <section class="hero page-hero">
-  <div class="hero-bg"><img src="/images/car-park-tesla.jpg" alt="" ${dims('car-park-tesla.jpg')} fetchpriority="high"></div>
+  <div class="hero-bg">${heroPic('car-park-tesla.jpg')}</div>
   <div class="container">
     <p class="breadcrumb"><a href="/">Home</a> / About us</p>
     <h1>About Mobile Tyre Runner</h1>
@@ -1787,7 +1821,7 @@ writePage('about.html',
       <p>Our team has over a decade of experience in the tyre industry. We fit, repair and replace tyres every day, from a single puncture to a full set of four, on cars, 4x4s and light vans.</p>
       <p>We cover Nottinghamshire and Lincolnshire from our Nottingham base, including <a href="/areas/nottingham">Nottingham</a>, <a href="/areas/west-bridgford">West Bridgford</a>, <a href="/areas/mansfield">Mansfield</a>, <a href="/areas/newark">Newark</a>, <a href="/areas/worksop">Worksop</a>, <a href="/areas/lincoln">Lincoln</a>, <a href="/areas/grantham">Grantham</a> and <a href="/areas/boston">Boston</a>.</p>
     </div>
-    <div class="photo"><img src="/images/van-and-citroen.jpg" alt="Mobile Tyre Runner van parked next to a car on a trolley jack" ${dims('van-and-citroen.jpg')} loading="lazy"></div>
+    <div class="photo">${pic('van-and-citroen.jpg', 'Mobile Tyre Runner van parked next to a car on a trolley jack', SIZES.split)}</div>
   </div>
 </section>
 

@@ -1,6 +1,6 @@
 # SEO, AEO & Google Ads roadmap: mobiletyrerunner.com
 
-Eight working days. Day 1 is done in code. Days 2–8 are the remaining plan.
+Eight working days. **Status (19 Dec 2026):** Days 1, 2, 3, 5 and most of 6 are done in code. Day 4 (Google Business Profile) and Day 8 (reviews) need the owner's input; Day 7 (guides) and the rest of Day 6 are still to do.
 Business details come from the website and the public Companies House record (company no. 16153839), as the owner asked.
 
 ---
@@ -76,7 +76,7 @@ Step-by-step guide: `docs/SEARCH-CONSOLE-BING-SETUP.md`
   - Google's LocalBusiness, logo, breadcrumb and FAQ rules, including that FAQ answers are visible on the page
   - `@id` links resolve, and images exist with the right sizes
   - canonical = `og:url` = WebPage `url`; sitemap vs noindex; title and description length
-- Result: 0 errors on all 38 pages, both locally and on the live site (all 36 sitemap URLs return 200)
+- Result: 0 errors on all 38 pages, both locally and on the live site (all 36 sitemap URLs return 200). Since 18 Dec, 0 warnings as well.
 - Fixes:
   - `FAQPage` now has `@id`, `url` and `isPartOf` (its page), so it no longer reads as a second, URL-less page
   - 5 titles over 60 characters shortened (About, Nottinghamshire, West Bridgford, Carlton & Gedling, Radcliffe-on-Trent)
@@ -88,28 +88,32 @@ Step-by-step guide: `docs/SEARCH-CONSOLE-BING-SETUP.md`
 - Google Search Console: the domain already has a Google TXT record, so the property probably exists. Confirm, submit `sitemap.xml` and request indexing for 28 URLs over 3 days (list in the guide).
 - Bing Webmaster Tools: import from Search Console and submit the sitemap. After deploying, run `node scripts/indexnow.js --submit`.
 - Spot-check one page per type in the Rich Results Test and the Schema.org validator (links in the guide).
-- Remaining warning: `geo` has 4 decimal places and Google asks for 5. Send the exact coordinates from the Google Business Profile pin and update `COMPANY.lat`/`lng`.
+- ✅ Fixed (18 Dec 2026): the `geo` warning. It now uses the 6-decimal NG8 3PQ postcode coordinates (52.960288, -1.187237). Optionally replace them with the exact Google Business Profile pin later.
 - Note: Google shows FAQ rich results only for government and health sites (since 2023) and no longer shows HowTo. Both are kept because they are valid and help Bing and AI answers.
 
-## Search Console indexing fixes ✅ Done in code (18 Dec 2026), account steps for the owner
+## Search Console indexing fixes ✅ Done and deployed (18 Dec 2026), account steps for the owner
 Details: `docs/SEARCH-CONSOLE-ISSUES-2026-12-18.md`
 - The 16 Dec Page indexing export showed 21 indexed and 15 not. *Alternate page with proper canonical tag* (`http://` copies) and *Page with redirect* are normal. 2 of the 4 *Crawled – currently not indexed* URLs are old `www` URLs (also normal). The other 2 are Hucknall and emergency tyre fitting.
 - 308 redirects: `/areas/derbyshire` and `/areas/leicestershire` (plus `.html`) → `/areas/nottinghamshire`, in `vercel.json` and `src/worker.js`. Git history shows no other published URL that now 404s.
 - Hucknall: new local section and FAQ. Emergency page: new "Emergency call-out or booked fitting?" section with contextual service links. Both county pages: their own intros and links to every town page. Town pages: "We also cover" links now go both ways.
 - Sitemap `lastmod` is now per page (content hash in `_build/lastmod.json`). 20 changed pages are dated 2026-12-18.
-- Owner: submit `sitemap.xml` in Search Console, request indexing for Hucknall and emergency tyre fitting, click Validate fix on "Crawled – currently not indexed", and check that the 2 redirects work.
+- ✅ Verified live (19 Dec 2026): `/areas/derbyshire` returns a 308 redirect to `/areas/nottinghamshire`, `/areas/hucknall` returns 200, and the IndexNow key file is live. `node scripts/indexnow.js --submit` can now be run.
+- Owner: submit `sitemap.xml` in Search Console, request indexing for Hucknall and emergency tyre fitting, and click Validate fix on "Crawled – currently not indexed".
 
-## Day 4: Google Business Profile and citations
+## Day 4: Google Business Profile and citations ⏳ Waiting on the owner (needs Google Business Profile access)
 - Claim or optimise the Google Business Profile as a service-area business (hide the address, add the 8 towns as service areas).
 - Add services, photos of the van and jobs, 24/7 hours, and the website link with UTM tags.
 - Add the GBP URL to `sameAs` in `_build/generate.js` and regenerate.
 - Create consistent NAP listings on Bing Places, Apple Business Connect, Yell, Thomson Local, FreeIndex and Cylex.
 
-## Day 5: Performance and Core Web Vitals
-- Convert the images to WebP or AVIF with `srcset` (today's JPEGs are 90–210 KB each).
-- Self-host or preload the Barlow fonts so they stop blocking rendering.
-- Add long cache headers for CSS, JS and fonts in `vercel.json`.
-- Test with PageSpeed Insights on mobile, aiming for LCP under 2.5 s and CLS under 0.1.
+## Day 5: Performance and Core Web Vitals ✅ Done in code (19 Dec 2026)
+- Photos: AVIF and WebP copies at 400px, 800px and full width (`scripts/optimize-images.py`), served with `<picture>`, `srcset` and `sizes` that match the CSS layout. The JPEG stays as the fallback and as the `og:image`/schema image. Full-size AVIF is about 50% smaller than the JPEG; the 400px copies are about 87% smaller. The JPEGs were already compact (recompressing saved under 3%), so they are unchanged.
+- Hero image on each page: `fetchpriority="high"`, not lazy, and preloaded (AVIF). Other images: `loading="lazy"` and `decoding="async"`. The contact page hero now has `fetchpriority="high"` too.
+- Fonts: Barlow (400, 500, 600, 700) and Barlow Condensed (700) are now self-hosted in `/fonts` as WOFF2 (Latin subset, SIL OFL licence). The two fonts used above the fold are preloaded. The Google Fonts links and preconnects are removed, so no render-blocking request goes to another site.
+- Caching (`vercel.json`, Cloudflare `_headers`, `server.js`): fonts, `styles.css` and `script.js` are cached for 1 year as immutable. The CSS and JS are linked as `?v=<content hash>`, and the build stops if a hash is out of date. Images stay at 30 days. HTML is still always revalidated.
+- Local Lighthouse (mobile, median of 3 runs, the old and new build on the same machine): home FCP 2.8 s → 1.4 s, LCP 3.7 s → 2.4 s, image bytes 537 KB → 284 KB. Beeston FCP 2.8 s → 1.4 s, LCP 3.2 s → 2.0 s, CLS 0.15 → 0.002. The PageSpeed Insights API was over its quota on 19 Dec.
+- Left to do: after the deploy, re-test both pages in PageSpeed Insights (mobile) and check the Core Web Vitals report in Search Console after about 28 days.
+- Left to do: Total Blocking Time is still high (0.9–1.5 s in the lab). The two causes are Google Tag Manager and Google Ads (about 330 KB of script) and the infinite `box-shadow` pulse animations on the call and WhatsApp buttons, which repaint every frame. Changing either one is a decision for the owner.
 
 ## Day 6 (part 1): Nottingham sub-location pages ✅ Done (15 Dec 2026)
 - 5 new pages under Nottingham, each with its own local content, estates, roads, postcodes and FAQs:
@@ -129,11 +133,12 @@ Details: `docs/SEARCH-CONSOLE-ISSUES-2026-12-18.md`
 - Postcodes checked against postcodes.io (ONS data); every town page now carries its postcode districts in the schema (`address.postalCode`)
 - Place names on a town page now link to that place’s own page where one exists (e.g. Ruddington on West Bridgford)
 
-## Day 6: Town pages, second batch
-- Add Sleaford, Gainsborough, Retford, Hucknall, Beeston, Arnold, Sutton-in-Ashfield, Spalding, Stamford and Louth.
+## Day 6: Town pages, second batch 🟡 Partly done
+- ✅ Done: Hucknall, Beeston and Arnold (Day 6 part 1), plus 13 more Nottingham-area pages (parts 2 and 3)
+- ⏳ Still to do: Sleaford, Gainsborough, Retford, Sutton-in-Ashfield, Spalding, Stamford and Louth
 - Each needs unique local content in the same format as Day 1, not copy-paste.
 
-## Day 7: Content for AEO and SEO (guides)
+## Day 7: Content for AEO and SEO (guides) ⏳ Not started
 - Write 4–5 helpful guides with FAQ schema, for example:
   - "Flat tyre on the motorway: what to do"
   - "Can my puncture be repaired? (BS AU 159 explained)"
@@ -142,14 +147,14 @@ Details: `docs/SEARCH-CONSOLE-ISSUES-2026-12-18.md`
   - "How to read your tyre size"
 - Link them from the service pages and add them to `llms.txt` and the sitemap.
 
-## Day 8: Reviews, trust and final audit
+## Day 8: Reviews, trust and final audit ⏳ Waiting on the owner (genuine reviews)
 - Set up a Google review link and a WhatsApp or SMS review request to send after each job.
 - When genuine reviews exist, add a reviews section to the site. Don't add self-serving `aggregateRating` markup for the business's own reviews, because Google ignores it for LocalBusiness.
 - Run a final full SEO, Ads and accessibility audit, and send the owner a report.
 
 ---
 
-## Needed from the owner (none of these block Day 1)
+## Needed from the owner
 - Google Business Profile access or link
 - A public business email address, if they want one shown
 - Confirmation of the `priceRange` "££" label and the Terms wording

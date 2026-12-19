@@ -20,6 +20,8 @@ The site is plain HTML/CSS/JS. Vercel serves the static pages from `dist/` and r
 | `api/healthz.js` | `GET /healthz` – uptime check (returns `ok`) |
 | `scripts/build-cloudflare.js` | Copies only the public files into `dist/` (used by Vercel and Cloudflare) |
 | `scripts/validate-schema.js` | Checks JSON-LD and SEO tags on every page (`npm run validate:schema`; `--live` also checks the live sitemap) |
+| `scripts/optimize-images.py` | Makes the responsive AVIF/WebP copies of the photos in `images/` (see *Performance* below) |
+| `fonts/` | Self-hosted Barlow / Barlow Condensed WOFF2 files (Latin subset) and their licence, `OFL.txt` |
 | `scripts/indexnow.js` | Sends sitemap URLs to Bing/IndexNow (dry run by default; `--submit` after a deploy) |
 | `<key>.txt` (32 hex chars) | IndexNow key file, copied to `dist/` by the build |
 | `vercel.json` | Vercel build, clean URLs, headers, www → apex redirect |
@@ -95,6 +97,13 @@ The site retains the existing Google Tag Manager container and Consent Mode beha
 - After regenerating, run `npm run validate:schema` (must show 0 errors). After a deploy, run `node scripts/validate-schema.js --live` and `node scripts/indexnow.js --submit`.
 - Search Console / Bing verification: `GSC_VERIFICATION` / `BING_VERIFICATION` in `_build/generate.js` (only if not verified by DNS). See [docs/SEARCH-CONSOLE-BING-SETUP.md](docs/SEARCH-CONSOLE-BING-SETUP.md).
 - See [docs/SEO-ROADMAP.md](docs/SEO-ROADMAP.md) for the plan.
+
+## Performance
+
+- **Photos**: each `images/<name>.jpg` has AVIF and WebP copies at 400px, 800px (when narrower than the original) and full width: `images/<name>-<width>.avif|webp`. Pages show them with `<picture>` and `srcset`/`sizes`; the JPEG stays the fallback and the `og:image`/schema image. To add or replace a photo: put the JPEG in `images/`, add its real size to `IMG` in `_build/generate.js`, run `python scripts/optimize-images.py` (needs Pillow 11.2 or newer: `pip install --user "pillow>=11.2"`), then `node _build/generate.js`. The generator stops with an error if a copy is missing. The script's `--jpeg` option also recompresses the JPEG fallbacks; only use it on a new original photo (the current JPEGs are already compact, so it would save less than 3%).
+- **Fonts**: Barlow (400, 500, 600, 700) and Barlow Condensed (700) are self-hosted from `fonts/` (`@font-face` rules at the top of `styles.css`; the two fonts used above the fold are preloaded). The fonts are cached for a year as immutable, so a replaced font file needs a new file name.
+- **Caching** (`vercel.json`, mirrored in the Cloudflare `_headers` written by `scripts/build-cloudflare.js` and in `server.js`): fonts, `styles.css` and `script.js` are cached for a year; images for 30 days; HTML is always revalidated (Vercel's default). Pages link `styles.css?v=<hash>` and `script.js?v=<hash>`, so **re-run `node _build/generate.js` after editing `styles.css` or `script.js`**. The build refuses to run if a page links an out-of-date hash.
+- Markup-only changes inside `<main>` (no change to what a page says) can be regenerated with `LASTMOD_KEEP=1 node _build/generate.js`, so sitemap dates stay unchanged.
 
 ## Before launch
 

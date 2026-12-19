@@ -28,10 +28,10 @@
 <meta name="ICBM" content="52.960288, -1.187237">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css">
+<link rel="preload" href="/fonts/barlow-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/barlow-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" type="image/avif" imagesrcset="/images/night-call-out-400.avif 400w, /images/night-call-out-800.avif 800w" imagesizes="100vw" fetchpriority="high">
+<link rel="stylesheet" href="/styles.css?v=da39385bcf">
 <script>
   // Google Consent Mode v2: everything off until the visitor accepts cookies.
   window.dataLayer = window.dataLayer || [];
@@ -1654,7 +1654,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <main id="main">
 <section class="hero page-hero">
-  <div class="hero-bg"><img src="/images/night-call-out.jpg" alt="" width="800" height="600" fetchpriority="high"></div>
+  <div class="hero-bg"><picture><source type="image/avif" srcset="/images/night-call-out-400.avif 400w, /images/night-call-out-800.avif 800w" sizes="100vw"><source type="image/webp" srcset="/images/night-call-out-400.webp 400w, /images/night-call-out-800.webp 800w" sizes="100vw"><img src="/images/night-call-out.jpg" alt="" width="800" height="600" fetchpriority="high"></picture></div>
   <div class="container">
     <p class="breadcrumb"><a href="/">Home</a> / <a href="/#services">Services</a> / Emergency Tyre Fitting</p>
     <span class="hero-eyebrow"><span class="pulse" aria-hidden="true"></span> Available 24/7</span>
@@ -1705,7 +1705,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <p>Covering Nottinghamshire and Lincolnshire, 24 hours a day. We aim to be with you in 30–45 minutes.</p>
       <div class="btn-row"><a class="btn btn-call " href="tel:07923141938"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg> Call 07923 141938</a></div>
     </div>
-    <div class="photo"><img src="/images/roadside-tyre-change.jpg" alt="Emergency roadside tyre change with the Mobile Tyre Runner van parked beside the car" width="800" height="600" loading="lazy"></div>
+    <div class="photo"><picture><source type="image/avif" srcset="/images/roadside-tyre-change-400.avif 400w, /images/roadside-tyre-change-800.avif 800w" sizes="(min-width: 1160px) 532px, (min-width: 900px) calc(50vw - 48px), calc(100vw - 40px)"><source type="image/webp" srcset="/images/roadside-tyre-change-400.webp 400w, /images/roadside-tyre-change-800.webp 800w" sizes="(min-width: 1160px) 532px, (min-width: 900px) calc(50vw - 48px), calc(100vw - 40px)"><img src="/images/roadside-tyre-change.jpg" alt="Emergency roadside tyre change with the Mobile Tyre Runner van parked beside the car" width="800" height="600" loading="lazy" decoding="async"></picture></div>
   </div>
 </section>
 
@@ -1718,15 +1718,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     </div>
     <div class="grid grid-3">
     <a class="service-card" href="/services/roadside-tyre-fitting">
-      <div class="media"><img src="/images/roadside-mercedes.jpg" alt="Emergency tyre replacement on a Mercedes at the roadside" width="768" height="1024" loading="lazy"></div>
+      <div class="media"><picture><source type="image/avif" srcset="/images/roadside-mercedes-400.avif 400w, /images/roadside-mercedes-768.avif 768w" sizes="(min-width: 1160px) 359px, (min-width: 1000px) calc(33.3vw - 28px), (min-width: 700px) calc(50vw - 31px), calc(100vw - 40px)"><source type="image/webp" srcset="/images/roadside-mercedes-400.webp 400w, /images/roadside-mercedes-768.webp 768w" sizes="(min-width: 1160px) 359px, (min-width: 1000px) calc(33.3vw - 28px), (min-width: 700px) calc(50vw - 31px), calc(100vw - 40px)"><img src="/images/roadside-mercedes.jpg" alt="Emergency tyre replacement on a Mercedes at the roadside" width="768" height="1024" loading="lazy" decoding="async"></picture></div>
       <div class="body"><h3>Emergency tyre replacement</h3><p>Blowout, sidewall damage or a tyre torn up by a pothole at 2am? We bring a new tyre and fit it where the car is, 24 hours a day.</p><span class="more">Roadside tyre fitting →</span></div>
     </a>
     <a class="service-card" href="/services/puncture-repair">
-      <div class="media"><img src="/images/kerbside-wheel-off.jpg" alt="Wheel removed at the kerbside for an emergency puncture repair" width="768" height="1024" loading="lazy"></div>
+      <div class="media"><picture><source type="image/avif" srcset="/images/kerbside-wheel-off-400.avif 400w, /images/kerbside-wheel-off-768.avif 768w" sizes="(min-width: 1160px) 359px, (min-width: 1000px) calc(33.3vw - 28px), (min-width: 700px) calc(50vw - 31px), calc(100vw - 40px)"><source type="image/webp" srcset="/images/kerbside-wheel-off-400.webp 400w, /images/kerbside-wheel-off-768.webp 768w" sizes="(min-width: 1160px) 359px, (min-width: 1000px) calc(33.3vw - 28px), (min-width: 700px) calc(50vw - 31px), calc(100vw - 40px)"><img src="/images/kerbside-wheel-off.jpg" alt="Wheel removed at the kerbside for an emergency puncture repair" width="768" height="1024" loading="lazy" decoding="async"></picture></div>
       <div class="body"><h3>Emergency puncture repair</h3><p>If the puncture is in the repairable part of the tread, we repair it on the spot to British Standard BS AU 159 instead of selling you a new tyre.</p><span class="more">Puncture repair →</span></div>
     </a>
     <a class="service-card" href="/services/home-work-tyre-fitting">
-      <div class="media"><img src="/images/home-driveway-kia.jpg" alt="Emergency tyre fitting on a home driveway" width="768" height="1024" loading="lazy"></div>
+      <div class="media"><picture><source type="image/avif" srcset="/images/home-driveway-kia-400.avif 400w, /images/home-driveway-kia-768.avif 768w" sizes="(min-width: 1160px) 359px, (min-width: 1000px) calc(33.3vw - 28px), (min-width: 700px) calc(50vw - 31px), calc(100vw - 40px)"><source type="image/webp" srcset="/images/home-driveway-kia-400.webp 400w, /images/home-driveway-kia-768.webp 768w" sizes="(min-width: 1160px) 359px, (min-width: 1000px) calc(33.3vw - 28px), (min-width: 700px) calc(50vw - 31px), calc(100vw - 40px)"><img src="/images/home-driveway-kia.jpg" alt="Emergency tyre fitting on a home driveway" width="768" height="1024" loading="lazy" decoding="async"></picture></div>
       <div class="body"><h3>Emergency tyres at home or work</h3><p>Woken up to a flat on the driveway, or found one in the work car park? We fit your emergency tyre where the car is parked.</p><span class="more">Tyre fitting at home or work →</span></div>
     </a>
     </div>
@@ -1748,7 +1748,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       </ul>
       <div class="btn-row"><a class="btn btn-call " href="tel:07923141938"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg> Call 07923 141938</a><a class="btn btn-wa " href="https://wa.me/447923141938?text=Hi%2C%20I%20need%20a%20mobile%20tyre%20fitter.%20My%20location%20is%3A%20"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg> WhatsApp us</a></div>
     </div>
-    <div class="photo"><img src="/images/car-park-tesla.jpg" alt="Mobile Tyre Runner van with 24 hour emergency call out livery parked beside a Tesla" width="768" height="1024" loading="lazy"></div>
+    <div class="photo"><picture><source type="image/avif" srcset="/images/car-park-tesla-400.avif 400w, /images/car-park-tesla-768.avif 768w" sizes="(min-width: 1160px) 532px, (min-width: 900px) calc(50vw - 48px), calc(100vw - 40px)"><source type="image/webp" srcset="/images/car-park-tesla-400.webp 400w, /images/car-park-tesla-768.webp 768w" sizes="(min-width: 1160px) 532px, (min-width: 900px) calc(50vw - 48px), calc(100vw - 40px)"><img src="/images/car-park-tesla.jpg" alt="Mobile Tyre Runner van with 24 hour emergency call out livery parked beside a Tesla" width="768" height="1024" loading="lazy" decoding="async"></picture></div>
   </div>
 </section>
 <section class="section section-dark">
@@ -1864,19 +1864,19 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <div class="section-head" style="margin-top:56px"><p class="kicker">Other services</p><h2>We can also help with</h2></div>
     <div class="grid grid-4">
     <a class="service-card" href="/services/roadside-tyre-fitting">
-      <div class="media"><img src="/images/roadside-tyre-change.jpg" alt="Mobile Tyre Runner van parked beside a car having a tyre changed on a residential road" width="800" height="600" loading="lazy"></div>
+      <div class="media"><picture><source type="image/avif" srcset="/images/roadside-tyre-change-400.avif 400w, /images/roadside-tyre-change-800.avif 800w" sizes="(min-width: 1160px) 264px, (min-width: 1000px) calc(25vw - 27px), (min-width: 700px) calc(50vw - 31px), calc(100vw - 40px)"><source type="image/webp" srcset="/images/roadside-tyre-change-400.webp 400w, /images/roadside-tyre-change-800.webp 800w" sizes="(min-width: 1160px) 264px, (min-width: 1000px) calc(25vw - 27px), (min-width: 700px) calc(50vw - 31px), calc(100vw - 40px)"><img src="/images/roadside-tyre-change.jpg" alt="Mobile Tyre Runner van parked beside a car having a tyre changed on a residential road" width="800" height="600" loading="lazy" decoding="async"></picture></div>
       <div class="body"><h3>Roadside Tyre Change, Supply & Fitting</h3><p>Flat, blown or damaged tyre? We bring a new tyre to the roadside and fit it there and then, 24 hours a day.</p><span class="more">Find out more →</span></div>
     </a>
     <a class="service-card" href="/services/puncture-repair">
-      <div class="media"><img src="/images/kerbside-wheel-off.jpg" alt="Car jacked up at the kerb with its wheel removed for a puncture repair, Mobile Tyre Runner van behind" width="768" height="1024" loading="lazy"></div>
+      <div class="media"><picture><source type="image/avif" srcset="/images/kerbside-wheel-off-400.avif 400w, /images/kerbside-wheel-off-768.avif 768w" sizes="(min-width: 1160px) 264px, (min-width: 1000px) calc(25vw - 27px), (min-width: 700px) calc(50vw - 31px), calc(100vw - 40px)"><source type="image/webp" srcset="/images/kerbside-wheel-off-400.webp 400w, /images/kerbside-wheel-off-768.webp 768w" sizes="(min-width: 1160px) 264px, (min-width: 1000px) calc(25vw - 27px), (min-width: 700px) calc(50vw - 31px), calc(100vw - 40px)"><img src="/images/kerbside-wheel-off.jpg" alt="Car jacked up at the kerb with its wheel removed for a puncture repair, Mobile Tyre Runner van behind" width="768" height="1024" loading="lazy" decoding="async"></picture></div>
       <div class="body"><h3>Roadside Puncture Repair</h3><p>Picked up a nail or screw? If the tyre can be safely repaired, we’ll fix it where you are. If not, we’ll replace it.</p><span class="more">Find out more →</span></div>
     </a>
     <a class="service-card" href="/services/home-work-tyre-fitting">
-      <div class="media"><img src="/images/home-driveway-kia.jpg" alt="Mobile Tyre Runner van on a home driveway next to a red Kia having its tyre changed" width="768" height="1024" loading="lazy"></div>
+      <div class="media"><picture><source type="image/avif" srcset="/images/home-driveway-kia-400.avif 400w, /images/home-driveway-kia-768.avif 768w" sizes="(min-width: 1160px) 264px, (min-width: 1000px) calc(25vw - 27px), (min-width: 700px) calc(50vw - 31px), calc(100vw - 40px)"><source type="image/webp" srcset="/images/home-driveway-kia-400.webp 400w, /images/home-driveway-kia-768.webp 768w" sizes="(min-width: 1160px) 264px, (min-width: 1000px) calc(25vw - 27px), (min-width: 700px) calc(50vw - 31px), calc(100vw - 40px)"><img src="/images/home-driveway-kia.jpg" alt="Mobile Tyre Runner van on a home driveway next to a red Kia having its tyre changed" width="768" height="1024" loading="lazy" decoding="async"></picture></div>
       <div class="body"><h3>Tyre Fitting at Home or Work</h3><p>Skip the garage waiting room. We fit new tyres on your driveway or in your work car park while you get on with your day.</p><span class="more">Find out more →</span></div>
     </a>
     <a class="service-card" href="/services/locking-wheel-nut-removal">
-      <div class="media"><img src="/images/roadside-mercedes.jpg" alt="Wheel removed from a Mercedes at the roadside with tools on the ground" width="768" height="1024" loading="lazy"></div>
+      <div class="media"><picture><source type="image/avif" srcset="/images/roadside-mercedes-400.avif 400w, /images/roadside-mercedes-768.avif 768w" sizes="(min-width: 1160px) 264px, (min-width: 1000px) calc(25vw - 27px), (min-width: 700px) calc(50vw - 31px), calc(100vw - 40px)"><source type="image/webp" srcset="/images/roadside-mercedes-400.webp 400w, /images/roadside-mercedes-768.webp 768w" sizes="(min-width: 1160px) 264px, (min-width: 1000px) calc(25vw - 27px), (min-width: 700px) calc(50vw - 31px), calc(100vw - 40px)"><img src="/images/roadside-mercedes.jpg" alt="Wheel removed from a Mercedes at the roadside with tools on the ground" width="768" height="1024" loading="lazy" decoding="async"></picture></div>
       <div class="body"><h3>Locking Wheel Nut Removal</h3><p>Lost or broken your locking wheel nut key? We can remove locking nuts at the roadside or at home so the wheel can come off.</p><span class="more">Find out more →</span></div>
     </a>
     </div>
@@ -1915,11 +1915,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <div class="container">
     <div class="footer-grid">
       <div>
-        <img src="/images/logo.png" alt="Mobile Tyre Runner" width="140" height="92" loading="lazy">
+        <img src="/images/logo.png" alt="Mobile Tyre Runner" width="140" height="92" loading="lazy" decoding="async">
         <p style="margin-top:14px">24 hour mobile tyre fitting and repair. We come to you at the roadside, at home or at work.</p>
         <a class="footer-phone" href="tel:07923141938">07923 141938</a><br>
         <a href="https://wa.me/447923141938?text=Hi%2C%20I%20need%20a%20mobile%20tyre%20fitter.%20My%20location%20is%3A%20">WhatsApp us</a>
-        <div><span class="payments"><img src="/images/card-payments.png" alt="Card payments accepted: Visa, Visa Electron, Mastercard, Maestro, Cirrus, Solo, Switch" width="405" height="35" loading="lazy"></span></div>
+        <div><span class="payments"><img src="/images/card-payments.png" alt="Card payments accepted: Visa, Visa Electron, Mastercard, Maestro, Cirrus, Solo, Switch" width="405" height="35" loading="lazy" decoding="async"></span></div>
       </div>
       <div>
         <h3>Services</h3>
@@ -1963,6 +1963,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </div>
 </div>
 
-<script src="/script.js" defer></script>
+<script src="/script.js?v=c66678997b" defer></script>
 </body>
 </html>
