@@ -22,6 +22,28 @@
       "permanent": true
     },
     {
+      "source": "/:path(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "mobiletyrerunner.co.uk"
+        }
+      ],
+      "destination": "https://mobiletyrerunner.com/:path",
+      "permanent": true
+    },
+    {
+      "source": "/:path(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.mobiletyrerunner.co.uk"
+        }
+      ],
+      "destination": "https://mobiletyrerunner.com/:path",
+      "permanent": true
+    },
+    {
       "source": "/index",
       "destination": "/",
       "permanent": true

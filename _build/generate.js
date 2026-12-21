@@ -916,7 +916,7 @@ const business = {
     name: 'Mobile tyre services',
     itemListElement: services.map(s => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.name, url: `${SITE}/services/${s.slug}` } })),
   },
-  sameAs: [GBP, 'https://about.me/mobiletyrerunner', `https://find-and-update.company-information.service.gov.uk/company/${COMPANY.number}`],
+  sameAs: [GBP, 'https://www.trustindex.io/reviews/mobiletyrerunner.com', 'https://about.me/mobiletyrerunner', `https://find-and-update.company-information.service.gov.uk/company/${COMPANY.number}`],
 };
 
 const website = {

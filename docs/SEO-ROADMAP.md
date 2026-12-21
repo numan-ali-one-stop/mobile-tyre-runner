@@ -106,6 +106,11 @@ Details: `docs/SEARCH-CONSOLE-ISSUES-2026-12-18.md`
 - Add the GBP URL to `sameAs` in `_build/generate.js` and regenerate.
 - Create consistent NAP listings on Bing Places, Apple Business Connect, Yell, Thomson Local, FreeIndex and Cylex.
 
+## Backlinks: audit and website fixes ✅ Done (21 Dec 2026)
+- Report: `docs/BACKLINK-REPORT-2026-12-21.md`. Only 1 working backlink (Trustindex, dofollow); 2 old links point to the dead `mobiletyrerunner.co.uk`; no spam links.
+- Website: 0 broken links on all 38 pages; `vercel.json` forwards `mobiletyrerunner.co.uk` (and `www.`) to the main site once the domain is re-added; Trustindex added to schema `sameAs`.
+- Listing kit for the owner: `docs/BACKLINK-LISTING-KIT.md` (exact business details, descriptions, fix-the-2-links steps, 10 directories to create).
+
 ## Day 5: Performance and Core Web Vitals ✅ Done in code (19 Dec 2026)
 - Photos: AVIF and WebP copies at 400px, 800px and full width (`scripts/optimize-images.py`), served with `<picture>`, `srcset` and `sizes` that match the CSS layout. The JPEG stays as the fallback and as the `og:image`/schema image. Full-size AVIF is about 50% smaller than the JPEG; the 400px copies are about 87% smaller. The JPEGs were already compact (recompressing saved under 3%), so they are unchanged.
 - Hero image on each page: `fetchpriority="high"`, not lazy, and preloaded (AVIF). Other images: `loading="lazy"` and `decoding="async"`. The contact page hero now has `fetchpriority="high"` too.
