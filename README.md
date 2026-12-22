@@ -83,7 +83,7 @@ Create `.env.local` from `.env.example` for local callback testing. Never commit
 
 ## Google Ads / consent
 
-The site retains the existing Google Tag Manager container and Consent Mode behavior. When the callback form is submitted, it opens WhatsApp to 07923 141938 (`WA_NUMBER` in `_build/generate.js`) with the customer's details prefilled; the customer presses Send. It also emails a copy through `/api/callback` in the background (if Resend is set up) and pushes the `callback_request` event and user-provided data into `dataLayer`.
+The site retains the existing Google Tag Manager container and Consent Mode behavior. The "Get Your Instant Quote Now" form asks for full name, vehicle registration, tyre size (optional), postcode and contact number. When it is submitted, it opens WhatsApp to 07923 141938 (`WA_NUMBER` in `_build/generate.js`) with those details prefilled; the customer presses Send. It also emails a copy through `/api/callback` in the background (if Resend is set up) and pushes the `callback_request` event and user-provided data into `dataLayer`.
 
 `script.js` also pushes `phone_click` and `whatsapp_click` events (with `click_location` and `page_path`) on every `tel:` and WhatsApp link click. Create Custom Event triggers with these names in GTM and attach the Google Ads conversion tags.
 

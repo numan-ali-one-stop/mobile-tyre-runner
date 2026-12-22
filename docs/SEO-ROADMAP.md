@@ -1,6 +1,6 @@
 # SEO, AEO & Google Ads roadmap: mobiletyrerunner.com
 
-Eight working days. **Status (19 Dec 2026):** Days 1, 2, 3, 5 and most of 6 are done in code. Day 4 (Google Business Profile) and Day 8 (reviews) need the owner's input; Day 7 (guides) and the rest of Day 6 are still to do.
+Eight working days. **Status (22 Dec 2026):** Days 1, 2, 3 and 5 are done in code, and Day 6 is done apart from 5 Lincolnshire pages parked until 23 Dec. Day 4 (Google Business Profile) and Day 8 (reviews) need the owner's input; Day 7 (guides) is still to do.
 Business details come from the website and the public Companies House record (company no. 16153839), as the owner asked.
 
 ---
@@ -138,10 +138,18 @@ Details: `docs/SEARCH-CONSOLE-ISSUES-2026-12-18.md`
 - Postcodes checked against postcodes.io (ONS data); every town page now carries its postcode districts in the schema (`address.postalCode`)
 - Place names on a town page now link to that place’s own page where one exists (e.g. Ruddington on West Bridgford)
 
-## Day 6: Town pages, second batch 🟡 Partly done
-- ✅ Done: Hucknall, Beeston and Arnold (Day 6 part 1), plus 13 more Nottingham-area pages (parts 2 and 3)
-- ⏳ Still to do: Sleaford, Gainsborough, Retford, Sutton-in-Ashfield, Spalding, Stamford and Louth
-- Each needs unique local content in the same format as Day 1, not copy-paste.
+## Day 6: Town pages, second batch 🟡 Nottinghamshire done (22 Dec 2026), Lincolnshire parked until 23 Dec
+- ✅ Hucknall, Beeston and Arnold (Day 6 part 1), plus 13 more Nottingham-area pages (parts 2 and 3)
+- ✅ Live in code (22 Dec): `/areas/sutton-in-ashfield` (NG17, Ashfield) and `/areas/retford` (DN22, Bassetlaw)
+- ⏸️ Written but parked until 23 Dec (commented out in `_build/generate.js`, so not generated, linked or in the sitemap):
+  `/areas/sleaford` (NG34, North Kesteven), `/areas/gainsborough` (DN21, West Lindsey), `/areas/spalding` (PE11–PE12, South Holland), `/areas/stamford` (PE9, South Kesteven) and `/areas/louth` (LN11, East Lindsey)
+  - To publish: remove the `/* PARKED ... */` wrapper, put `'gainsborough'` back in Retford's `near`, then run `node _build/generate.js`
+- Facts checked against Wikipedia (roads, stations, landmarks) and postcodes.io (ONS) for postcode districts and councils. Anything that couldn't be confirmed was left out.
+- Schema on each: `Service`, `FAQPage`, `HowTo`, `BreadcrumbList`, with the town placed in its district and county, linked to its Wikipedia page, and listed in the business's `areaServed`
+- Links: county pages, menu, footer, `llms.txt` and the sitemap (38 URLs now, 43 once the Lincolnshire batch is published) pick them up automatically; "We also cover" links run both ways
+- Each page has about 1,300 words; the highest overlap with any other page is 0.51–0.56 (5-word shingles of the main content)
+- Validator: 40 pages, 0 errors, 0 warnings (45 with the parked batch, also tested clean). Sitemap `lastmod` set to 2026-12-22 for changed pages.
+- Owner: after deploy, request indexing for the new URLs in Search Console and run `node scripts/indexnow.js --submit`
 
 ## Day 7: Content for AEO and SEO (guides) ⏳ Not started
 - Write 4–5 helpful guides with FAQ schema, for example:

@@ -19,7 +19,7 @@ const BING_VERIFICATION = ''; // Bing Webmaster Tools, meta tag method: the cont
 // hash changed get the UPDATED date, the rest keep their previous date. So: set UPDATED to today's date whenever you
 // edit content, run the generator, and commit _build/lastmod.json with the HTML. (Header/footer-only changes don't
 // count as a page change.)
-const UPDATED = '2026-12-18';
+const UPDATED = '2026-12-22';
 const LASTMOD_FILE = path.join(__dirname, 'lastmod.json');
 const LASTMOD_TOKEN = '__LASTMOD__';
 const lastmodOld = fs.existsSync(LASTMOD_FILE) ? JSON.parse(fs.readFileSync(LASTMOD_FILE, 'utf8')) : {};
@@ -747,6 +747,62 @@ const towns = [
     near: ['mansfield', 'newark', 'lincoln'],
   },
   {
+    slug: 'sutton-in-ashfield', name: 'Sutton-in-Ashfield', county: 'nottinghamshire', district: 'Ashfield District', pc: ['NG17'],
+    img: 'kerbside-wheel-off.jpg', alt: 'Car at the kerb with its wheel removed for a puncture repair, Mobile Tyre Runner van behind',
+    desc: 'Mobile tyre fitting in Sutton-in-Ashfield, Huthwaite and Skegby. 24/7 roadside tyre change, puncture repair and fitting at home. Call 07923 141938.',
+    lead: 'Flat tyre in Sutton-in-Ashfield, on the A38 or at King’s Mill? We come to you with the tyre and the tools, 24 hours a day.',
+    intro: [
+      'We cover Sutton-in-Ashfield and the villages around it, including Huthwaite, Skegby, Stanton Hill, Teversal and Sutton Junction, and across to Kirkby-in-Ashfield.',
+      'Sutton sits on the A38 between Mansfield and M1 junction 28, so as well as fitting tyres on driveways and in work car parks we get calls from drivers who have picked up a puncture on the A38 and pulled in somewhere safe.',
+    ],
+    places: ['Sutton town centre', 'Huthwaite', 'Skegby', 'Stanton Hill', 'Teversal', 'Sutton Junction', 'Fulwood', 'Kirkby-in-Ashfield'],
+    roads: 'the A38 between Mansfield and M1 junction 28 and the roads around King’s Mill',
+    faqs: [
+      ['Can you help if I get a flat at King’s Mill Hospital?', 'Yes. King’s Mill Hospital is next to the A38 between Sutton and Mansfield. Tell us which car park the car is in and the registration, and whether you can wait with it or want us to meet you at a set time.'],
+      ['Do you cover Huthwaite, Skegby and Teversal?', 'Yes. Huthwaite, Skegby, Stanton Hill, Teversal and Kirkby-in-Ashfield are all covered from the same number, day and night.'],
+    ],
+    local: [
+      ['Around Sutton-in-Ashfield', [
+        'Sutton-in-Ashfield is the largest town in Ashfield District, on the western edge of Nottinghamshire. It is served by Sutton Parkway station on the Robin Hood Line, and the Idlewells shopping centre sits in the middle of the town.',
+        'King’s Mill Hospital lies between Sutton and Mansfield beside the A38, and the road carries a lot of traffic to and from M1 junction 28, so a flat tyre here often happens on the way to work or to a hospital appointment.',
+      ]],
+      ['Tyre help in Sutton, wherever the car is', [
+        '<strong>At home or work.</strong> We fit new tyres or repair punctures on the drive, at the kerb or in a work car park. See <a href="/services/home-work-tyre-fitting">tyre fitting at home or work</a>.',
+        '<strong>On the A38.</strong> If a tyre goes, pull in somewhere safe away from traffic, then call. Our <a href="/services/emergency-tyre-fitting">24 hour emergency tyre fitting</a> covers Sutton day and night.',
+        '<strong>Nail in the tread?</strong> If it can be repaired safely, we’ll <a href="/services/puncture-repair">repair the puncture</a> to BS AU 159 where the car is.',
+      ]],
+    ],
+    near: ['mansfield', 'hucknall', 'eastwood-kimberley'],
+  },
+  {
+    slug: 'retford', name: 'Retford', county: 'nottinghamshire', district: 'Bassetlaw District', pc: ['DN22'],
+    img: 'van-driveway-home.jpg', alt: 'Mobile Tyre Runner van parked on a home driveway beside a customer’s car',
+    desc: 'Mobile tyre fitting and puncture repair in Retford, Ordsall, Clarborough and the A1 at Markham Moor. 24/7, roadside, home or work. Call 07923 141938.',
+    lead: 'Flat tyre in Retford, or a blowout on the A1 near Markham Moor? We come to you at the roadside, at home or at work, day or night.',
+    intro: [
+      'We cover Retford and the villages of north-east Nottinghamshire, including Ordsall, Clarborough, Babworth, Ranby and Barnby Moor.',
+      'Retford is a short way east of the A1, so we help drivers who have had a flat on the A1 around Markham Moor or on the A620 between Worksop, Retford and Gainsborough, as well as people who need tyres fitted on the drive or at work.',
+    ],
+    places: ['Retford town centre', 'Ordsall', 'Clarborough', 'Babworth', 'Ranby', 'Barnby Moor', 'Sutton cum Lound', 'Gamston', 'Elkesley'],
+    roads: 'the A1 around Markham Moor and the A620 between Worksop, Retford and Gainsborough',
+    faqs: [
+      ['I’ve got a flat on the A1 near Retford. What should I do?', 'Leave the A1 at the next safe place if you can. If you can’t, stop as far left as possible, put your hazards on, get out on the side away from traffic and wait behind the barrier. Then call us with your direction of travel and the nearest junction, such as Markham Moor.'],
+      ['Do you cover the villages around Retford?', 'Yes. Ordsall, Clarborough, Babworth, Ranby, Barnby Moor and the villages towards Worksop and Gainsborough are all covered. Tell us the postcode and we’ll give you an honest arrival time.'],
+    ],
+    local: [
+      ['Around Retford', [
+        'Retford is a market town in Bassetlaw District, on the River Idle and the Chesterfield Canal. Its station is on the East Coast Main Line, so many cars are left at the station during the day.',
+        'The town is split by the river into East and West Retford, with Ordsall to the south-west. Main routes out of town are the A620 west to Worksop and east towards Gainsborough, and the roads south to the A1 at Markham Moor.',
+      ]],
+      ['Tyre help in Retford, wherever the car is', [
+        '<strong>At home.</strong> We fit tyres on the drive or at the kerb outside. See <a href="/services/home-work-tyre-fitting">tyre fitting at home or work</a>.',
+        '<strong>On the A1.</strong> Get somewhere safe first, then call our <a href="/services/emergency-tyre-fitting">24 hour emergency line</a>. We’ll bring a new tyre to you.',
+        '<strong>Lost the locking wheel nut key?</strong> We can <a href="/services/locking-wheel-nut-removal">remove the locking nut</a> and change the tyre on the same visit.',
+      ]],
+    ],
+    near: ['worksop', 'newark', 'mansfield'], // was ['worksop', 'gainsborough', 'newark']; restore with the Lincolnshire batch
+  },
+  {
     slug: 'lincoln', name: 'Lincoln', county: 'lincolnshire', pc: ['LN1', 'LN2', 'LN3', 'LN4', 'LN5', 'LN6'],
     img: 'workplace-car-park-bmw.jpg', alt: 'Car on a trolley jack in an office car park in Lincoln having a tyre fitted',
     desc: '24 hour mobile tyre fitting and puncture repair in Lincoln, North Hykeham and Bracebridge Heath. Roadside, home or work. Call 07923 141938 for a free quote.',
@@ -797,6 +853,149 @@ const towns = [
     ],
     near: ['lincoln', 'grantham', 'newark'],
   },
+  /* PARKED until 23 Dec 2026: Lincolnshire batch (Sleaford, Gainsborough, Spalding, Stamford, Louth).
+     To publish: remove this comment wrapper, put 'gainsborough' back in Retford's `near`, and regenerate.
+  {
+    slug: 'sleaford', name: 'Sleaford', county: 'lincolnshire', district: 'North Kesteven District', pc: ['NG34'],
+    img: 'roadside-tyre-change.jpg', alt: 'Mobile Tyre Runner van parked beside a car having a tyre changed at the roadside',
+    desc: 'Mobile tyre fitting in Sleaford, Quarrington and Cranwell. 24/7 roadside tyre change on the A17 and A15, puncture repair and home fitting. Call 07923 141938.',
+    lead: 'Flat tyre on the A17 or A15 near Sleaford, or a puncture on the drive in Quarrington? We come to you, 24 hours a day.',
+    intro: [
+      'We cover Sleaford and the villages of North Kesteven around it, including Quarrington, Holdingham, Greylees, Leasingham, Ruskington, Cranwell and Heckington.',
+      'Sleaford is bypassed by the A17 and the A15, and the A153 runs through it, so many of our Sleaford calls come from drivers with a flat on one of those roads. Sleaford is further from our Nottingham base than our Nottinghamshire towns, so we’ll always give you an honest arrival time before we set off.',
+    ],
+    places: ['Sleaford town centre', 'Quarrington', 'Holdingham', 'Old Sleaford', 'Greylees', 'Leasingham', 'Ruskington', 'Cranwell', 'Heckington', 'Kirkby la Thorpe'],
+    roads: 'the A17 and A15 bypasses and the A153',
+    faqs: [
+      ['Do you cover Cranwell and the villages around Sleaford?', 'Yes. Cranwell, Leasingham, Ruskington, Heckington and the other villages around Sleaford are covered. If the car is on a site with controlled access, tell us so we can agree a safe place to meet you.'],
+      ['I’ve got a flat on the A17 near Sleaford. What should I do?', 'Pull in somewhere safe and well away from traffic, such as a lay-by, put your hazards on and wait away from the car on the verge side. Then call or send us a WhatsApp location pin.'],
+    ],
+    local: [
+      ['Around Sleaford', [
+        'Sleaford is a market town in North Kesteven, built around its market place and St Denys’ Church. Its urban area takes in Quarrington to the south-west, Holdingham to the north-west and Old Sleaford to the east, and the town has a station on the line between Nottingham and Skegness.',
+        'With the A17 and the A15 bypassing the town, Sleaford is a crossroads for traffic between Newark, Lincoln, Boston and the coast, which is why a lot of our work here is at the roadside.',
+      ]],
+      ['Tyre help in Sleaford, wherever the car is', [
+        '<strong>On the road.</strong> For a blowout on the A17, A15 or A153, our <a href="/services/emergency-tyre-fitting">24 hour emergency tyre fitting</a> brings the tyre to you.',
+        '<strong>At home or work.</strong> We fit new tyres on the drive or in a work car park. See <a href="/services/home-work-tyre-fitting">tyre fitting at home or work</a>.',
+        '<strong>Slow puncture?</strong> If it’s safe to repair, we’ll <a href="/services/puncture-repair">repair it</a> to BS AU 159 where the car is.',
+      ]],
+    ],
+    near: ['grantham', 'lincoln', 'boston'],
+  },
+  {
+    slug: 'gainsborough', name: 'Gainsborough', county: 'lincolnshire', district: 'West Lindsey District', pc: ['DN21'],
+    img: 'night-call-out.jpg', alt: 'Evening tyre call-out with the Mobile Tyre Runner van’s headlights on beside a customer’s car',
+    desc: 'Mobile tyre fitting in Gainsborough, Morton and Lea. 24/7 roadside tyre change, puncture repair and fitting at home or work. Call 07923 141938 for a free quote.',
+    lead: 'Flat tyre in Gainsborough, on the A631 or the A156? We come to you with the tyre and the tools, 24 hours a day.',
+    intro: [
+      'We cover Gainsborough and the villages around it in West Lindsey, including Morton, Lea, Blyton, Corringham and Knaith, and across the Trent into Nottinghamshire.',
+      'Gainsborough sits on the east bank of the River Trent where the A631 crosses it, with the A156 and A159 running north and south. We fit tyres at home and at work, and come out to drivers with a flat on those roads. We’ll give you an honest arrival time before we set off.',
+    ],
+    places: ['Gainsborough town centre', 'Morton', 'Lea', 'Blyton', 'Corringham', 'Knaith', 'Upton', 'Heapham', 'Beckingham'],
+    roads: 'the A631, A156 and A159, and the A620 towards Retford',
+    faqs: [
+      ['Do you cover both sides of the Trent at Gainsborough?', 'Yes. We cover Gainsborough on the Lincolnshire side and the villages over the river in Nottinghamshire, such as Beckingham, as well as Retford and the A620.'],
+      ['Can you get to Lea, Blyton and Corringham?', 'Yes. The villages around Gainsborough are all covered. If the car is on a country lane, pull in somewhere safe and send us a WhatsApp location pin.'],
+    ],
+    local: [
+      ['Around Gainsborough', [
+        'Gainsborough is a market town in West Lindsey on the River Trent. It has two stations, Gainsborough Central and Gainsborough Lea Road, and its best-known building is Gainsborough Old Hall, on the site of the old castle.',
+        'The town grew as an industrial centre, home to the boiler-makers Marshall, Sons & Co., and today the A631 bridge over the Trent links it with Bassetlaw and the A1.',
+      ]],
+      ['Tyre help in Gainsborough, wherever the car is', [
+        '<strong>At home or work.</strong> See <a href="/services/home-work-tyre-fitting">tyre fitting at home or work</a>: new tyres fitted on the drive or in a car park.',
+        '<strong>On the road.</strong> For a flat on the A631, A156 or A159, get somewhere safe, then call our <a href="/services/emergency-tyre-fitting">24 hour emergency line</a>.',
+        '<strong>Locking nut problem?</strong> We can <a href="/services/locking-wheel-nut-removal">remove locking wheel nuts</a> when the key is lost or broken.',
+      ]],
+    ],
+    near: ['retford', 'lincoln', 'worksop'],
+  },
+  {
+    slug: 'spalding', name: 'Spalding', county: 'lincolnshire', district: 'South Holland District', pc: ['PE11', 'PE12'],
+    img: 'home-driveway-kia.jpg', alt: 'Mobile Tyre Runner van on a home driveway next to a red Kia having its tyre changed',
+    desc: 'Mobile tyre fitting in Spalding, Pinchbeck and Holbeach. 24/7 roadside tyre change on the A16 and A17, puncture repair and home fitting. Call 07923 141938.',
+    lead: 'Flat tyre in Spalding or out in South Holland? Call us for a free quote and an honest arrival time, and we’ll fit or repair the tyre where you are.',
+    intro: [
+      'We cover Spalding and the villages of South Holland, including Pinchbeck, Moulton, Weston, Cowbit, Surfleet and Gosberton, out to Holbeach and Crowland.',
+      'Spalding is one of the furthest towns we cover from our Nottingham base, so we always tell you how long we’ll be before we set off. Many Spalding jobs are booked fittings at home, at work or on a business yard, and we also help drivers on the A16 and A17.',
+    ],
+    places: ['Spalding town centre', 'Pinchbeck', 'Moulton', 'Weston', 'Cowbit', 'Surfleet', 'Gosberton', 'Holbeach', 'Crowland', 'Donington'],
+    roads: 'the A16 between Peterborough, Spalding and Boston, and the A17 across the Fens',
+    faqs: [
+      ['How long will it take you to reach Spalding?', 'It depends on where our van is when you call. Spalding is further out than most of our area, so we give you an honest arrival time on the phone before we set off, and you can decide.'],
+      ['Can you fit tyres at Springfields or a business park?', 'Yes. Tell us which car park the car is in and the registration. We fit tyres in retail and business car parks wherever there’s room to jack the car up safely.'],
+    ],
+    local: [
+      ['Around Spalding', [
+        'Spalding is a market town on the River Welland in South Holland, in the Fens of south Lincolnshire. It is known for Ayscoughfee Hall and its gardens, and for its history of bulb growing and the Flower Parade.',
+        'The A16 now runs from Peterborough past Spalding to Boston, replacing the old A1073, and Springfields Outlet Shopping & Leisure sits on the edge of the town.',
+      ]],
+      ['Tyre help in Spalding, wherever the car is', [
+        '<strong>Booked fitting.</strong> New tyres fitted on the drive, at work or on a yard. See <a href="/services/home-work-tyre-fitting">tyre fitting at home or work</a>.',
+        '<strong>On the A16 or A17.</strong> Get somewhere safe, then call our <a href="/services/emergency-tyre-fitting">24 hour emergency line</a>.',
+        '<strong>Nail in the tyre?</strong> We’ll check it and <a href="/services/puncture-repair">repair it</a> if it’s safe under BS AU 159.',
+      ]],
+    ],
+    near: ['boston', 'stamford', 'grantham'],
+  },
+  {
+    slug: 'stamford', name: 'Stamford', county: 'lincolnshire', district: 'South Kesteven District', pc: ['PE9'],
+    img: 'roadside-mercedes.jpg', alt: 'Mercedes on a trolley jack at the roadside with a wheel removed, Mobile Tyre Runner van behind',
+    desc: 'Mobile tyre fitting in Stamford and on the A1, including the A43 and Market Deeping road. 24/7 roadside tyre change and puncture repair. Call 07923 141938.',
+    lead: 'Blowout on the A1 near Stamford, or a puncture on the drive in town? We come to you with the tyre and the tools, 24 hours a day.',
+    intro: [
+      'We cover Stamford, on the southern edge of Lincolnshire, and the villages on the Lincolnshire side around it, such as Uffington, Tallington and Barholm.',
+      'The A1 bypasses Stamford to the west, and the A43 and A1175 run out of the town, so a lot of our Stamford work is roadside. We also fit tyres at home and at work. Stamford is one of the furthest points we cover, so we’ll give you an honest arrival time before we set off.',
+    ],
+    places: ['Stamford town centre', 'Uffington', 'Tallington', 'Barholm', 'Greatford', 'Carlby', 'Market Deeping'],
+    roads: 'the A1 Stamford bypass, the A43 and the A1175 towards Market Deeping',
+    faqs: [
+      ['I’m on the A1 near Stamford with a flat. What should I do?', 'Get off the carriageway at the next safe place if you can. If not, stop as far left as possible, switch on your hazards, leave the car on the side away from traffic and wait behind the barrier. Call us with your direction of travel and the nearest junction.'],
+      ['Do you cover villages over the Rutland or Peterborough border?', 'Our area is Nottinghamshire and Lincolnshire, so we cover Stamford and the Lincolnshire villages around it. If you’re just over the border, call us and we’ll tell you honestly whether we can help.'],
+    ],
+    local: [
+      ['Around Stamford', [
+        'Stamford is a stone-built market town on the River Welland in South Kesteven, where Lincolnshire meets Rutland, Northamptonshire and Peterborough. Burghley House stands just south of the town and hosts several big events each year.',
+        'The old A16 through the town is now the A1175 to Market Deeping, which meets the A43 Kettering Road in the south of the town, and the A1 runs past on the western side.',
+      ]],
+      ['Tyre help in Stamford, wherever the car is', [
+        '<strong>On the A1.</strong> Our <a href="/services/roadside-tyre-fitting">roadside tyre change</a> brings a new tyre to you once you’re somewhere safe.',
+        '<strong>At home or work.</strong> We fit tyres on the drive or in a work car park. See <a href="/services/home-work-tyre-fitting">tyre fitting at home or work</a>.',
+        '<strong>Lost the locking nut key?</strong> We can <a href="/services/locking-wheel-nut-removal">remove locking wheel nuts</a> on the same visit.',
+      ]],
+    ],
+    near: ['grantham', 'spalding', 'boston'],
+  },
+  {
+    slug: 'louth', name: 'Louth', county: 'lincolnshire', district: 'East Lindsey District', pc: ['LN11'],
+    img: 'car-park-tesla.jpg', alt: 'Mobile Tyre Runner van with 24 hour emergency call-out livery parked in a car park',
+    desc: 'Mobile tyre fitting in Louth, Keddington, Legbourne and the Wolds. 24/7 roadside tyre change on the A16, puncture repair and home fitting. Call 07923 141938.',
+    lead: 'Flat tyre in Louth, on the A16 bypass or out on a Wolds lane? Call us for a free quote and an honest arrival time.',
+    intro: [
+      'We cover Louth and the villages around it in East Lindsey, including Keddington, Legbourne, Fotherby, Grimoldby, Manby and Alvingham, and out into the Lincolnshire Wolds.',
+      'Louth is the furthest town we cover from our Nottingham base, so we’ll always tell you how long we’ll be before we set off. Most Louth jobs are booked fittings at home or at work, but we also help drivers with a flat on the A16 and on the lanes of the Wolds.',
+    ],
+    places: ['Louth town centre', 'Keddington', 'Legbourne', 'Fotherby', 'Grimoldby', 'Manby', 'Alvingham', 'Kenwick', 'Stewton'],
+    roads: 'the A16 Louth bypass and the lanes of the Lincolnshire Wolds',
+    faqs: [
+      ['How long will it take you to reach Louth?', 'Louth is the furthest point we cover, so the arrival time is longer than in Nottinghamshire. We’ll give you an honest ETA on the phone before we set off. For non-urgent jobs, booking a fitting at a time that suits you is often easiest.'],
+      ['My car has a flat on a lane in the Wolds. Can you find me?', 'Yes. Pull in somewhere safe and as level as possible, then send us a WhatsApp location pin or a what3words address so we can find you.'],
+    ],
+    local: [
+      ['Around Louth', [
+        'Louth is a market town in East Lindsey, on the eastern edge of the Lincolnshire Wolds. Its skyline is dominated by the spire of St James’ Church, and Hubbard’s Hills and Lincolnshire’s last remaining cattle market bring visitors to the town.',
+        'The A16 Louth bypass opened in 1991, taking through traffic around the town, while the old route through the centre is now the B1520. Louth serves a large rural area, so many customers are in villages a few miles out.',
+      ]],
+      ['Tyre help in Louth, wherever the car is', [
+        '<strong>Booked fitting.</strong> New tyres fitted on the drive or at work. See <a href="/services/home-work-tyre-fitting">tyre fitting at home or work</a>.',
+        '<strong>On the A16.</strong> Get somewhere safe, then call our <a href="/services/emergency-tyre-fitting">24 hour emergency line</a>.',
+        '<strong>Puncture?</strong> If it’s safe to repair, we’ll <a href="/services/puncture-repair">repair it</a> where the car is.',
+      ]],
+    ],
+    near: ['lincoln', 'boston', 'gainsborough'],
+  },
+  */
 ];
 const townBySlug = Object.fromEntries(towns.map(t => [t.slug, t]));
 const shortName = t => t.short || t.name;
@@ -852,6 +1051,8 @@ const WIKI = {
   hucknall: 'Hucknall', bulwell: 'Bulwell', clifton: 'Clifton,_Nottingham', wollaton: 'Wollaton', bingham: 'Bingham,_Nottinghamshire',
   ruddington: 'Ruddington', 'radcliffe-on-trent': 'Radcliffe-on-Trent', keyworth: 'Keyworth', cotgrave: 'Cotgrave', calverton: 'Calverton,_Nottinghamshire', 'burton-joyce': 'Burton_Joyce', stapleford: 'Stapleford,_Nottinghamshire', mansfield: 'Mansfield',
   newark: 'Newark-on-Trent', worksop: 'Worksop', lincoln: 'Lincoln,_England', grantham: 'Grantham', boston: 'Boston,_Lincolnshire',
+  'sutton-in-ashfield': 'Sutton-in-Ashfield', retford: 'Retford', sleaford: 'Sleaford', gainsborough: 'Gainsborough,_Lincolnshire',
+  spalding: 'Spalding,_Lincolnshire', stamford: 'Stamford,_Lincolnshire', louth: 'Louth,_Lincolnshire',
 };
 const countyOf = t => ({ '@type': 'AdministrativeArea', name: areas.find(a => a.slug === t.county).name });
 // Returns a list, because a page such as Carlton & Gedling covers two separate places (`members`).
@@ -1093,35 +1294,46 @@ function footer() {
 }
 
 let formCount = 0;
-function callbackForm({ heading = 'Can’t talk right now?', tag = 'h2', service = '' } = {}) {
+// Instant quote card (same design and fields as the One Stop Mobile Tyres quote form).
+// script.js opens WhatsApp to WA_NUMBER with the details and emails a copy via /api/callback.
+// Without JavaScript the form posts to /api/callback and lands on /thank-you.
+function callbackForm({ service = '', titleTag = 'h2' } = {}) {
   const n = ++formCount;
-  const opts = ['Not sure / other', ...services.map(s => s.name)];
-  return `<div class="callback">
-  <${tag}>${heading}</${tag}>
-  <p class="sub">Fill this in and press send: WhatsApp opens with your details ready to send to us on <a href="${TEL}">${PHONE}</a>. For a roadside emergency, calling is always fastest.</p>
-  <form class="callback-form" action="/api/callback" method="post" data-wa="${WA_NUMBER}" novalidate>
-    <div class="field"><label for="cb-name-${n}">Your name</label><input id="cb-name-${n}" name="name" type="text" autocomplete="name" required maxlength="80"></div>
-    <div class="field-row">
-      <div class="field"><label for="cb-phone-${n}">Phone number</label><input id="cb-phone-${n}" name="phone" type="tel" autocomplete="tel" inputmode="tel" required pattern="[0-9+()\\s-]{10,20}" maxlength="20"></div>
-      <div class="field"><label for="cb-postcode-${n}">Postcode</label><input id="cb-postcode-${n}" name="postcode" type="text" autocomplete="postal-code" required maxlength="10" style="text-transform:uppercase"></div>
+  const id = `qq-${n}`;
+  return `<div class="quote-card">
+  <div class="quote-card-inner">
+    <div class="quote-head">
+      <span class="quote-bolt" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>
+      <${titleTag} class="quote-title" id="${id}-title">Get Your <span class="accent">Instant Quote</span> Now</${titleTag}>
+      <p class="quote-sub">Fill in your details and we’ll send you a price</p>
     </div>
-    <div class="field"><label for="cb-email-${n}">Email <span class="opt">(optional, for your quote)</span></label><input id="cb-email-${n}" name="email" type="email" autocomplete="email" maxlength="120"></div>
-    <div class="field"><label for="cb-service-${n}">What do you need?</label>
-      <select id="cb-service-${n}" name="service">${opts.map(o => `<option${o === service ? ' selected' : ''}>${o}</option>`).join('')}</select>
+    <form class="callback-form quote-form" action="/api/callback" method="post" data-wa="${WA_NUMBER}" aria-labelledby="${id}-title" novalidate>
+      <div class="quote-grid">
+        <div class="qf"><label for="${id}-name">Full Name</label><input id="${id}-name" name="name" type="text" autocomplete="name" required maxlength="80" placeholder="e.g. John Smith"></div>
+        <div class="qf"><label for="${id}-reg">Vehicle Registration</label><input id="${id}-reg" name="registration" type="text" autocomplete="off" autocapitalize="characters" required maxlength="10" placeholder="e.g. AB12 CDE"></div>
+        <div class="qf"><label for="${id}-size">Tyre Size</label><input id="${id}-size" name="tyreSize" type="text" autocomplete="off" maxlength="30" placeholder="e.g. 205/55 R16 (if known)"></div>
+        <div class="qf"><label for="${id}-postcode">Postcode</label><input id="${id}-postcode" name="postcode" type="text" autocomplete="postal-code" autocapitalize="characters" required maxlength="10" placeholder="e.g. NG1 5FS"></div>
+        <div class="qf qf-wide"><label for="${id}-phone">Contact Number</label><input id="${id}-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required pattern="[0-9+()\\s-]{10,20}" maxlength="20" title="Please enter a valid phone number" placeholder="07XXX XXXXXX"></div>
+      </div>
+      ${service ? `<input type="hidden" name="service" value="${service}">` : ''}
+      <div class="hp" aria-hidden="true"><label for="${id}-company">Company</label><input id="${id}-company" name="company" type="text" tabindex="-1" autocomplete="off"></div>
+      <button class="quote-submit" type="submit">Get My Quote</button>
+      <p class="quote-note">We’ll reply on WhatsApp with a price. No obligation.</p>
+      <p class="form-status" role="alert"></p>
+    </form>
+    <div class="quote-done" role="status" hidden>
+      <p class="quote-done-title">Thanks, WhatsApp should now be open with your details.</p>
+      <p>Press send and we’ll reply with a quote. Prefer to talk? <a href="${TEL}">Call ${PHONE}</a>.</p>
+      <p class="quote-done-actions"><a class="btn btn-wa quote-wa-again" href="${WA}" target="_blank" rel="noopener">${icon.wa} Open WhatsApp again</a> <button class="quote-edit" type="button">Edit details</button></p>
     </div>
-    <div class="field"><label for="cb-msg-${n}">Tyre size or details <span class="opt">(optional)</span></label><textarea id="cb-msg-${n}" name="message" maxlength="800" placeholder="e.g. 205/55 R16, nail in rear tyre, car is at work until 5pm"></textarea></div>
-    <div class="hp" aria-hidden="true"><label for="cb-company-${n}">Company</label><input id="cb-company-${n}" name="company" type="text" tabindex="-1" autocomplete="off"></div>
-    <p class="consent">Your details are sent to us on WhatsApp and by email. We’ll only use them to get back to you about this request. See our <a href="/privacy-policy">privacy policy</a>.</p>
-    <button class="btn btn-wa" type="submit">${icon.wa} Send on WhatsApp</button>
-    <p class="form-status" role="alert"></p>
-  </form>
+  </div>
 </div>`;
 }
 
 // Callback form placed straight after the hero on every main page.
 const formSection = ({ service = '' } = {}) => `<section class="form-section" id="callback">
   <div class="container">
-    ${callbackForm({ heading: 'Request a callback', service })}
+    ${callbackForm({ service })}
   </div>
 </section>`;
 
@@ -1131,7 +1343,7 @@ const quoteSection = ({ place = '' } = {}) => `<section class="quote-section">
     <div>
       <p class="kicker">Free quote, no obligation</p>
       <h2>Get a free quote${place ? ` in ${place}` : ''}</h2>
-      <p class="lead">Call or WhatsApp us for a price and an honest arrival time, or <a href="#callback">request a callback</a>.</p>
+      <p class="lead">Call or WhatsApp us for a price and an honest arrival time, or <a href="#callback">get an instant quote</a> using the form.</p>
       <ul class="checklist">
         <li>${tick} <span>Price agreed before we set off</span></li>
         <li>${tick} <span>We aim to be with you in 30–45 minutes</span></li>
@@ -1784,7 +1996,7 @@ writePage('contact.html',
         <li>${tick} We aim to be with you in 30–45 minutes</li>
       </ul>
     </div>
-    ${callbackForm({ heading: 'Or request a callback', tag: 'h2' })}
+    ${callbackForm()}
   </div>
 </section>
 <div class="chevrons" aria-hidden="true"></div>
@@ -1928,12 +2140,12 @@ writePage('terms.html',
 
 // Thank-you (no-JS form fallback lands here)
 writePage('thank-you.html',
-  head({ title: 'Thanks, we’ll call you back | Mobile Tyre Runner', desc: 'Your callback request has been sent.', url: '/thank-you', noindex: true }) + header('') + `
+  head({ title: 'Thanks, we’ve got your quote request | Mobile Tyre Runner', desc: 'Your quote request has been sent.', url: '/thank-you', noindex: true }) + header('') + `
 <main id="main">
 <section class="section">
   <div class="container prose">
     <h1>Thanks, we’ve got your request</h1>
-    <p class="lead">We’ll call you back as soon as we can.</p>
+    <p class="lead">We’ll get back to you with a price as soon as we can, on WhatsApp or by phone.</p>
     <p>Stuck at the roadside right now? Calling is fastest.</p>
     <div class="btn-row">${callBtn('btn-big')}${waBtn('btn-big')}</div>
   </div>
@@ -1975,7 +2187,7 @@ writePage('privacy-policy.html',
 
     <h2>What we collect</h2>
     <ul>
-      <li><strong>Callback requests:</strong> your name, phone number, postcode, and optionally your email address and details about your vehicle or tyres.</li>
+      <li><strong>Quote requests (the instant quote form):</strong> your full name, vehicle registration, tyre size (if you give it), postcode and contact number. When you press “Get My Quote”, WhatsApp opens with these details so you can send them to us, and a copy is emailed to us.</li>
       <li><strong>Calls and WhatsApp messages:</strong> your phone number, your location and details of the job, so we can reach you and do the work.</li>
       <li><strong>Job and payment records:</strong> the work done, vehicle details and payment confirmation. Card payments are handled by our card payment provider; we do not store full card numbers.</li>
       <li><strong>Website usage:</strong> if you accept cookies, information about how you arrived at and used the site (see Cookies below).</li>
@@ -1985,7 +2197,7 @@ writePage('privacy-policy.html',
     <ul>
       <li>To respond to your request, give you a quote and carry out the job. <em>Legal basis: taking steps at your request before entering a contract, and performing that contract.</em></li>
       <li>To keep business and accounting records. <em>Legal basis: legal obligation.</em></li>
-      <li>To measure how well our Google adverts work, including sending Google a secure, hashed (scrambled) version of the contact details you give in the callback form so it can match them to ad clicks. This only happens if you accept cookies. <em>Legal basis: consent.</em></li>
+      <li>To measure how well our Google adverts work, including sending Google a secure, hashed (scrambled) version of the contact details you give in the quote form so it can match them to ad clicks. This only happens if you accept cookies. <em>Legal basis: consent.</em></li>
     </ul>
     <p>We don’t sell your data and we don’t send marketing unless you ask us to.</p>
 

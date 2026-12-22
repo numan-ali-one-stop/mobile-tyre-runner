@@ -11,7 +11,7 @@ The website already sends these events to the dataLayer (in `script.js`). Nothin
 | `callback_request` | Someone submits the quote form (WhatsApp then opens with their details) | `click_location` (= `form`), `contact_method`, `form_page`, `form_service`, `user_data` |
 
 `click_location` is one of: `header`, `hero`, `sticky_callbar`, `floating_whatsapp`, `cta`, `form`, `footer` or `content`.
-`user_data` holds the customer's phone (E.164), email (if given), first and last name, and postcode, for enhanced conversions.
+`user_data` holds the customer's phone (E.164), first and last name, and postcode, for enhanced conversions. The event also sends `tyre_size_given` (`yes`/`no`).
 Every tag still follows the visitor's cookie choice (Consent Mode v2 is already on the site).
 
 ---

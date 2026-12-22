@@ -1,5 +1,7 @@
 const MAX = {
   name: 80,
+  registration: 10,
+  tyreSize: 30,
   phone: 20,
   postcode: 10,
   email: 120,
@@ -10,6 +12,15 @@ const MAX = {
 
 const UK_POSTCODE = /^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$/i;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const UK_REG = /^[A-Z0-9]{2,8}$/; // checked with spaces removed
+
+// UK number -> digits for a wa.me link (07… -> 447…).
+function waDigits(phone) {
+  let d = String(phone).replace(/\D/g, "");
+  if (d.startsWith("00")) d = d.slice(2);
+  else if (d.startsWith("0")) d = "44" + d.slice(1);
+  return d;
+}
 const RATE_MAX = 5;
 const RATE_WINDOW_MS = 60 * 60 * 1000;
 const hits = new Map();
@@ -119,9 +130,13 @@ async function handleCallback(request, env) {
     fields[key] = clean(body[key], MAX[key]);
   }
   fields.postcode = fields.postcode.toUpperCase();
+  fields.registration = fields.registration.toUpperCase().replace(/\s+/g, " ");
 
   const digits = fields.phone.replace(/\D/g, "");
   if (!fields.name) return apiResponse(request, 400, "Please enter your name.");
+  if (!UK_REG.test(fields.registration.replace(/\s+/g, ""))) {
+    return apiResponse(request, 400, "Please enter a valid vehicle registration.");
+  }
   if (digits.length < 10 || digits.length > 15) {
     return apiResponse(request, 400, "Please enter a valid phone number.");
   }
@@ -140,18 +155,23 @@ async function handleCallback(request, env) {
 
   const rows = [
     ["Name", fields.name],
-    ["Phone", fields.phone],
+    ["Registration", fields.registration],
+    ["Tyre size", fields.tyreSize || "(not given)"],
     ["Postcode", fields.postcode],
-    ["Email", fields.email || "(not given)"],
-    ["Service", fields.service || "(not given)"],
-    ["Details", fields.message || "(none)"],
+    ["Phone", fields.phone],
+    ...(fields.service ? [["Service", fields.service]] : []),
+    ...(fields.email ? [["Email", fields.email]] : []),
+    ...(fields.message ? [["Details", fields.message]] : []),
     ["Sent from page", fields.page || "(unknown)"],
   ];
 
   const telHref = "tel:" + fields.phone.replace(/[^\d+]/g, "");
+  const waHref = "https://wa.me/" + waDigits(fields.phone);
   const html =
-    '<h2 style="font-family:Arial,sans-serif">New callback request</h2>' +
+    '<h2 style="font-family:Arial,sans-serif">New quote request</h2>' +
     '<p style="font-family:Arial,sans-serif;font-size:18px"><a href="' +
+    escapeHtml(waHref) +
+    '">Reply on WhatsApp</a> &nbsp;·&nbsp; <a href="' +
     escapeHtml(telHref) +
     '">Call ' +
     escapeHtml(fields.name) +
@@ -185,7 +205,7 @@ async function handleCallback(request, env) {
         from: MAIL_FROM,
         to: NOTIFY_EMAIL.split(",").map((s) => s.trim()).filter(Boolean),
         reply_to: fields.email || undefined,
-        subject: `Callback request: ${fields.name}, ${fields.postcode}`,
+        subject: `Quote request: ${fields.name}, ${fields.registration}, ${fields.postcode}`,
         html,
         text,
       }),

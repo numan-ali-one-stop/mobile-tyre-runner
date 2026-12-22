@@ -316,9 +316,14 @@ p { margin: 0 0 1em; }
 @media (min-width: 900px) { .cta-inner { grid-template-columns: 1.4fr 1fr; } .cta-inner .btn-row { justify-content: flex-end; } }
 
 /* ---------- callback form section (straight after the hero) ---------- */
-.form-section { background: var(--paper-2); padding: 40px 0 56px; }
-.form-section .callback { max-width: 720px; margin: 0 auto; }
-@media (min-width: 900px) { .form-section { padding: 56px 0 72px; } }
+.form-section { position: relative; background: #0f1114; padding: 36px 0 48px; overflow: hidden; }
+.form-section::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .05;
+  background-image: radial-gradient(circle, #fff 1px, transparent 1px); background-size: 40px 40px;
+}
+.form-section .container { position: relative; }
+.form-section .quote-card { max-width: 600px; margin: 0 auto; }
+@media (min-width: 900px) { .form-section { padding: 56px 0 64px; } }
 
 /* ---------- "get a free quote" section (just before the footer) ---------- */
 .quote-section {
@@ -338,34 +343,82 @@ p { margin: 0 0 1em; }
 .quote-note { color: #e3e5e8; font-weight: 600; margin-bottom: 14px; }
 @media (min-width: 900px) { .quote-section { padding: 72px 0; } }
 
-/* ---------- callback form ---------- */
-.callback {
-  background: var(--paper); color: var(--ink); border-radius: 14px; padding: 28px 22px;
-  box-shadow: var(--shadow); border-top: 6px solid var(--red);
+/* ---------- instant quote card (callback form) ---------- */
+@property --quote-angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+.quote-card {
+  position: relative; padding: 2px; border-radius: 18px; color: #fff;
+  background: conic-gradient(from var(--quote-angle), rgba(255,255,255,.12) 0deg, var(--red) 60deg, var(--red-strong) 120deg, rgba(255,255,255,.12) 180deg, rgba(255,255,255,.12) 360deg);
+  box-shadow: 0 20px 50px -15px rgba(214,42,47,.45);
+  animation: quoteBorderSpin 4s linear infinite;
 }
-@media (min-width: 600px) { .callback { padding: 34px; } }
-.callback h2, .callback h3 { font-size: 2rem; margin-bottom: .2em; }
-.callback .sub { color: var(--muted); font-size: 1rem; margin-bottom: 20px; }
-.field { margin-bottom: 16px; }
-.field label { display: block; font-weight: 700; margin-bottom: 6px; font-size: 1rem; }
-.field .opt { font-weight: 500; color: var(--muted); }
-.field input, .field select, .field textarea {
-  width: 100%; min-height: 50px; padding: 12px 14px; font: inherit; font-size: 1.05rem;
-  border: 2px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink);
+@keyframes quoteBorderSpin { to { --quote-angle: 360deg; } }
+.quote-card-inner { border-radius: 16px; padding: 18px 16px 16px; background: linear-gradient(160deg, var(--ink-3) 0%, var(--ink) 100%); }
+@media (min-width: 600px) { .quote-card-inner { padding: 26px 26px 22px; } }
+.quote-head { text-align: center; margin-bottom: 18px; }
+.quote-bolt {
+  display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+  background: var(--red-strong); color: #fff; margin-bottom: 10px;
+  animation: callPulse 2s ease-out infinite, quoteBoltBounce 2s ease-in-out infinite;
 }
-.field textarea { min-height: 96px; resize: vertical; }
-.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--red-strong); box-shadow: 0 0 0 4px rgba(214,42,47,.15); outline: none; }
-.field input, .field select, .field textarea { transition: border-color .15s, box-shadow .15s; }
-.field-row { display: grid; gap: 0 14px; }
-@media (min-width: 560px) { .field-row { grid-template-columns: 1fr 1fr; } }
+.quote-bolt svg { width: 24px; height: 24px; }
+@keyframes quoteBoltBounce { 0%, 60%, 100% { transform: translateY(0) scale(1); } 70% { transform: translateY(-4px) scale(1.1); } 80% { transform: translateY(0) scale(1); } }
+.quote-title { color: #fff; font-size: clamp(1.7rem, 5vw, 2.2rem); text-transform: none; letter-spacing: 0; margin: 0; line-height: 1.05; }
+.quote-title .accent { color: #ff6b6b; }
+.quote-sub { color: rgba(255,255,255,.72); font-size: .95rem; margin: 6px 0 0; }
+.quote-grid { display: grid; gap: 12px; }
+@media (min-width: 560px) { .quote-grid { grid-template-columns: 1fr 1fr; } .qf-wide { grid-column: 1 / -1; } }
+.qf label { display: block; font-size: .8rem; font-weight: 700; color: rgba(255,255,255,.82); margin-bottom: 5px; }
+.qf input {
+  width: 100%; min-height: 46px; padding: 11px 14px; border: 0; border-radius: 8px;
+  background: #fff; color: var(--ink); font: inherit; font-size: 1rem;
+  transition: box-shadow .2s, transform .2s;
+}
+.qf input::placeholder { color: #94a3b8; }
+.qf input:focus { outline: none; transform: translateY(-1px); box-shadow: 0 0 0 2px var(--red), 0 6px 18px -6px rgba(255,77,80,.6); }
+.qf input[name="registration"], .qf input[name="postcode"] { text-transform: uppercase; }
+.qf input[name="registration"]::placeholder, .qf input[name="postcode"]::placeholder { text-transform: none; }
+.qf input[aria-invalid="true"] { box-shadow: 0 0 0 2px #ffb020; }
+.quote-submit {
+  position: relative; overflow: hidden; isolation: isolate;
+  display: block; width: 100%; margin-top: 16px; min-height: 50px; padding: 12px 18px;
+  border: 0; border-radius: 8px; cursor: pointer; color: #fff;
+  background: linear-gradient(90deg, var(--red-strong), var(--red));
+  font-family: var(--head-font); font-weight: 700; font-size: 1.3rem; letter-spacing: .05em; text-transform: uppercase;
+  box-shadow: 0 10px 25px -8px rgba(214,42,47,.7); transition: transform .2s, box-shadow .2s;
+}
+.quote-submit::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.4) 50%, transparent 70%);
+  transform: translateX(-120%); animation: btnShine 3.2s ease-in-out infinite;
+}
+.quote-submit:hover { transform: translateY(-2px); box-shadow: 0 14px 28px -8px rgba(214,42,47,.8); }
+.quote-submit:active { transform: translateY(0) scale(.98); }
+.quote-note { text-align: center; color: rgba(255,255,255,.62); font-size: .8rem; margin: 10px 0 0; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-.consent { font-size: .9rem; color: var(--muted); margin: 4px 0 18px; }
-.callback .btn { width: 100%; min-height: 50px; font-size: 1.2rem; }
-.form-success .btn-row { flex-direction: column; margin-top: 6px; }
-.form-status { margin-top: 14px; font-weight: 600; }
-.form-status.error { color: var(--red-strong); }
-.form-success { text-align: center; padding: 20px 0; }
-.form-success h3 { color: var(--ink); }
+.form-status { margin: 8px 0 0; font-weight: 600; font-size: .95rem; text-align: center; }
+.form-status.error { color: #ffb020; }
+.quote-done { padding: 6px 2px; }
+.quote-done[hidden] { display: none; }
+.quote-done-title { font-weight: 700; font-size: 1.1rem; margin-bottom: 6px; }
+.quote-done p { color: rgba(255,255,255,.82); font-size: .95rem; }
+.quote-done a:not(.btn) { color: #fff; font-weight: 700; }
+.quote-done-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 14px 0 0; }
+.quote-edit { background: none; border: 0; padding: 0; color: rgba(255,255,255,.75); font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
+/* entrance animation: fields fade up when the card scrolls into view (class added by script.js) */
+.quote-card.will-reveal .quote-head, .quote-card.will-reveal .qf, .quote-card.will-reveal .quote-submit, .quote-card.will-reveal .quote-note { opacity: 0; }
+.quote-card.is-visible .quote-head, .quote-card.is-visible .qf, .quote-card.is-visible .quote-submit, .quote-card.is-visible .quote-note { animation: quoteFadeUp .55s cubic-bezier(.2,.7,.3,1) backwards; }
+.quote-card.is-visible .qf:nth-child(1) { animation-delay: .15s; }
+.quote-card.is-visible .qf:nth-child(2) { animation-delay: .23s; }
+.quote-card.is-visible .qf:nth-child(3) { animation-delay: .31s; }
+.quote-card.is-visible .qf:nth-child(4) { animation-delay: .39s; }
+.quote-card.is-visible .qf:nth-child(5) { animation-delay: .47s; }
+.quote-card.is-visible .quote-submit { animation-delay: .57s; }
+.quote-card.is-visible .quote-note { animation-delay: .65s; }
+@keyframes quoteFadeUp { from { opacity: 0; transform: translateY(14px); } }
+@media (prefers-reduced-motion: reduce) {
+  .quote-card, .quote-bolt, .quote-submit::before { animation: none !important; }
+  .quote-card .quote-head, .quote-card .qf, .quote-card .quote-submit, .quote-card .quote-note { opacity: 1 !important; animation: none !important; }
+}
 
 /* ---------- prose (legal etc.) ---------- */
 .prose { max-width: 760px; }
