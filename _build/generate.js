@@ -19,7 +19,7 @@ const BING_VERIFICATION = ''; // Bing Webmaster Tools, meta tag method: the cont
 // hash changed get the UPDATED date, the rest keep their previous date. So: set UPDATED to today's date whenever you
 // edit content, run the generator, and commit _build/lastmod.json with the HTML. (Header/footer-only changes don't
 // count as a page change.)
-const UPDATED = '2026-12-22';
+const UPDATED = '2026-12-23';
 const LASTMOD_FILE = path.join(__dirname, 'lastmod.json');
 const LASTMOD_TOKEN = '__LASTMOD__';
 const lastmodOld = fs.existsSync(LASTMOD_FILE) ? JSON.parse(fs.readFileSync(LASTMOD_FILE, 'utf8')) : {};
@@ -800,7 +800,7 @@ const towns = [
         '<strong>Lost the locking wheel nut key?</strong> We can <a href="/services/locking-wheel-nut-removal">remove the locking nut</a> and change the tyre on the same visit.',
       ]],
     ],
-    near: ['worksop', 'newark', 'mansfield'], // was ['worksop', 'gainsborough', 'newark']; restore with the Lincolnshire batch
+    near: ['worksop', 'gainsborough', 'newark'],
   },
   {
     slug: 'lincoln', name: 'Lincoln', county: 'lincolnshire', pc: ['LN1', 'LN2', 'LN3', 'LN4', 'LN5', 'LN6'],
@@ -853,8 +853,6 @@ const towns = [
     ],
     near: ['lincoln', 'grantham', 'newark'],
   },
-  /* PARKED until 23 Dec 2026: Lincolnshire batch (Sleaford, Gainsborough, Spalding, Stamford, Louth).
-     To publish: remove this comment wrapper, put 'gainsborough' back in Retford's `near`, and regenerate.
   {
     slug: 'sleaford', name: 'Sleaford', county: 'lincolnshire', district: 'North Kesteven District', pc: ['NG34'],
     img: 'roadside-tyre-change.jpg', alt: 'Mobile Tyre Runner van parked beside a car having a tyre changed at the roadside',
@@ -995,7 +993,6 @@ const towns = [
     ],
     near: ['lincoln', 'boston', 'gainsborough'],
   },
-  */
 ];
 const townBySlug = Object.fromEntries(towns.map(t => [t.slug, t]));
 const shortName = t => t.short || t.name;

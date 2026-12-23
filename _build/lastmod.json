@@ -1,7 +1,7 @@
 {
  "/": {
-  "lastmod": "2026-12-22",
-  "hash": "490ec9fe15517905"
+  "lastmod": "2026-12-23",
+  "hash": "2a507e3fdbc5dcf7"
  },
  "/404": {
   "lastmod": "2026-12-17",
@@ -24,8 +24,8 @@
   "hash": "66db5ea2ad38659f"
  },
  "/areas/boston": {
-  "lastmod": "2026-12-22",
-  "hash": "906ed42c2f2701d5"
+  "lastmod": "2026-12-23",
+  "hash": "4d6d17a825c02652"
  },
  "/areas/bulwell": {
   "lastmod": "2026-12-22",
@@ -55,9 +55,13 @@
   "lastmod": "2026-12-22",
   "hash": "6acf8476a3c58f84"
  },
+ "/areas/gainsborough": {
+  "lastmod": "2026-12-23",
+  "hash": "38677e8c4b01e17d"
+ },
  "/areas/grantham": {
-  "lastmod": "2026-12-22",
-  "hash": "09b94e4cb21dd81f"
+  "lastmod": "2026-12-23",
+  "hash": "38fda8329e17bb9e"
  },
  "/areas/hucknall": {
   "lastmod": "2026-12-22",
@@ -68,16 +72,20 @@
   "hash": "66a709d3e2ebbfac"
  },
  "/areas/lincoln": {
-  "lastmod": "2026-12-22",
-  "hash": "ad6581b5a4dfc700"
+  "lastmod": "2026-12-23",
+  "hash": "eb31b8ed60a79f8b"
  },
  "/areas/lincolnshire": {
-  "lastmod": "2026-12-22",
-  "hash": "031342d3fcaac376"
+  "lastmod": "2026-12-23",
+  "hash": "f6976abb4ed57cad"
+ },
+ "/areas/louth": {
+  "lastmod": "2026-12-23",
+  "hash": "63a6e35bd78b7ab2"
  },
  "/areas/mansfield": {
-  "lastmod": "2026-12-22",
-  "hash": "9259d32cfc65662b"
+  "lastmod": "2026-12-23",
+  "hash": "cb1a7a68e3df1ac4"
  },
  "/areas/newark": {
   "lastmod": "2026-12-22",
@@ -96,12 +104,24 @@
   "hash": "63b08f6f8fc25abb"
  },
  "/areas/retford": {
-  "lastmod": "2026-12-22",
-  "hash": "0bc1fd3e0ee3e5a5"
+  "lastmod": "2026-12-23",
+  "hash": "5d52de6d1c2a15d5"
  },
  "/areas/ruddington": {
   "lastmod": "2026-12-22",
   "hash": "6ae05c650f437a2f"
+ },
+ "/areas/sleaford": {
+  "lastmod": "2026-12-23",
+  "hash": "332a88fc8b2af2aa"
+ },
+ "/areas/spalding": {
+  "lastmod": "2026-12-23",
+  "hash": "b8912d4c0f471b89"
+ },
+ "/areas/stamford": {
+  "lastmod": "2026-12-23",
+  "hash": "a7eaff3c8e5a1755"
  },
  "/areas/stapleford": {
   "lastmod": "2026-12-22",
@@ -120,36 +140,36 @@
   "hash": "3b971ba5c841920d"
  },
  "/areas/worksop": {
-  "lastmod": "2026-12-22",
-  "hash": "8cce50e05d7844eb"
+  "lastmod": "2026-12-23",
+  "hash": "34dd16f713ee812a"
  },
  "/contact": {
-  "lastmod": "2026-12-22",
-  "hash": "b70cbc86c1539646"
+  "lastmod": "2026-12-23",
+  "hash": "615dd2abeacfcbd5"
  },
  "/privacy-policy": {
   "lastmod": "2026-12-22",
   "hash": "fdec884cdef5c0c1"
  },
  "/services/emergency-tyre-fitting": {
-  "lastmod": "2026-12-22",
-  "hash": "d969cf390c58b134"
+  "lastmod": "2026-12-23",
+  "hash": "d9c36e96f1b05dcb"
  },
  "/services/home-work-tyre-fitting": {
-  "lastmod": "2026-12-22",
-  "hash": "2bf6dc1821ff743c"
+  "lastmod": "2026-12-23",
+  "hash": "9212a519d2c77dd1"
  },
  "/services/locking-wheel-nut-removal": {
-  "lastmod": "2026-12-22",
-  "hash": "65a687e3ac0d960b"
+  "lastmod": "2026-12-23",
+  "hash": "c2e9b8ac722f5fe1"
  },
  "/services/puncture-repair": {
-  "lastmod": "2026-12-22",
-  "hash": "ba70b73e5520a4a7"
+  "lastmod": "2026-12-23",
+  "hash": "a8cf86de6b646931"
  },
  "/services/roadside-tyre-fitting": {
-  "lastmod": "2026-12-22",
-  "hash": "81d41aec99d4c15b"
+  "lastmod": "2026-12-23",
+  "hash": "f6d5b0efbb756a27"
  },
  "/terms": {
   "lastmod": "2026-12-17",
