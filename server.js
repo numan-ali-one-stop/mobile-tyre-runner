@@ -118,6 +118,10 @@ const server = http.createServer(async (req, res) => {
 
   if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405, { Allow: 'GET, HEAD' }); return res.end(); }
 
+  // Short links for customers (temporary 302). Keep in step with vercel.json and src/worker.js.
+  const shortPath = urlPath.length > 1 ? urlPath.replace(/\/+$/, '') : urlPath;
+  if (shortPath === '/review' || shortPath === '/reviews') return res.writeHead(302, { Location: 'https://g.page/r/CYRQVM-MCtgoEBM/review' }), res.end();
+
   // Canonical clean URLs: /index.html -> /, /contact.html -> /contact, /about/ -> /about
   if (urlPath === '/index.html' || urlPath === '/index') return res.writeHead(301, { Location: '/' }), res.end();
   if (urlPath.endsWith('.html')) return res.writeHead(301, { Location: urlPath.slice(0, -5) }), res.end();

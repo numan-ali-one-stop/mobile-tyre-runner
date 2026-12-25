@@ -44,6 +44,16 @@
       "permanent": true
     },
     {
+      "source": "/review",
+      "destination": "https://g.page/r/CYRQVM-MCtgoEBM/review",
+      "permanent": false
+    },
+    {
+      "source": "/reviews",
+      "destination": "https://g.page/r/CYRQVM-MCtgoEBM/review",
+      "permanent": false
+    },
+    {
       "source": "/index",
       "destination": "/",
       "permanent": true

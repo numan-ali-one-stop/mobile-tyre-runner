@@ -103,7 +103,7 @@ Details: `docs/SEARCH-CONSOLE-ISSUES-2026-12-18.md`
 ## Day 4: Google Business Profile and citations ⏳ Waiting on the owner (needs Google Business Profile access)
 - Claim or optimise the Google Business Profile as a service-area business (hide the address, add the 8 towns as service areas).
 - Add services, photos of the van and jobs, 24/7 hours, and the website link with UTM tags.
-- Add the GBP URL to `sameAs` in `_build/generate.js` and regenerate.
+- ✅ The GBP URL is already in `sameAs` and `hasMap` in `_build/generate.js`.
 - Create consistent NAP listings on Bing Places, Apple Business Connect, Yell, Thomson Local, FreeIndex and Cylex.
 
 ## Backlinks: audit and website fixes ✅ Done (21 Dec 2026)
@@ -158,8 +158,9 @@ Details: `docs/SEARCH-CONSOLE-ISSUES-2026-12-18.md`
   - "How to read your tyre size"
 - Link them from the service pages and add them to `llms.txt` and the sitemap.
 
-## Day 8: Reviews, trust and final audit ⏳ Waiting on the owner (genuine reviews)
-- Set up a Google review link and a WhatsApp or SMS review request to send after each job.
+## Day 8: Reviews, trust and final audit 🟡 Review requests set up (25 Dec 2026); final audit still to do
+- ✅ Review link and requests (25 Dec 2026): short link `https://mobiletyrerunner.com/review` (and `/reviews`) opens Google's "write a review" box (302 in `vercel.json`, `src/worker.js` and `server.js`; tested locally). QR code in `docs/review-qr.png` / `.svg`. WhatsApp and SMS templates, reply templates and the review rules are in `docs/REVIEW-REQUEST-KIT.md`.
+  - Owner: start sending the link after every job once deployed, and test the QR code with a phone.
 - When genuine reviews exist, add a reviews section to the site. Don't add self-serving `aggregateRating` markup for the business's own reviews, because Google ignores it for LocalBusiness.
 - Run a final full SEO, Ads and accessibility audit, and send the owner a report.
 

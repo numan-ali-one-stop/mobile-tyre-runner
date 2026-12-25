@@ -235,8 +235,16 @@ const REDIRECTS = {
   "/areas/leicestershire.html": "/areas/nottinghamshire",
 };
 
+// Short links for customers (temporary 302, so the target can change). Keep in step with vercel.json and server.js.
+// /review opens Google's "write a review" box for the business profile (used in review-request messages and the QR code).
+const SHORT_LINKS = {
+  "/review": "https://g.page/r/CYRQVM-MCtgoEBM/review",
+  "/reviews": "https://g.page/r/CYRQVM-MCtgoEBM/review",
+};
+
 function redirectFor(url) {
   const path = url.pathname.length > 1 ? url.pathname.replace(/\/+$/, "") : url.pathname;
+  if (SHORT_LINKS[path]) return Response.redirect(SHORT_LINKS[path], 302);
   const to = REDIRECTS[path];
   return to ? Response.redirect(new URL(to, url.origin).toString(), 301) : null;
 }
