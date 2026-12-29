@@ -2,6 +2,7 @@
 // Edit here, then run: node _build/generate.js  (output is plain HTML; nothing here is deployed).
 const fs = require('fs');
 const path = require('path');
+const guides = require('./guides.js'); // tyre guides content (Day 7); pages are built near the end of this file
 
 const ROOT = path.resolve(__dirname, '..');
 const SITE = 'https://mobiletyrerunner.com';
@@ -19,9 +20,11 @@ const BING_VERIFICATION = ''; // Bing Webmaster Tools, meta tag method: the cont
 // hash changed get the UPDATED date, the rest keep their previous date. So: set UPDATED to today's date whenever you
 // edit content, run the generator, and commit _build/lastmod.json with the HTML. (Header/footer-only changes don't
 // count as a page change.)
-const UPDATED = '2026-12-23';
+const UPDATED = '2026-12-29';
 const LASTMOD_FILE = path.join(__dirname, 'lastmod.json');
 const LASTMOD_TOKEN = '__LASTMOD__';
+const LASTMOD_TEXT_TOKEN = '__LASTMOD_TEXT__'; // the same date written out, e.g. 29 December 2026
+const dateText = iso => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const lastmodOld = fs.existsSync(LASTMOD_FILE) ? JSON.parse(fs.readFileSync(LASTMOD_FILE, 'utf8')) : {};
 const lastmodNew = {};
 // LASTMOD_KEEP=1 node _build/generate.js: refresh the hashes but keep every page's previous date. Use it only for
@@ -1206,6 +1209,7 @@ function header(active) {
         <li class="has-sub"><a href="/#areas"${cur('areas')}>Areas</a>
           <div class="sub sub-wide">${areas.map(a => `<a href="/areas/${a.slug}"${cur(a.slug)}>${a.name}</a>`).join('')}${towns.map(t => `<a href="/areas/${t.slug}"${cur(t.slug)}>${shortName(t)}</a>`).join('')}</div>
         </li>
+        <li><a href="/guides"${cur('guides')}>Guides</a></li>
         <li><a href="/about"${cur('about')}>About</a></li>
         <li><a href="/#faq">FAQ</a></li>
         <li><a href="/contact"${cur('contact')}>Request a callback</a></li>
@@ -1222,6 +1226,7 @@ function header(active) {
       <li class="label">Areas we cover</li>
       ${areas.map(a => `<li class="indent"><a href="/areas/${a.slug}">${a.name}</a></li>`).join('\n      ')}
       ${towns.map(t => `<li class="indent"><a href="/areas/${t.slug}">${shortName(t)}</a></li>`).join('')}
+      <li><a href="/guides">Tyre guides</a></li>
       <li><a href="/about">About us</a></li>
       <li><a href="/#faq">FAQ</a></li>
       <li><a href="/contact">Request a callback</a></li>
@@ -1255,6 +1260,7 @@ function footer() {
         <ul>
           <li><a href="/contact">Request a callback</a></li>
           <li><a href="/about">About us</a></li>
+          <li><a href="/guides">Tyre guides</a></li>
           <li><a href="/#faq">FAQ</a></li>
           <li><a href="/terms">Terms &amp; conditions</a></li>
           <li><a href="/privacy-policy">Privacy policy</a></li>
@@ -1408,6 +1414,13 @@ const areaCards = (exclude) => areas.filter(a => a.slug !== exclude).map(a => `
       <h3>${a.name}</h3><p>${a.blurb}</p><span class="more">Mobile tyres in ${a.name} →</span>
     </a>`).join('');
 
+const guideUrl = g => `/guides/${g.slug}`;
+const guidesFor = slug => guides.filter(g => g.services.includes(slug));
+const guideCards = list => list.map(g => `
+    <a class="guide-card" href="${guideUrl(g)}">
+      <h3>${g.nav}</h3><p>${g.short}</p><span class="more">Read the guide →</span>
+    </a>`).join('');
+
 /* ------------------------------------------------------------------ pages */
 
 // URL path of a generated HTML file (areas/x.html -> /areas/x, index.html -> /).
@@ -1421,7 +1434,7 @@ function stampLastmod(rel, html) {
   const prev = lastmodOld[url];
   const date = prev && (prev.hash === hash || LASTMOD_KEEP) ? prev.lastmod : UPDATED;
   lastmodNew[url] = { lastmod: date, hash };
-  return html.split(LASTMOD_TOKEN).join(date);
+  return html.split(LASTMOD_TEXT_TOKEN).join(dateText(date)).split(LASTMOD_TOKEN).join(date);
 }
 
 function writePage(rel, html) {
@@ -1690,7 +1703,11 @@ ${s.seo ? `<section class="section">
     <ul class="towns">${areas.map(a => `<li><a href="/areas/${a.slug}">${a.name}</a></li>`).join('')}${towns.map(t => `<li><a href="/areas/${t.slug}">${s.nav} ${shortName(t)}</a></li>`).join('')}</ul>
     <div class="section-head" style="margin-top:56px"><p class="kicker">Other services</p><h2>We can also help with</h2></div>
     <div class="grid grid-4">${serviceCards(s.slug)}
+    </div>${guidesFor(s.slug).length ? `
+    <div class="section-head" style="margin-top:56px"><p class="kicker">Tyre advice</p><h2>Helpful guides</h2></div>
+    <div class="grid grid-3">${guideCards(guidesFor(s.slug))}
     </div>
+    <p style="margin-top:20px"><a href="/guides">See all tyre guides →</a></p>` : ''}
   </div>
 </section>
 
@@ -2220,8 +2237,142 @@ writePage('privacy-policy.html',
 </main>
 ` + footer());
 
+// Tyre guides: hub page and one page per guide (content in _build/guides.js)
+const GUIDES_HUB = '/guides';
+const GUIDE_PUBLISHED = '2026-12-29';
+const guideBlock = b => b.startsWith('<') ? b : `<p>${b}</p>`;
+writePage('guides.html',
+  head({
+    title: 'Tyre Guides and Advice | Mobile Tyre Runner',
+    desc: 'Plain-English tyre advice from mobile tyre fitters: a flat on the motorway, puncture repairs, UK tread depth law, lost locking wheel nut keys and tyre sizes.',
+    url: GUIDES_HUB, image: 'van-driveway-home.jpg', imageAlt: 'Mobile Tyre Runner van on a driveway at a mobile tyre fitting job', pageType: 'CollectionPage', crumbs: true,
+    pageExtra: { mainEntity: { '@id': SITE + GUIDES_HUB + '#list' }, speakable, publisher: { '@id': BIZ } },
+    schema: [
+      itemListSchema(SITE + GUIDES_HUB + '#list', 'Tyre guides', guides.map(g => [g.h1, guideUrl(g)])),
+      crumbSchema([['Home', '/'], ['Tyre guides', GUIDES_HUB]]),
+    ],
+  }) + header('guides') + `
+<main id="main">
+<section class="hero page-hero">
+  <div class="hero-bg">${heroPic('van-driveway-home.jpg')}</div>
+  <div class="container">
+    <p class="breadcrumb"><a href="/">Home</a> / Tyre guides</p>
+    <h1>Tyre guides and advice</h1>
+    <p class="hero-lead">Straight answers to the tyre questions we’re asked every day, from mobile tyre fitters who deal with flats, punctures and worn tyres around the clock.</p>
+    <div class="btn-row">${callBtn('btn-big')}${waBtn('btn-big')}</div>
+  </div>
+</section>
+<div class="chevrons" aria-hidden="true"></div>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head"><p class="kicker">Guides</p><h2>Tyre advice for UK drivers</h2><p class="lead">Written for drivers in Nottinghamshire, Lincolnshire and beyond. If you’re stuck right now, call us: we’re open 24/7.</p></div>
+    <div class="grid grid-3">${guides.map(g => `
+    <a class="service-card" href="${guideUrl(g)}">
+      <div class="media">${pic(g.img, g.imgAlt, SIZES.grid3)}</div>
+      <div class="body"><h3>${g.h1}</h3><p>${g.short}</p><span class="more">Read the guide →</span></div>
+    </a>`).join('')}
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head"><p class="kicker">Our services</p><h2>Need a tyre fitter?</h2></div>
+    <div class="grid grid-3">${serviceCards()}
+    </div>
+  </div>
+</section>
+
+${ctaBand()}
+${formSection()}
+${quoteSection()}
+</main>
+` + footer());
+
+for (const g of guides) {
+  const url = guideUrl(g);
+  const svc = g.services.map(sl => services.find(sv => sv.slug === sl));
+  writePage(`guides/${g.slug}.html`,
+    head({
+      title: g.title, desc: g.desc, url, image: g.img, imageAlt: g.imgAlt, crumbs: true,
+      pageExtra: { mainEntity: { '@id': SITE + url + '#article' }, speakable: { '@type': 'SpeakableSpecification', cssSelector: ['h1', '.hero-lead', '.answer-box'] }, significantLink: svc.map(sv => `${SITE}/services/${sv.slug}`) },
+      schema: [
+        {
+          '@type': 'Article', '@id': SITE + url + '#article', headline: g.h1, description: g.intro, url: SITE + url,
+          image: imageObj(g.img), datePublished: g.published || GUIDE_PUBLISHED, dateModified: LASTMOD_TOKEN,
+          author: { '@id': BIZ }, publisher: { '@id': BIZ }, mainEntityOfPage: { '@id': SITE + url + '#webpage' },
+          inLanguage: 'en-GB', articleSection: 'Tyre guides',
+          about: g.about.map(name => ({ '@type': 'Thing', name })),
+          mentions: svc.map(sv => ({ '@type': 'Service', name: sv.name, url: `${SITE}/services/${sv.slug}` })),
+        },
+        ...(g.steps ? [howToSchema(SITE + url + '#howto', g.stepsTitle, g.steps)] : []),
+        faqSchema(g.faqs, url),
+        crumbSchema([['Home', '/'], ['Tyre guides', GUIDES_HUB], [g.nav, url]]),
+      ],
+    }) + header('guides') + `
+<main id="main">
+<section class="hero page-hero">
+  <div class="hero-bg">${heroPic(g.img)}</div>
+  <div class="container">
+    <p class="breadcrumb"><a href="/">Home</a> / <a href="/guides">Tyre guides</a> / ${g.nav}</p>
+    <h1>${g.h1}</h1>
+    <p class="hero-lead">${g.intro}</p>
+    <div class="btn-row">${callBtn('btn-big')}${waBtn('btn-big')}</div>
+  </div>
+</section>
+<div class="chevrons" aria-hidden="true"></div>
+
+<article class="section">
+  <div class="container prose">
+    <p class="guide-meta">By Mobile Tyre Runner, 24 hour mobile tyre fitters in Nottinghamshire and Lincolnshire. Updated <time datetime="${LASTMOD_TOKEN}">${LASTMOD_TEXT_TOKEN}</time>.</p>
+    <div class="answer-box">
+      <h2>Quick answer</h2>
+      <ul>
+        ${g.answer.map(a => `<li>${a}</li>`).join('\n        ')}
+      </ul>
+    </div>
+    ${g.sections.map(([h, blocks]) => `<h2>${h}</h2>
+    ${blocks.map(guideBlock).join('\n    ')}`).join('\n    ')}${g.steps ? `
+    <h2>${g.stepsTitle}</h2>
+    <ol class="guide-steps">
+      ${g.steps.map(([n, t]) => `<li><strong>${n}.</strong> ${t}</li>`).join('\n      ')}
+    </ol>` : ''}
+    <div class="btn-row">${callBtn()}${waBtn()}</div>
+  </div>
+</article>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head"><p class="kicker">Questions</p><h2>Frequently asked questions</h2></div>
+    ${faqBlock(g.faqs)}
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head"><p class="kicker">How we can help</p><h2>Related services</h2></div>
+    <div class="grid grid-3">${svc.slice(0, 3).map(sv => `
+    <a class="service-card" href="/services/${sv.slug}">
+      <div class="media">${pic(sv.img, sv.alt, SIZES.grid3)}</div>
+      <div class="body"><h3>${sv.name}</h3><p>${sv.short}</p><span class="more">Find out more →</span></div>
+    </a>`).join('')}
+    </div>
+    <div class="section-head" style="margin-top:56px"><p class="kicker">Tyre advice</p><h2>More tyre guides</h2></div>
+    <div class="grid grid-2">${guideCards(guides.filter(o => o !== g))}
+    </div>
+  </div>
+</section>
+
+${ctaBand()}
+${formSection()}
+${quoteSection()}
+</main>
+` + footer());
+}
+
 // sitemap
-const urls = ['/', ...services.map(s => `/services/${s.slug}`), ...areas.map(a => `/areas/${a.slug}`), ...towns.map(t => `/areas/${t.slug}`), '/about', '/contact', '/terms', '/privacy-policy'];
+const urls = ['/', ...services.map(s => `/services/${s.slug}`), ...areas.map(a => `/areas/${a.slug}`), ...towns.map(t => `/areas/${t.slug}`), '/guides', ...guides.map(guideUrl), '/about', '/contact', '/terms', '/privacy-policy'];
 writePage('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(u => `  <url><loc>${SITE}${u}</loc><lastmod>${lastmodNew[u].lastmod}</lastmod></url>`).join('\n')}
@@ -2247,6 +2398,10 @@ ${services.map(s => `- [${s.name}](${SITE}/services/${s.slug}): ${s.short}`).joi
 ## Areas covered
 ${areas.map(a => `- [${a.name}](${SITE}/areas/${a.slug}): ${a.blurb}`).join('\n')}
 ${towns.map(t => `- [Mobile tyre fitting ${shortName(t)}](${SITE}/areas/${t.slug}): ${t.desc}`).join('\n')}
+
+## Tyre guides
+- [Tyre guides and advice](${SITE}/guides): plain-English tyre advice for UK drivers
+${guides.map(g => `- [${g.h1}](${SITE}${guideUrl(g)}): ${g.intro}`).join('\n')}
 
 ## Common questions
 ${homeFaqs.map(([q, a]) => `- ${q} ${a}`).join('\n')}

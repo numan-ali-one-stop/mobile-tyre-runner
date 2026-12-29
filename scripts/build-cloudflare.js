@@ -8,7 +8,7 @@ const dist = path.join(root, "dist");
 // styles.css and script.js are cached for a year, so every page must link them with the current ?v=<hash>
 // (written by _build/generate.js). Stop here rather than ship pages that point at a stale version.
 const allHtml = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
-  e.isDirectory() ? (["areas", "services"].includes(e.name) && dir === root ? allHtml(path.join(dir, e.name)) : [])
+  e.isDirectory() ? (["areas", "services", "guides"].includes(e.name) && dir === root ? allHtml(path.join(dir, e.name)) : [])
     : e.name.endsWith(".html") ? [path.join(dir, e.name)] : []);
 for (const asset of ["styles.css", "script.js"]) {
   const v = crypto.createHash("sha256").update(fs.readFileSync(path.join(root, asset))).digest("hex").slice(0, 10);
@@ -45,7 +45,7 @@ for (const name of [
   fs.copyFileSync(path.join(root, name), path.join(dist, name));
 }
 
-for (const dir of ["areas", "services", "images", "fonts"]) {
+for (const dir of ["areas", "services", "guides", "images", "fonts"]) {
   fs.cpSync(path.join(root, dir), path.join(dist, dir), { recursive: true });
 }
 

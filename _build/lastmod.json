@@ -147,29 +147,53 @@
   "lastmod": "2026-12-23",
   "hash": "615dd2abeacfcbd5"
  },
+ "/guides": {
+  "lastmod": "2026-12-29",
+  "hash": "dab27867ff96e9e4"
+ },
+ "/guides/can-my-puncture-be-repaired": {
+  "lastmod": "2026-12-29",
+  "hash": "edf986077589da23"
+ },
+ "/guides/flat-tyre-on-motorway": {
+  "lastmod": "2026-12-29",
+  "hash": "6c2d0bcff3aab02d"
+ },
+ "/guides/how-to-read-tyre-size": {
+  "lastmod": "2026-12-29",
+  "hash": "febe8133a49984ef"
+ },
+ "/guides/lost-locking-wheel-nut-key": {
+  "lastmod": "2026-12-29",
+  "hash": "b5ef6b7a6194029f"
+ },
+ "/guides/uk-tyre-tread-depth-law": {
+  "lastmod": "2026-12-29",
+  "hash": "468f869146591ad2"
+ },
  "/privacy-policy": {
   "lastmod": "2026-12-22",
   "hash": "fdec884cdef5c0c1"
  },
  "/services/emergency-tyre-fitting": {
-  "lastmod": "2026-12-23",
-  "hash": "d9c36e96f1b05dcb"
+  "lastmod": "2026-12-29",
+  "hash": "6a5f03574110be5e"
  },
  "/services/home-work-tyre-fitting": {
-  "lastmod": "2026-12-23",
-  "hash": "9212a519d2c77dd1"
+  "lastmod": "2026-12-29",
+  "hash": "4bdd2acb7e0c79fa"
  },
  "/services/locking-wheel-nut-removal": {
-  "lastmod": "2026-12-23",
-  "hash": "c2e9b8ac722f5fe1"
+  "lastmod": "2026-12-29",
+  "hash": "5f51b613fe271289"
  },
  "/services/puncture-repair": {
-  "lastmod": "2026-12-23",
-  "hash": "a8cf86de6b646931"
+  "lastmod": "2026-12-29",
+  "hash": "f8a33c41b10b13e8"
  },
  "/services/roadside-tyre-fitting": {
-  "lastmod": "2026-12-23",
-  "hash": "f6d5b0efbb756a27"
+  "lastmod": "2026-12-29",
+  "hash": "e457f6f670652fba"
  },
  "/terms": {
   "lastmod": "2026-12-17",

@@ -352,7 +352,7 @@ function readSitemap(xml) {
 
 function localPages() {
   const files = fs.readdirSync(SRC).filter(f => f.endsWith('.html'));
-  for (const dir of ['areas', 'services']) {
+  for (const dir of ['areas', 'services', 'guides']) {
     const d = path.join(SRC, dir);
     if (fs.existsSync(d)) files.push(...fs.readdirSync(d).filter(f => f.endsWith('.html')).map(f => `${dir}/${f}`));
   }

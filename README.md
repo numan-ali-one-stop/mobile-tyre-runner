@@ -12,6 +12,7 @@ The site is plain HTML/CSS/JS. Vercel serves the static pages from `dist/` and r
 | `index.html` | Home page |
 | `services/*.html` | Service pages |
 | `areas/*.html` | County/local SEO pages |
+| `guides.html`, `guides/*.html` | Tyre guides hub and guides (content in `_build/guides.js`) |
 | `contact.html` | Callback form |
 | `privacy-policy.html` | Privacy and cookie policy |
 | `thank-you.html`, `404.html` | Utility pages |

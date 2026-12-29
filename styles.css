@@ -139,8 +139,9 @@ p { margin: 0 0 1em; }
 .nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; }
 .nav a {
   display: block; padding: 10px 12px; border-radius: 6px;
-  color: #fff; text-decoration: none; font-weight: 600;
+  color: #fff; text-decoration: none; font-weight: 600; white-space: nowrap;
 }
+@media (min-width: 1000px) and (max-width: 1139px) { .nav a { padding: 10px 8px; } .nav ul { gap: 0; } }
 .nav a:hover, .nav a[aria-current="page"] { background: var(--ink-3); color: #fff; }
 .nav .has-sub { position: relative; }
 .nav .sub {
@@ -425,6 +426,28 @@ p { margin: 0 0 1em; }
 .prose h2 { font-size: 1.9rem; margin-top: 1.6em; }
 .prose ul { padding-left: 1.2em; }
 .prose li { margin-bottom: .4em; }
+.prose ol { padding-left: 1.4em; }
+
+/* ---------- tyre guides ---------- */
+.guide-meta { color: var(--muted); font-size: .95rem; margin-bottom: 24px; }
+.answer-box { background: var(--paper-2); border: 1px solid var(--line); border-left: 5px solid var(--red-strong); border-radius: var(--radius); padding: 20px 24px; margin: 0 0 12px; }
+.answer-box h2 { font-size: 1.5rem; margin: 0 0 .5em; }
+.answer-box ul { margin: 0; }
+.answer-box li:last-child { margin-bottom: 0; }
+.guide-steps li { margin-bottom: .7em; }
+.table-wrap { overflow-x: auto; margin: 0 0 1.4em; }
+.prose table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+.prose th, .prose td { border: 1px solid var(--line); padding: 9px 12px; text-align: left; vertical-align: top; }
+.prose th { background: var(--paper-2); font-weight: 700; }
+.guide-card {
+  display: block; padding: 22px 24px; border-radius: var(--radius); background: var(--paper); color: var(--ink);
+  text-decoration: none; border: 1px solid var(--line); transition: border-color .2s, transform .2s;
+}
+.guide-card:hover { border-color: var(--red-strong); color: var(--ink); transform: translateY(-3px); }
+.guide-card h3 { font-size: 1.45rem; margin-bottom: .25em; }
+.guide-card p { color: var(--muted); font-size: 1rem; margin: 0 0 10px; }
+.guide-card .more { color: var(--red-strong); font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { .guide-card { transition: none; } .guide-card:hover { transform: none; } }
 
 /* ---------- footer ---------- */
 .site-footer { background: var(--ink); color: var(--muted-on-dark); padding: 56px 0 28px; font-size: 1rem; }

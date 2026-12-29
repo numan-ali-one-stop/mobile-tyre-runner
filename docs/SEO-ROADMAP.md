@@ -1,6 +1,6 @@
 # SEO, AEO & Google Ads roadmap: mobiletyrerunner.com
 
-Eight working days. **Status (23 Dec 2026):** Days 1, 2, 3, 5 and 6 are done in code. Day 4 (Google Business Profile) and Day 8 (reviews) need the owner's input; Day 7 (guides) is still to do.
+Eight working days. **Status (29 Dec 2026):** Days 1, 2, 3, 5, 6 and 7 are done in code. Day 4 (Google Business Profile) needs the owner's input; Day 8 has review requests set up, with the final audit still to do.
 Business details come from the website and the public Companies House record (company no. 16153839), as the owner asked.
 
 ---
@@ -149,14 +149,29 @@ Details: `docs/SEARCH-CONSOLE-ISSUES-2026-12-18.md`
 - Validator: 45 pages, 0 errors, 0 warnings. Production build passes (33 area pages). Sitemap `lastmod` set to 2026-12-23 for pages whose content changed (the 5 new pages, the Lincolnshire hub, nearby towns, and pages that list the service areas).
 - Owner: after deploy, request indexing for the new URLs in Search Console and run `node scripts/indexnow.js --submit`
 
-## Day 7: Content for AEO and SEO (guides) ⏳ Not started
-- Write 4–5 helpful guides with FAQ schema, for example:
-  - "Flat tyre on the motorway: what to do"
-  - "Can my puncture be repaired? (BS AU 159 explained)"
-  - "UK tyre tread depth law"
-  - "Lost locking wheel nut key: your options"
-  - "How to read your tyre size"
-- Link them from the service pages and add them to `llms.txt` and the sitemap.
+## Day 7: Content for AEO and SEO (guides) ✅ Done in code (29 Dec 2026)
+- 5 guides plus a hub page, `/guides`:
+  - `/guides/flat-tyre-on-motorway`: Flat tyre on the motorway: what to do (about 1,150 words)
+  - `/guides/can-my-puncture-be-repaired`: Can my puncture be repaired? BS AU 159 explained (about 940 words)
+  - `/guides/uk-tyre-tread-depth-law`: UK tyre tread depth law: the 1.6mm limit explained (about 970 words)
+  - `/guides/lost-locking-wheel-nut-key`: Lost locking wheel nut key: your options (about 760 words)
+  - `/guides/how-to-read-tyre-size`: How to read your tyre size (about 900 words)
+- Built for answer engines: each guide opens with a direct answer and a "Quick answer" box, then question-led headings, step lists and 5 FAQs.
+- Schema: `Article` (author and publisher = the business, published and modified dates, `about`, `mentions` of the related services), `FAQPage`, `HowTo` (4 of the 5), `BreadcrumbList` (Home → Tyre guides → guide), and `speakable` on the H1, intro and Quick answer. The hub is a `CollectionPage` with an `ItemList` of the guides.
+- Facts checked against official sources (29 Dec 2026): the Highway Code (rules 274–287), National Highways breakdown advice, the Road Vehicles (Construction and Use) Regulations 1986, regulation 27, and GOV.UK "Check your vehicle is safe to drive". Anything that varies by car or tyre maker says so.
+- Links:
+  - Each service page has a "Helpful guides" block for its related guides.
+  - Guides link back to their services and to each other.
+  - "Guides" was added to the desktop menu, mobile menu and footer.
+  - `llms.txt` has a "Tyre guides" section, and the sitemap now has 49 URLs.
+- Content lives in `_build/guides.js`. The `guides/` folder was added to `scripts/build-cloudflare.js`, `server.js` and `scripts/validate-schema.js`.
+- Checks:
+  - Validator: 51 pages, 0 errors, 0 warnings.
+  - 0 broken internal links (8,699 checked).
+  - Production build passes.
+  - Local server serves `/guides` and every guide with a 200.
+  - Screenshots checked at 1000px, 1140px, 1280px and mobile width. Menu links now stay on one line at 1000–1139px.
+- Owner: after deploy, request indexing for `/guides` and the 5 guide URLs in Search Console and run `node scripts/indexnow.js --submit`.
 
 ## Day 8: Reviews, trust and final audit 🟡 Review requests set up (25 Dec 2026); final audit still to do
 - ✅ Review link and requests (25 Dec 2026): short link `https://mobiletyrerunner.com/review` (and `/reviews`) opens Google's "write a review" box (302 in `vercel.json`, `src/worker.js` and `server.js`; tested locally). QR code in `docs/review-qr.png` / `.svg`. WhatsApp and SMS templates, reply templates and the review rules are in `docs/REVIEW-REQUEST-KIT.md`.
