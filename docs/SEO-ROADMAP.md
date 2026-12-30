@@ -109,6 +109,7 @@ Details: `docs/SEARCH-CONSOLE-ISSUES-2026-12-18.md`
 ## Backlinks: audit and website fixes ✅ Done (21 Dec 2026)
 - Report: `docs/BACKLINK-REPORT-2026-12-21.md`. Only 1 working backlink (Trustindex, dofollow); 2 old links point to the dead `mobiletyrerunner.co.uk`; no spam links.
 - Website: 0 broken links on all 38 pages; `vercel.json` forwards `mobiletyrerunner.co.uk` (and `www.`) to the main site once the domain is re-added; Trustindex added to schema `sameAs`.
+- Re-checked 30 Dec 2026: Word report `docs/Backlink-Report-2026-12-30.docx`. 2 sites link to mobiletyrerunner.com (Trustindex dofollow, GitHub nofollow); the 2 old-domain links are still broken; a new Cylex listing shows the wrong postcode (NG1 3LH instead of NG8 3PQ).
 - Listing kit for the owner: `docs/BACKLINK-LISTING-KIT.md` (exact business details, descriptions, fix-the-2-links steps, 10 directories to create).
 
 ## Day 5: Performance and Core Web Vitals ✅ Done in code (19 Dec 2026)

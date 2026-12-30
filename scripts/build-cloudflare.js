@@ -11,7 +11,8 @@ const allHtml = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e
   e.isDirectory() ? (["areas", "services", "guides"].includes(e.name) && dir === root ? allHtml(path.join(dir, e.name)) : [])
     : e.name.endsWith(".html") ? [path.join(dir, e.name)] : []);
 for (const asset of ["styles.css", "script.js"]) {
-  const v = crypto.createHash("sha256").update(fs.readFileSync(path.join(root, asset))).digest("hex").slice(0, 10);
+  // Same hash as _build/generate.js: line endings normalised to LF, so Windows (CRLF) and Linux (LF) checkouts agree.
+  const v = crypto.createHash("sha256").update(fs.readFileSync(path.join(root, asset), "utf8").replace(/\r\n/g, "\n")).digest("hex").slice(0, 10);
   const stale = allHtml(root).filter((f) => !fs.readFileSync(f, "utf8").includes(`/${asset}?v=${v}"`));
   if (stale.length) {
     console.error(`${asset} changed but ${stale.length} page(s) still link an old version (e.g. ${path.relative(root, stale[0])}). Run: node _build/generate.js`);

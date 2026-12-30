@@ -32,8 +32,10 @@ const lastmodNew = {};
 const LASTMOD_KEEP = process.env.LASTMOD_KEEP === '1';
 // Cache busting: styles.css and script.js are linked as ?v=<content hash> and cached for a year (vercel.json), so
 // re-run this generator after every edit to them (scripts/build-cloudflare.js refuses to build if a hash is stale).
-const ASSET_V = Object.fromEntries(['styles.css', 'script.js'].map(f =>
-  [f, require('crypto').createHash('sha256').update(fs.readFileSync(path.join(ROOT, f))).digest('hex').slice(0, 10)]));
+// Line endings are normalised to LF before hashing, so a Windows checkout (CRLF) and the Linux build on Vercel (LF)
+// get the same hash; scripts/build-cloudflare.js hashes the same way. Keep the two in step.
+const assetHash = file => require('crypto').createHash('sha256').update(fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n')).digest('hex').slice(0, 10);
+const ASSET_V = Object.fromEntries(['styles.css', 'script.js'].map(f => [f, assetHash(path.join(ROOT, f))]));
 
 // Public company details (Companies House, company no. 16153839).
 const COMPANY = {
