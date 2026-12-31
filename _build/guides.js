@@ -4,6 +4,9 @@
 // the Road Vehicles (Construction and Use) Regulations 1986, regulation 27 (legislation.gov.uk), and gov.uk "Check your
 // vehicle is safe to drive". Keep claims to what those sources say; anything that varies by car or tyre maker says so.
 //
+// Added 31 Dec 2026: pothole and warning light guides, checked against the MOT inspection manual (section 5) and
+// Nottinghamshire County Council's pothole page.
+//
 // Fields:
 //   title/desc  <title> and meta description (title ≤ 60 characters, description ≤ 160)
 //   h1, intro   page heading and the direct answer under it (also the Article description and a speakable section)
@@ -13,7 +16,154 @@
 //   faqs        [question, answer] in plain text (no HTML): they are copied into the FAQPage schema word for word
 //   services    service slugs this guide is linked from (and links back to)
 //   about       topics for the Article's `about`
+//   published   date shown on the page and in the Article schema (YYYY-MM-DD); leave out only for the first five guides
+// Order: newest first. Add each new guide at the top of the array.
 const guides = [
+  {
+    slug: 'pothole-tyre-damage',
+    published: '2026-12-31',
+    stepsTitle: 'What to do after hitting a pothole',
+    nav: 'Pothole tyre damage',
+    title: 'Pothole Tyre Damage: What to Do | Mobile Tyre Runner',
+    desc: 'Hit a pothole? How to check your tyres and wheels for damage, when it isn’t safe to drive on, who to report the pothole to, and how to claim for repairs.',
+    h1: 'Hit a pothole? How to check for tyre damage and what to do',
+    intro: 'Slow down gently, stop somewhere safe and look at the tyre and wheel. If there is a bulge, a deep cut, visible cords or the tyre is losing air, don’t drive on it: it needs replacing or checking where it is. If it looks fine, check the pressure and look again over the next few days, because damage doesn’t always show straight away.',
+    short: 'How to spot tyre and wheel damage after a pothole, when to stop driving, and how to report the pothole and claim.',
+    img: 'roadside-tyre-change.jpg',
+    imgAlt: 'Mobile Tyre Runner van at a tyre change, with a tyre on the ground and a car with its wheel removed',
+    answer: [
+      'Stop somewhere safe and check the tyre and wheel, including the inner side if you can see it.',
+      'Bulge, deep cut, exposed cords or losing air? Don’t drive on it.',
+      'A bulge can’t be repaired. The tyre has to be replaced.',
+      'Pulling to one side, or a new vibration? Have the car checked by a garage.',
+      'Photograph the damage, and the pothole if it is safe, before you report it or claim.',
+    ],
+    sections: [
+      ['Why potholes damage tyres', [
+        'When a wheel drops into a pothole, the tyre is squeezed between the hard edge of the hole and the metal rim. That can cut the rubber, break the cords inside the sidewall, or bend or crack the wheel. The faster you hit it, the harder the impact. Tyres that are under-inflated, and low-profile tyres with short sidewalls, have less cushion to protect them.',
+        'Potholes are often worse in winter. Water gets into cracks in the road, freezes and expands, and traffic then breaks up the weakened surface. A pothole full of rainwater is also easy to mistake for a harmless puddle.',
+      ]],
+      ['How to check your tyres and wheels', [
+        'Only check the car where it is safe to stop. On a motorway, don’t get out to inspect a tyre at the side of the road: follow our <a href="/guides/flat-tyre-on-motorway">motorway flat tyre guide</a> instead. Once you’re parked somewhere safe, look for:',
+        '<ul><li><strong>A bulge or lump in the sidewall.</strong> A sign that the cords inside the tyre have been damaged.</li><li><strong>Cuts, tears or exposed cords</strong> in the sidewall or tread.</li><li><strong>A tyre that looks lower than the others</strong>, or a tyre pressure warning light.</li><li><strong>A dented, bent or cracked wheel rim.</strong> A damaged rim can let air escape even if the tyre itself is sound.</li></ul>',
+        'Check the tyres on the side that hit the pothole, front and rear, because both wheels may have gone through it. The inner sidewall is hard to see with the wheel on the car, so have it looked at if the impact was heavy.',
+      ]],
+      ['When it isn’t safe to drive on', [
+        'Don’t drive on a tyre that has a bulge, exposed cords, a deep cut or is going flat. The MOT inspection manual classes a tyre with a lump or bulge caused by partial failure of its structure as a <em>dangerous</em> defect, and it is illegal to use one on the road. It could fail suddenly, even if it is holding air now.',
+        'If the tyres look fine but the steering wheel is off-centre, the car pulls to one side, or there is a new vibration or knocking noise, the wheel, wheel alignment or suspension may be damaged. Take it to a garage for a check, and drive slowly and gently until then. If the car feels unsafe, don’t drive it.',
+      ]],
+      ['Can pothole damage be repaired?', [
+        'It depends on what is damaged. A bulge or sidewall cut can’t be repaired, so the tyre must be replaced. A small puncture in the central part of the tread may be repairable: see <a href="/guides/can-my-puncture-be-repaired">can my puncture be repaired?</a> A bent or cracked wheel needs a wheel specialist to decide whether it can be repaired or must be replaced.',
+        'If you need a new tyre, have the other one on the same axle checked too. Its size, type and tread should be a good match for the new tyre. Our guide on <a href="/guides/how-to-read-tyre-size">how to read your tyre size</a> shows you what to look for.',
+      ]],
+      ['Who to report the pothole to', [
+        'Reporting a pothole helps get it fixed before it damages another car. Who looks after the road depends on where you are:',
+        '<ul><li><strong>Motorways and trunk roads:</strong> National Highways, on 0300 123 5000 or through its website. In Nottinghamshire that covers the M1, A1 and A46, and trunk sections of the A52 and A453.</li><li><strong>Most other roads in Nottinghamshire:</strong> Nottinghamshire County Council.</li><li><strong>Roads in the city of Nottingham:</strong> Nottingham City Council.</li><li><strong>Most other roads in Lincolnshire:</strong> Lincolnshire County Council.</li></ul>',
+        'Give the exact location: the road name, the direction of travel and a nearby landmark or house number. For a private car park, contact the owner or operator.',
+      ]],
+      ['Can you claim for pothole damage?', [
+        'You can ask the organisation responsible for the road to pay for the damage, but there is no guarantee. Under Section 58 of the Highways Act 1980, a highway authority has a defence if it can show it took reasonable care to keep the road safe, for example with regular inspections and repairs. A claim is usually stronger if the pothole had already been reported and wasn’t fixed in a reasonable time.',
+        'Good evidence helps:',
+        '<ul><li>photos of the pothole, close up and from further back to show where it is, taken only if it is safe, and never on a motorway or in moving traffic;</li><li>photos of the damaged tyre and wheel;</li><li>the date, time, exact location and weather, written down as soon as you can;</li><li>names and contact details of any witnesses;</li><li>itemised quotes, invoices and receipts for the repair.</li></ul>',
+        'Tell your fitter before the work starts if you plan to claim, and take photos before the damaged tyre is taken away. You may also be able to claim on your car insurance, but check your excess and how a claim would affect your no-claims bonus first.',
+      ]],
+      ['How to reduce the risk', [
+        '<ul><li>Keep your tyres at the pressures in your handbook. See <a href="/guides/tyre-pressure-warning-light">what to do about a tyre pressure warning light</a>.</li><li>Leave a bigger gap to the car in front, so you can see the road surface in time.</li><li>Slow down on broken surfaces and for puddles you can’t see the bottom of.</li><li>Don’t swerve suddenly to avoid a pothole. Check around you, and watch for cyclists and motorcyclists, who may need to move out to avoid it.</li></ul>',
+      ]],
+      ['Tyre damaged by a pothole now?', [
+        'If you’re parked somewhere safe in Nottinghamshire or Lincolnshire, we can come to you, day or night. Send us a photo of the damage and the tyre size on WhatsApp, and we’ll give you a free quote and an honest arrival time. See our <a href="/services/emergency-tyre-fitting">24 hour emergency tyre fitting</a> and <a href="/services/roadside-tyre-fitting">roadside tyre fitting</a>.',
+      ]],
+    ],
+    steps: [
+      ['Slow down and stop safely', 'Hold the wheel firmly, ease off the accelerator and stop where it is safe to get out, away from traffic.'],
+      ['Check the tyres and wheels', 'Look for bulges, cuts, exposed cords, a dented rim or a tyre that is going down, at the front and the rear.'],
+      ['Don’t drive on a damaged tyre', 'If you find any of these, leave the car where it is safely parked and call a mobile tyre fitter.'],
+      ['Record the evidence', 'Photograph the damage, and the pothole if it is safe. Note the date, time and exact location.'],
+      ['Report the pothole', 'Report it to the local council, or to National Highways for motorways and trunk roads.'],
+      ['Keep checking', 'Check the pressure that day and look at the tyre again over the next few days, in case a bulge or slow leak appears.'],
+    ],
+    faqs: [
+      ['Can I drive with a bulge in my tyre?', 'No. A bulge means the structure inside the tyre has been damaged, and it could fail suddenly. It is also illegal to use a tyre with a bulge caused by structural failure on the road. The tyre needs to be replaced.'],
+      ['Can a pothole cause a slow puncture?', 'Yes. The impact can damage the tyre or bend the wheel rim so that air leaks out slowly. Check the pressure after hitting a pothole and again over the next few days.'],
+      ['How long after hitting a pothole can tyre damage appear?', 'It can show straight away, but sometimes a bulge or slow leak only becomes noticeable days or weeks later. Look over your tyres regularly after a heavy impact.'],
+      ['Will the council pay for pothole damage to my tyre?', 'Sometimes, but it isn’t guaranteed. The council can defend a claim if it shows it took reasonable care to maintain the road. Photos, the exact location and itemised receipts all help your claim.'],
+      ['Can you replace a pothole-damaged tyre where my car is parked?', 'Yes, as long as it is a safe place to work. We cover Nottinghamshire and Lincolnshire 24 hours a day. If the wheel itself is bent or cracked, it will need a wheel specialist or a replacement wheel, so send us a photo first.'],
+    ],
+    services: ['emergency-tyre-fitting', 'roadside-tyre-fitting', 'home-work-tyre-fitting'],
+    about: ['Pothole', 'Tyre damage', 'Road safety'],
+  },
+  {
+    slug: 'tyre-pressure-warning-light',
+    published: '2026-12-29',
+    stepsTitle: 'What to do when the light comes on',
+    nav: 'Tyre pressure warning light',
+    title: 'Tyre Pressure Warning Light: What to Do | Mobile Tyre Runner',
+    desc: 'Tyre pressure warning light on? What a steady or flashing light means, why it comes on in cold weather, whether you can keep driving, and how to reset it.',
+    h1: 'Tyre pressure warning light on? What it means and what to do',
+    intro: 'A steady tyre pressure light usually means at least one tyre is low on air. Slow down gently, stop when it is safe and look at all four tyres. If one is flat or damaged, don’t drive on it. If they look normal, check the pressures as soon as you can. A light that flashes and then stays on usually means a fault in the warning system itself.',
+    short: 'What a steady or flashing tyre pressure light means, why it often comes on in the cold, and what to do next.',
+    img: 'car-park-tesla.jpg',
+    imgAlt: 'Mobile Tyre Runner van beside a white Tesla on a trolley jack in a car park',
+    answer: [
+      'Steady light: one or more tyres are probably low. Check them as soon as it is safe.',
+      'Flashing, then steady: usually a fault in the warning system.',
+      'Cold weather lowers tyre pressure, so the light often comes on during a cold snap.',
+      'Tyre visibly flat, bulging or cut? Don’t drive on it.',
+      'Light keeps coming back after you add air? You may have a slow puncture.',
+    ],
+    sections: [
+      ['What the light looks like', [
+        'On most cars it is an amber symbol shaped like a cross-section of a tyre (a horseshoe with a flat, ridged base) with an exclamation mark in the middle. It belongs to the tyre pressure monitoring system, or TPMS. Most cars first registered in the UK since late 2014 have one, and many older cars do too.',
+        'It normally lights up for a moment when you switch on the ignition, then goes out. If it stays on or comes on while you’re driving, it needs your attention.',
+      ]],
+      ['Steady light or flashing light?', [
+        '<div class="table-wrap"><table><thead><tr><th>What you see</th><th>What it usually means</th><th>What to do</th></tr></thead><tbody><tr><td><strong>Steady light</strong></td><td>One or more tyres are low on air</td><td>Stop when it is safe, look at the tyres, then check the pressures</td></tr><tr><td><strong>Flashes for about a minute, then stays on</strong></td><td>A fault in the monitoring system, such as a failed sensor</td><td>Check the pressures by hand and have the system looked at</td></tr><tr><td><strong>Light on, and the car pulls, feels heavy or vibrates</strong></td><td>A tyre may be going flat quickly</td><td>Slow down gently and stop as soon as it is safe</td></tr></tbody></table></div>',
+        'Cars differ, so check your handbook for exactly what your light means.',
+      ]],
+      ['Why the light comes on in cold weather', [
+        'Air pressure falls as the temperature drops. As a rule of thumb, a tyre loses about 1psi for every 5 to 6°C. A tyre set correctly on a mild autumn day can be a few psi low on a frosty morning, and if it was already slightly low, that can be enough to switch on the light.',
+        'The light may go out after a few miles as the tyres warm up. Don’t treat that as fixed: the tyres are still low when cold, and that is when the recommended pressures apply. Check them and add air if needed.',
+      ]],
+      ['Can you keep driving with the light on?', [
+        'Don’t ignore it. The light can’t tell you whether a tyre is slightly low or going flat, so stop at the next safe place and look. If a tyre is flat, badly down, cut or bulging, don’t drive on it. Even a short distance on a flat tyre can ruin one that could have been repaired. On a motorway, leave at the next exit or services if you can, and see our <a href="/guides/flat-tyre-on-motorway">motorway flat tyre guide</a>.',
+        'If all four look normal and the car feels right, drive gently to the nearest place where you can check the pressures. Low tyres can look perfectly normal, especially low-profile and run-flat tyres, so a look on its own isn’t enough.',
+      ]],
+      ['How to check and set your tyre pressures', [
+        'Check the tyres cold, before driving or after the car has been parked for a couple of hours. The right figures are in the handbook, and usually on a sticker inside the driver’s door frame or fuel flap. Front and rear can differ, and there is often a higher figure for a full load. Don’t use the maximum pressure printed on the tyre’s sidewall.',
+        'If you have to use a garage air line after driving, the tyres will be warm and read a little high. Don’t let air out of a warm tyre to match the cold figure. Add air if it is low, then check again when the tyres are cold. Remember the spare, if you have one.',
+      ]],
+      ['How to reset the light', [
+        'On some cars the light goes out by itself after a short drive at the correct pressures. Others need you to press a button or use a dashboard menu; your handbook will say which. Only reset it after setting all the pressures correctly. On cars that work out the pressure from wheel speed, resetting with a low tyre teaches the system the wrong starting point.',
+      ]],
+      ['If the light keeps coming back', [
+        'If one tyre keeps losing air, there is a leak. Common causes are a nail or screw in the tread, a leaking valve, a poor seal between the tyre and the wheel, or a wheel bent by a pothole. See <a href="/guides/pothole-tyre-damage">how to check for pothole damage</a>.',
+        'Topping it up every few days isn’t a repair. Have it checked soon, because a small puncture in the tread can often be fixed if the tyre hasn’t been driven on while flat. Our guide <a href="/guides/can-my-puncture-be-repaired">can my puncture be repaired?</a> explains the rules.',
+      ]],
+      ['Does the warning light affect the MOT?', [
+        'It can. The MOT inspection manual says the system is checked on passenger cars first used on or after 1 January 2012, and a system that is malfunctioning or obviously not working is a major defect, which is a fail. A light that is on only because a tyre is low doesn’t automatically mean the system is faulty, but put the pressures right before the test.',
+      ]],
+      ['Tyre going down now?', [
+        'We can come to your home, your workplace or a safe place at the roadside across Nottinghamshire and Lincolnshire, 24 hours a day. We’ll find out why the tyre is losing air, repair it if it is safe to, or fit a new one. See our <a href="/services/puncture-repair">mobile puncture repair</a> and <a href="/services/emergency-tyre-fitting">emergency tyre fitting</a> services.',
+      ]],
+    ],
+    steps: [
+      ['Slow down gently', 'Avoid hard braking and sharp steering. If the car pulls or feels heavy, stop as soon as it is safe.'],
+      ['Stop and look at all four tyres', 'Look for a tyre that is flat or lower than the others, and for nails, cuts and bulges.'],
+      ['Don’t drive on a flat or damaged tyre', 'Leave the car where it is safely parked and call a mobile tyre fitter.'],
+      ['Check the pressures', 'If the tyres look normal, check them with a gauge against the figures in the handbook or on the door or fuel flap sticker.'],
+      ['Add air and reset the system', 'Set every tyre to the right pressure, then follow the handbook to reset the light if it needs it.'],
+      ['Check again in a day or two', 'If the same tyre has lost air, it probably has a slow puncture and needs to be looked at.'],
+    ],
+    faqs: [
+      ['Can I drive with the tyre pressure light on?', 'Only far enough to check the tyres safely. If a tyre is flat or damaged, don’t drive on it. If they all look normal and the car feels right, drive gently to the nearest place where you can check the pressures.'],
+      ['Why does my tyre pressure light come on when it is cold?', 'Air pressure falls as the temperature drops, by roughly 1psi for every 5 to 6°C. If your tyres were already slightly low, a cold night can take them below the level that switches on the light. Check them cold and add air.'],
+      ['Why is my tyre pressure light still on after adding air?', 'The system may need resetting, or a short drive to update. Check that every tyre is at the right pressure, then follow your handbook. If it still won’t go out, you may have a slow puncture or a system fault.'],
+      ['What does a flashing tyre pressure light mean?', 'On many cars, a light that flashes for about a minute and then stays on means a fault in the monitoring system, such as a failed sensor. Check the pressures by hand, because the system may not warn you about a low tyre.'],
+      ['Is a tyre pressure warning light an MOT failure?', 'A system that is malfunctioning or obviously not working is a major defect on passenger cars first used on or after 1 January 2012, so it is a fail. A light showing only that a tyre is low is not automatically a system fault.'],
+    ],
+    services: ['puncture-repair', 'emergency-tyre-fitting', 'home-work-tyre-fitting'],
+    about: ['Tyre pressure monitoring system', 'Tyre pressure', 'Slow puncture'],
+  },
   {
     slug: 'flat-tyre-on-motorway',
     stepsTitle: 'What to do, step by step',

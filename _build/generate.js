@@ -20,12 +20,14 @@ const BING_VERIFICATION = ''; // Bing Webmaster Tools, meta tag method: the cont
 // hash changed get the UPDATED date, the rest keep their previous date. So: set UPDATED to today's date whenever you
 // edit content, run the generator, and commit _build/lastmod.json with the HTML. (Header/footer-only changes don't
 // count as a page change.)
-const UPDATED = '2026-12-29';
+const UPDATED = '2026-12-31';
 const LASTMOD_FILE = path.join(__dirname, 'lastmod.json');
 const LASTMOD_TOKEN = '__LASTMOD__';
 const LASTMOD_TEXT_TOKEN = '__LASTMOD_TEXT__'; // the same date written out, e.g. 29 December 2026
 const dateText = iso => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const lastmodOld = fs.existsSync(LASTMOD_FILE) ? JSON.parse(fs.readFileSync(LASTMOD_FILE, 'utf8')) : {};
+const GUIDE_CARD_RE = /\s*<a class="guide-card"[\s\S]*?<\/a>/g; // links to other guides: ignored by the hash, so a new guide doesn't re-date old pages
+const UPDATED_LINE_TOKEN = '__UPDATED_LINE__'; // guide pages: " Updated <date>.", only when changed since publication
 const lastmodNew = {};
 // LASTMOD_KEEP=1 node _build/generate.js: refresh the hashes but keep every page's previous date. Use it only for
 // markup-only changes inside <main> that don't change what the page says (e.g. the Day 5 <picture>/srcset change).
@@ -1417,7 +1419,7 @@ const areaCards = (exclude) => areas.filter(a => a.slug !== exclude).map(a => `
     </a>`).join('');
 
 const guideUrl = g => `/guides/${g.slug}`;
-const guidesFor = slug => guides.filter(g => g.services.includes(slug));
+const guidesFor = slug => guides.filter(g => g.services.includes(slug)).slice(0, 6); // newest first
 const guideCards = list => list.map(g => `
     <a class="guide-card" href="${guideUrl(g)}">
       <h3>${g.nav}</h3><p>${g.short}</p><span class="more">Read the guide →</span>
@@ -1427,20 +1429,21 @@ const guideCards = list => list.map(g => `
 
 // URL path of a generated HTML file (areas/x.html -> /areas/x, index.html -> /).
 const urlOfFile = rel => rel === 'index.html' ? '/' : '/' + rel.replace(/\\/g, '/').replace(/\.html$/, '');
-function stampLastmod(rel, html) {
+function stampLastmod(rel, html, published) {
   if (!rel.endsWith('.html')) return html;
   const url = urlOfFile(rel);
   const pick = re => (html.match(re) || [''])[0];
-  const fingerprint = [pick(/<title>[\s\S]*?<\/title>/), pick(/<meta name="description"[^>]*>/), pick(/<link rel="canonical"[^>]*>/), pick(/<main[\s\S]*<\/main>/)].join('\n');
+  const fingerprint = [pick(/<title>[\s\S]*?<\/title>/), pick(/<meta name="description"[^>]*>/), pick(/<link rel="canonical"[^>]*>/), pick(/<main[\s\S]*<\/main>/).replace(GUIDE_CARD_RE, '').replace(/\bqq-\d+/g, 'qq') /* form ids are a running count */].join('\n');
   const hash = require('crypto').createHash('sha256').update(fingerprint).digest('hex').slice(0, 16);
   const prev = lastmodOld[url];
-  const date = prev && (prev.hash === hash || LASTMOD_KEEP) ? prev.lastmod : UPDATED;
+  const date = prev && (prev.hash === hash || LASTMOD_KEEP) ? prev.lastmod : !prev && published ? published : UPDATED;
   lastmodNew[url] = { lastmod: date, hash };
+  html = html.split(UPDATED_LINE_TOKEN).join(date === published ? '' : ` Updated <time datetime="${LASTMOD_TOKEN}">${LASTMOD_TEXT_TOKEN}</time>.`);
   return html.split(LASTMOD_TEXT_TOKEN).join(dateText(date)).split(LASTMOD_TOKEN).join(date);
 }
 
-function writePage(rel, html) {
-  html = stampLastmod(rel, html);
+function writePage(rel, html, published) {
+  html = stampLastmod(rel, html, published);
   // Preload the hero (LCP) image so it starts downloading with the CSS. AVIF only: browsers without AVIF skip it.
   const hero = html.match(/<div class="hero-bg"><picture><source type="image\/avif" srcset="([^"]+)" sizes="([^"]+)">/);
   if (hero) html = html.replace('<link rel="stylesheet" href="/styles.css', `<link rel="preload" as="image" type="image/avif" imagesrcset="${hero[1]}" imagesizes="${hero[2]}" fetchpriority="high">\n<link rel="stylesheet" href="/styles.css`);
@@ -2241,7 +2244,8 @@ writePage('privacy-policy.html',
 
 // Tyre guides: hub page and one page per guide (content in _build/guides.js)
 const GUIDES_HUB = '/guides';
-const GUIDE_PUBLISHED = '2026-12-29';
+const GUIDE_PUBLISHED = '2026-12-29'; // first five guides; newer ones set `published` in _build/guides.js
+const publishedOf = g => g.published || GUIDE_PUBLISHED;
 const guideBlock = b => b.startsWith('<') ? b : `<p>${b}</p>`;
 writePage('guides.html',
   head({
@@ -2302,7 +2306,7 @@ for (const g of guides) {
       schema: [
         {
           '@type': 'Article', '@id': SITE + url + '#article', headline: g.h1, description: g.intro, url: SITE + url,
-          image: imageObj(g.img), datePublished: g.published || GUIDE_PUBLISHED, dateModified: LASTMOD_TOKEN,
+          image: imageObj(g.img), datePublished: publishedOf(g), dateModified: LASTMOD_TOKEN,
           author: { '@id': BIZ }, publisher: { '@id': BIZ }, mainEntityOfPage: { '@id': SITE + url + '#webpage' },
           inLanguage: 'en-GB', articleSection: 'Tyre guides',
           about: g.about.map(name => ({ '@type': 'Thing', name })),
@@ -2327,7 +2331,7 @@ for (const g of guides) {
 
 <article class="section">
   <div class="container prose">
-    <p class="guide-meta">By Mobile Tyre Runner, 24 hour mobile tyre fitters in Nottinghamshire and Lincolnshire. Updated <time datetime="${LASTMOD_TOKEN}">${LASTMOD_TEXT_TOKEN}</time>.</p>
+    <p class="guide-meta">By Mobile Tyre Runner, 24 hour mobile tyre fitters in Nottinghamshire and Lincolnshire. Published <time datetime="${publishedOf(g)}">${dateText(publishedOf(g))}</time>.${UPDATED_LINE_TOKEN}</p>
     <div class="answer-box">
       <h2>Quick answer</h2>
       <ul>
@@ -2361,7 +2365,7 @@ for (const g of guides) {
     </a>`).join('')}
     </div>
     <div class="section-head" style="margin-top:56px"><p class="kicker">Tyre advice</p><h2>More tyre guides</h2></div>
-    <div class="grid grid-2">${guideCards(guides.filter(o => o !== g))}
+    <div class="grid grid-2">${guideCards(guides.filter(o => o !== g).slice(0, 6))}
     </div>
   </div>
 </section>
@@ -2370,7 +2374,7 @@ ${ctaBand()}
 ${formSection()}
 ${quoteSection()}
 </main>
-` + footer());
+` + footer(), publishedOf(g));
 }
 
 // sitemap
