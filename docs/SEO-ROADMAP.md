@@ -100,6 +100,11 @@ Details: `docs/SEARCH-CONSOLE-ISSUES-2026-12-18.md`
 - ✅ Verified live (19 Dec 2026): `/areas/derbyshire` returns a 308 redirect to `/areas/nottinghamshire`, `/areas/hucknall` returns 200, and the IndexNow key file is live. `node scripts/indexnow.js --submit` can now be run.
 - Owner: submit `sitemap.xml` in Search Console, request indexing for Hucknall and emergency tyre fitting, and click Validate fix on "Crawled – currently not indexed".
 
+## Search Console "15 not indexed" check ✅ Done in code (1 Jan 2027)
+- The 15 are almost certainly old `http://`/`www.`/redirect addresses (the count has been flat since mid-December), which is expected. All 51 sitemap pages are indexable.
+- Fixed: `robots.txt` no longer blocks the `noindex` thank-you page; the contact page has real content and FAQ schema; the homepage links the guides.
+- Details and Search Console steps: `docs/SEARCH-CONSOLE-NOT-INDEXED-2027-01-01.md`.
+
 ## Day 4: Google Business Profile and citations ⏳ Waiting on the owner (needs Google Business Profile access)
 - Claim or optimise the Google Business Profile as a service-area business (hide the address, add the 8 towns as service areas).
 - Add services, photos of the van and jobs, 24/7 hours, and the website link with UTM tags.

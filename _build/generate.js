@@ -20,7 +20,7 @@ const BING_VERIFICATION = ''; // Bing Webmaster Tools, meta tag method: the cont
 // hash changed get the UPDATED date, the rest keep their previous date. So: set UPDATED to today's date whenever you
 // edit content, run the generator, and commit _build/lastmod.json with the HTML. (Header/footer-only changes don't
 // count as a page change.)
-const UPDATED = '2026-12-31';
+const UPDATED = '2027-01-01';
 const LASTMOD_FILE = path.join(__dirname, 'lastmod.json');
 const LASTMOD_TOKEN = '__LASTMOD__';
 const LASTMOD_TEXT_TOKEN = '__LASTMOD_TEXT__'; // the same date written out, e.g. 29 December 2026
@@ -1585,6 +1585,19 @@ ${reviewsSection({ alt: true })}
   </div>
 </section>
 
+<section class="section" id="guides">
+  <div class="container">
+    <div class="section-head">
+      <p class="kicker">Tyre advice</p>
+      <h2>Tyre guides</h2>
+      <p class="lead">Straight answers to the tyre questions we’re asked every day, from a flat on the motorway to the UK tread depth law.</p>
+    </div>
+    <div class="grid grid-3">${guideCards(guides.slice(0, 6))}
+    </div>
+    <p style="margin-top:20px"><a href="/guides">See all tyre guides →</a></p>
+  </div>
+</section>
+
 ${ctaBand()}
 ${quoteSection()}
 </main>
@@ -1986,6 +1999,13 @@ ${quoteSection({ place: n })}
 }
 
 // Contact / callback
+const contactFaqs = [
+  ['What is the fastest way to get help?', `Call ${PHONE}. Our phone line is answered 24 hours a day, 7 days a week, and calling lets us send the nearest van straight away. WhatsApp is just as good if you can’t talk, especially with a location pin and a photo of the tyre.`],
+  ['How quickly will you reply to the quote form?', 'The form opens WhatsApp with your details filled in, so your request reaches us as soon as you press send. We reply with a price on WhatsApp or by phone. If you are stuck at the roadside, call instead: it is quicker.'],
+  ['Do you have a workshop I can drive to?', 'No. We are a mobile-only business, so there is no walk-in workshop. We come to you at the roadside, at home or at work, anywhere in Nottinghamshire and Lincolnshire.'],
+  ['Which areas do you cover?', 'All of Nottinghamshire and Lincolnshire, including Nottingham, Mansfield, Newark, Worksop, Retford, Lincoln, Grantham, Boston, Sleaford, Spalding, Stamford and Louth. Call and tell us where you are, and we will give you an honest arrival time.'],
+  ['How do I pay?', 'By card when the job is done. You agree the price with us before we set off, so there are no surprises when we arrive.'],
+];
 writePage('contact.html',
   head({
     title: 'Contact Us & Request a Callback | Mobile Tyre Runner',
@@ -1998,7 +2018,7 @@ writePage('contact.html',
         { '@type': 'CommunicateAction', name: 'WhatsApp Mobile Tyre Runner', target: `https://wa.me/${WA_NUMBER}`, recipient: { '@id': BIZ } },
       ],
     },
-    schema: [crumbSchema([['Home', '/'], ['Request a callback', '/contact']])],
+    schema: [faqSchema(contactFaqs, '/contact'), crumbSchema([['Home', '/'], ['Request a callback', '/contact']])],
   }) + header('contact') + `
 <main id="main">
 <section class="hero page-hero">
@@ -2019,6 +2039,53 @@ writePage('contact.html',
   </div>
 </section>
 <div class="chevrons" aria-hidden="true"></div>
+
+<section class="section">
+  <div class="container split" style="align-items:start">
+    <div>
+      <p class="kicker">Contact details</p>
+      <h2>Call, WhatsApp or request a quote</h2>
+      <ul class="checklist">
+        <li>${tick} <span><strong>Phone, 24/7:</strong> <a href="${TEL}">${PHONE}</a>. The fastest way to get help if you are stuck.</span></li>
+        <li>${tick} <span><strong>WhatsApp:</strong> <a href="${WA}">message us</a> with your location pin and a photo of the tyre.</span></li>
+        <li>${tick} <span><strong>Quote form:</strong> fill in the form above and we reply with a price.</span></li>
+        <li>${tick} <span><strong>Opening hours:</strong> 24 hours a day, 7 days a week, including weekends and bank holidays.</span></li>
+        <li>${tick} <span><strong>Areas covered:</strong> <a href="/areas/nottinghamshire">Nottinghamshire</a> and <a href="/areas/lincolnshire">Lincolnshire</a>.</span></li>
+      </ul>
+      <p>We are a mobile-only business with no walk-in workshop: we come to you. ${COMPANY.legalName} is registered in England and Wales (company no. ${COMPANY.number}), registered office ${ADDRESS_TEXT}.</p>
+    </div>
+    <div>
+      <p class="kicker">Before you call</p>
+      <h2>What to have ready</h2>
+      <p>A few details help us bring the right tyre and tools first time, and give you an accurate price and arrival time:</p>
+      <ul class="checklist">
+        <li>${tick} <span><strong>Where you are:</strong> postcode, road name, junction or landmark, or a WhatsApp location pin.</span></li>
+        <li>${tick} <span><strong>Your tyre size:</strong> it is on the tyre sidewall, for example 205/55 R16 91V. Not sure? See <a href="/guides/how-to-read-tyre-size">how to read your tyre size</a>, or send us a photo.</span></li>
+        <li>${tick} <span><strong>Your car:</strong> the make, model and registration.</span></li>
+        <li>${tick} <span><strong>What happened:</strong> puncture, blowout, bulge, worn tyres or a warning light.</span></li>
+        <li>${tick} <span><strong>Your locking wheel nut key:</strong> tell us if it is missing, so we bring the <a href="/services/locking-wheel-nut-removal">removal tools</a>.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section section-dark">
+  <div class="container">
+    <div class="section-head"><p class="kicker">What happens next</p><h2>From your call to back on the road</h2></div>
+    <ol class="steps grid grid-3">
+      <li><h3>You get in touch</h3><p>Call, WhatsApp or send the form with your location, car and tyre size.</p></li>
+      <li><h3>We agree a price and time</h3><p>You get a clear price and an honest arrival time before we set off. We aim to reach you in 30–45 minutes.</p></li>
+      <li><h3>We fix it where you are</h3><p>We repair the puncture or fit a new tyre on the spot. You pay by card when the job is done.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head"><p class="kicker">Questions</p><h2>Contact FAQs</h2></div>
+    ${faqBlock(contactFaqs)}
+  </div>
+</section>
 </main>
 ` + footer());
 

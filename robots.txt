@@ -1,5 +1,4 @@
 User-agent: *
 Disallow: /api/
-Disallow: /thank-you
 
 Sitemap: https://mobiletyrerunner.com/sitemap.xml
