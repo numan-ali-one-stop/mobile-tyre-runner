@@ -4,6 +4,18 @@ Source: the manager's screenshot of Search Console → Pages (31 Dec 2026): **43
 The screenshot doesn't show the 2 reasons. This note explains what the 15 most likely are, what was checked and fixed, and
 what to do in Search Console.
 
+## Confirmed (second screenshot, 1 Jan 2027)
+
+| Reason | Pages | Validation | Action |
+|---|---|---|---|
+| Alternate page with proper canonical tag | 8 | Not started | None. Expected: old `http://` and other duplicate addresses that point to the real page. |
+| Page with redirect | 7 | Not started | None. Expected: `www.`, `http://`, `.html` and the Derbyshire and Leicestershire redirects. |
+| Not found (404) | 0 | N/A | Fixed by the 18 Dec redirects. |
+| Crawled – currently not indexed | 0 | N/A | Fixed: Hucknall and emergency tyre fitting are now indexed. |
+
+**Don't click Validate fix on either reason.** These addresses will always redirect or point elsewhere, so validation would
+"fail", and that means nothing.
+
 ## What the 15 most likely are
 
 - The grey "Not indexed" bar has stayed at about 15 since mid-December, before any of the new pages (Lincolnshire towns,
