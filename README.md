@@ -94,7 +94,8 @@ The site retains the existing Google Tag Manager container and Consent Mode beha
 - Town pages are in the `towns` array. Add a town there (with unique copy) and it gets a page, sitemap entry, nav/footer links and schema.
 - When content changes, set `UPDATED` to today's date and regenerate. Only pages whose content changed get the new sitemap `<lastmod>` and `dateModified`. The per-page hashes are kept in `_build/lastmod.json`; commit it with the HTML.
 - Redirects for removed URLs (`/areas/derbyshire`, `/areas/leicestershire` → `/areas/nottinghamshire`) live in `vercel.json` and are mirrored in `src/worker.js`.
-- `llms.txt` is generated and copied to `dist/`.
+- `llms.txt` and `feed.xml` (RSS feed of the guides) are generated and copied to `dist/`.
+- **Adding a blog/guide:** put it at the top of the array in `_build/guides.js` with `published` set to the day, set `UPDATED`, then regenerate. The hub, homepage, service, county and town pages, sitemap, feed and `llms.txt` pick it up. Older pages keep their dates. Ready-to-post social text is in [docs/BLOG-PROMOTION-KIT.md](docs/BLOG-PROMOTION-KIT.md).
 - After regenerating, run `npm run validate:schema` (must show 0 errors). After a deploy, run `node scripts/validate-schema.js --live` and `node scripts/indexnow.js --submit`.
 - Search Console / Bing verification: `GSC_VERIFICATION` / `BING_VERIFICATION` in `_build/generate.js` (only if not verified by DNS). See [docs/SEARCH-CONSOLE-BING-SETUP.md](docs/SEARCH-CONSOLE-BING-SETUP.md).
 - See [docs/SEO-ROADMAP.md](docs/SEO-ROADMAP.md) for the plan.

@@ -7,6 +7,8 @@
 // Added 31 Dec 2026: pothole and warning light guides, checked against the MOT inspection manual (section 5) and
 // Nottinghamshire County Council's pothole page.
 //
+// Added 2 Jan 2027: New Year checklist, checked against the Highway Code (rules 227 and 230, annex 6) and GOV.UK MOT pages.
+//
 // Fields:
 //   title/desc  <title> and meta description (title ≤ 60 characters, description ≤ 160)
 //   h1, intro   page heading and the direct answer under it (also the Article description and a speakable section)
@@ -19,6 +21,82 @@
 //   published   date shown on the page and in the Article schema (YYYY-MM-DD); leave out only for the first five guides
 // Order: newest first. Add each new guide at the top of the array.
 const guides = [
+  {
+    slug: 'new-year-tyre-checklist',
+    published: '2027-01-02',
+    stepsTitle: 'The 10-minute New Year tyre check',
+    nav: 'New Year tyre checklist',
+    title: 'New Year Tyre Checklist for 2027 | Mobile Tyre Runner',
+    desc: 'Start 2027 with safe tyres. A 10-minute New Year checklist: tread, pressure, damage, tyre age, spare wheel, locking wheel nut key and MOT date.',
+    h1: 'New Year tyre checklist: 7 checks to start 2027 safely',
+    intro: 'Happy New Year! Before the first commute or school run of 2027, spend 10 minutes on your tyres. Check the tread (at least 1.6mm by law), the pressures, any cuts or bulges, the age of the tyres, your spare or repair kit, your locking wheel nut key and your MOT date. January roads are cold, wet and dark, so it is a bad time to find a problem at the roadside.',
+    short: 'Seven quick checks for your tyres before the first commute of 2027, and how to avoid a January breakdown.',
+    img: 'van-and-citroen.jpg',
+    imgAlt: 'Mobile Tyre Runner van next to a car on a trolley jack in a car park',
+    answer: [
+      'Tread: at least 1.6mm by law. Plan a replacement at around 3mm.',
+      'Pressure: check it cold, against the figures in your handbook.',
+      'Damage: look for cuts, bulges, and nails or screws in the tread.',
+      'Age: read the four-digit date code on the sidewall.',
+      'Spare wheel or repair kit: make sure it is there, and usable.',
+      'Locking wheel nut key: find it now, not at the roadside.',
+      'MOT: look up your expiry date for free on GOV.UK.',
+    ],
+    sections: [
+      ['Why January is the time to check your tyres', [
+        'Many cars do extra miles over Christmas, often with a full load of people and presents. Others sit on the drive for a week or two while the temperature drops. Either way, the tyres start the New Year needing a look.',
+        'The roads are harder on them too. The Highway Code says stopping distances are at least double in the wet, and can be ten times greater in ice and snow than on a dry road. Your tyres are the only part of the car touching the road, so their condition matters most in exactly this weather.',
+      ]],
+      ['1. Tread depth', [
+        'The legal minimum for cars is 1.6mm across the central three-quarters of the tread, all the way round. For a quick check, put a 20p coin in the main grooves: if you can see its outer band, the tread may be close to the limit. Our <a href="/guides/uk-tyre-tread-depth-law">tread depth guide</a> has the full test and the penalties.',
+        'If you’re at around 3mm in January, plan to replace the tyres soon. Worn tyres clear less water, and there are months of wet roads still to come.',
+      ]],
+      ['2. Tyre pressure', [
+        'Cold air lowers tyre pressure, so a tyre you last set in autumn may now be too low. Check all four before you drive, using the figures in your handbook or on the sticker in the door frame or fuel flap. If you raised the pressures for a full Christmas load, put them back to the normal figure.',
+        'The Highway Code recommends checking weekly. If a dashboard warning has come on, see <a href="/guides/tyre-pressure-warning-light">what the tyre pressure warning light means</a>.',
+      ]],
+      ['3. Cuts, bulges and nails', [
+        'Look over the outside of each tyre, and the inside edge if you can see it with the steering turned. A bulge means the tyre is damaged inside and must be replaced. If you find a nail or screw, leave it in and have it checked: it is often <a href="/guides/can-my-puncture-be-repaired">a puncture that can be repaired</a>. Winter potholes are a common cause of damage, so if you’ve hit one lately, use our <a href="/guides/pothole-tyre-damage">pothole damage guide</a>.',
+      ]],
+      ['4. Tyre age', [
+        'Find the letters DOT on the sidewall. The last four digits of the code show the week and year the tyre was made, so 0517 means the fifth week of 2017, which makes that tyre about ten years old. There is no legal age limit for ordinary car tyres, but rubber hardens and cracks with time. Have older tyres checked by a professional, especially on a car that isn’t driven much.',
+      ]],
+      ['5. Spare wheel or repair kit', [
+        'Lift the boot floor and see what you have. Many newer cars carry no spare wheel, only a sealant kit and a small compressor. If you have a spare, check its pressure and tread. If you have a kit, check the expiry date on the sealant bottle. Sealant only helps with small holes in the tread, not a sidewall cut or a blowout.',
+      ]],
+      ['6. Locking wheel nut key', [
+        'If your car has locking wheel nuts, nobody can take the wheel off in the normal way without the key. Find it now and put it back in the same place every time. If it has gone missing, read <a href="/guides/lost-locking-wheel-nut-key">what to do about a lost locking wheel nut key</a>, or ask us about <a href="/services/locking-wheel-nut-removal">locking wheel nut removal</a>.',
+      ]],
+      ['7. Your MOT date', [
+        'Worn or damaged tyres can fail an MOT, and they are easy to spot beforehand. You can check your MOT expiry date for free on GOV.UK with just your registration number. You can take the test up to a month (minus a day) before it runs out and keep the same renewal date. Driving without a valid MOT can mean a fine of up to £1,000.',
+      ]],
+      ['Do you need winter tyres in the UK?', [
+        'They aren’t a legal requirement in the UK. Winter tyres use rubber that stays softer in the cold, which helps them grip on cold, wet, icy and snowy roads. They suit drivers in rural or hilly places who have to travel whatever the weather. All-season tyres are a middle option that stay on all year. For many drivers, good-quality tyres with plenty of tread at the right pressure are the most important thing.',
+        'If you plan to drive in Europe this winter, check the rules first, because some countries require winter or all-season tyres in certain conditions.',
+      ]],
+      ['Found a problem? We’ll come to you', [
+        'You don’t need to start the year in a garage waiting room. We can replace or repair tyres <a href="/services/home-work-tyre-fitting">at your home or work</a> across Nottinghamshire and Lincolnshire, and our <a href="/services/emergency-tyre-fitting">emergency tyre fitting</a> runs 24 hours a day, including bank holidays. Send us the tyre size on WhatsApp for a free quote. Not sure where to find it? See <a href="/guides/how-to-read-tyre-size">how to read your tyre size</a>.',
+      ]],
+    ],
+    steps: [
+      ['Park safely', 'Use a level, well-lit place away from traffic, with the tyres cold.'],
+      ['Look at the tread', 'Use a 20p coin or tread gauge in the main grooves, at several points on each tyre.'],
+      ['Look for damage', 'Check for cuts, bulges, cracks, and nails or screws in the tread.'],
+      ['Check the pressures', 'Use a gauge or a garage air line and the figures in your handbook.'],
+      ['Read the date code', 'Find the four digits after DOT to see the week and year each tyre was made.'],
+      ['Open the boot', 'Check the spare wheel or repair kit, and find the locking wheel nut key.'],
+      ['Look up your MOT', 'Check the expiry date on GOV.UK and set a reminder on your phone.'],
+    ],
+    faqs: [
+      ['How often should I check my tyres in winter?', 'The Highway Code recommends checking tyre pressures weekly. Look at the tread and check for damage at the same time, and always check before a long journey.'],
+      ['Are winter tyres a legal requirement in the UK?', 'No. UK law doesn’t require winter tyres, but your tyres must have at least 1.6mm of tread and be in good condition. Some European countries do have winter tyre rules, so check before you travel.'],
+      ['Can tyres go flat if a car isn’t driven over Christmas?', 'They can. Tyres lose a little air naturally, and cold weather lowers the pressure further. Check the pressures before the first drive. If one tyre is much lower than the others, it may have a slow puncture.'],
+      ['How old is too old for a car tyre?', 'There is no legal age limit for ordinary car tyres, but rubber hardens and cracks over time. Have older tyres checked by a professional, and replace any with cracking, bulges or low tread.'],
+      ['Are you open over the New Year and on bank holidays?', 'Yes. Our helpline is open 24 hours a day, 7 days a week, including weekends and bank holidays, and we cover Nottinghamshire and Lincolnshire.'],
+    ],
+    services: ['home-work-tyre-fitting', 'puncture-repair', 'emergency-tyre-fitting', 'locking-wheel-nut-removal'],
+    about: ['Tyre safety', 'Winter driving', 'Car maintenance'],
+  },
   {
     slug: 'pothole-tyre-damage',
     published: '2026-12-31',

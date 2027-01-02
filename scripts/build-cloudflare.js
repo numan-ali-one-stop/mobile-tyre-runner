@@ -42,6 +42,7 @@ for (const name of [
   "robots.txt",
   "llms.txt",
   "sitemap.xml",
+  "feed.xml",
 ]) {
   fs.copyFileSync(path.join(root, name), path.join(dist, name));
 }

@@ -33,7 +33,7 @@ const TYPES = {
 };
 
 // Public files: every .html page plus these assets.
-const PUBLIC_ROOT_FILES = new Set(['/styles.css', '/script.js', '/favicon.svg', '/apple-touch-icon.png', '/robots.txt', '/sitemap.xml']);
+const PUBLIC_ROOT_FILES = new Set(['/styles.css', '/script.js', '/favicon.svg', '/apple-touch-icon.png', '/robots.txt', '/sitemap.xml', '/feed.xml']);
 const PUBLIC_DIRS = ['/images/', '/fonts/'];
 const PAGE_DIRS = ['/', '/services/', '/areas/', '/guides/'];
 

@@ -20,7 +20,7 @@ const BING_VERIFICATION = ''; // Bing Webmaster Tools, meta tag method: the cont
 // hash changed get the UPDATED date, the rest keep their previous date. So: set UPDATED to today's date whenever you
 // edit content, run the generator, and commit _build/lastmod.json with the HTML. (Header/footer-only changes don't
 // count as a page change.)
-const UPDATED = '2027-01-01';
+const UPDATED = '2027-01-02';
 const LASTMOD_FILE = path.join(__dirname, 'lastmod.json');
 const LASTMOD_TOKEN = '__LASTMOD__';
 const LASTMOD_TEXT_TOKEN = '__LASTMOD_TEXT__'; // the same date written out, e.g. 29 December 2026
@@ -1129,7 +1129,7 @@ const website = {
   inLanguage: 'en-GB', publisher: { '@id': BIZ },
 };
 
-function head({ title, desc, url, image = 'van-driveway-home.jpg', imageAlt = 'Mobile Tyre Runner van at a mobile tyre fitting job', schema = [], noindex = false, pageType = 'WebPage', crumbs = null, pageExtra = {} }) {
+function head({ title, desc, url, image = 'van-driveway-home.jpg', imageAlt = 'Mobile Tyre Runner van at a mobile tyre fitting job', schema = [], noindex = false, pageType = 'WebPage', crumbs = null, pageExtra = {}, article = null }) {
   const canonical = SITE + url;
   const [iw, ih] = IMG[image];
   const page = {
@@ -1149,7 +1149,7 @@ function head({ title, desc, url, image = 'van-driveway-home.jpg', imageAlt = 'M
 <title>${title}</title>
 <meta name="description" content="${desc}">
 ${noindex ? '<meta name="robots" content="noindex">\n' : `<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">\n<link rel="canonical" href="${canonical}">\n`}<meta name="theme-color" content="#16181b">
-${GSC_VERIFICATION ? `<meta name="google-site-verification" content="${escHtml(GSC_VERIFICATION)}">\n` : ''}${BING_VERIFICATION ? `<meta name="msvalidate.01" content="${escHtml(BING_VERIFICATION)}">\n` : ''}<meta property="og:type" content="website">
+${GSC_VERIFICATION ? `<meta name="google-site-verification" content="${escHtml(GSC_VERIFICATION)}">\n` : ''}${BING_VERIFICATION ? `<meta name="msvalidate.01" content="${escHtml(BING_VERIFICATION)}">\n` : ''}${article ? `<meta property="og:type" content="article">\n<meta property="article:published_time" content="${article.published}">\n<meta property="article:modified_time" content="${LASTMOD_TOKEN}">` : '<meta property="og:type" content="website">'}
 <meta property="og:site_name" content="Mobile Tyre Runner">
 <meta property="og:locale" content="en_GB">
 <meta property="og:title" content="${title}">
@@ -1169,6 +1169,7 @@ ${GSC_VERIFICATION ? `<meta name="google-site-verification" content="${escHtml(G
 <meta name="ICBM" content="${COMPANY.lat}, ${COMPANY.lng}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Mobile Tyre Runner tyre guides" href="/feed.xml">
 <link rel="preload" href="/fonts/barlow-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/barlow-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css?v=${ASSET_V['styles.css']}">
@@ -1424,6 +1425,23 @@ const guideCards = list => list.map(g => `
     <a class="guide-card" href="${guideUrl(g)}">
       <h3>${g.nav}</h3><p>${g.short}</p><span class="more">Read the guide →</span>
     </a>`).join('');
+
+// Tyre advice block on county and town pages: the newest guide plus two that vary from page to page, so every guide gets
+// links from local pages. The two come from the seven oldest guides, which keeps them the same when a guide is added.
+const localGuides = (i, name) => {
+  const pool = guides.slice(-7);
+  const list = [...new Set([guides[0], pool[(i * 2) % pool.length], pool[(i * 2 + 1) % pool.length]])];
+  return `<section class="section">
+  <div class="container">
+    <div class="section-head"><p class="kicker">Tyre advice</p><h2>Tyre guides for ${name} drivers</h2></div>
+    <div class="grid grid-3">${guideCards(list)}
+    </div>
+    <p style="margin-top:20px"><a href="/guides">See all tyre guides →</a></p>
+  </div>
+</section>
+
+`;
+};
 
 /* ------------------------------------------------------------------ pages */
 
@@ -1846,7 +1864,7 @@ ${reviewsSection()}
   </div>
 </section>
 
-${ctaBand(`Flat tyre in ${a.name}? We’ll come to you.`)}
+${localGuides(areas.indexOf(a), a.name)}${ctaBand(`Flat tyre in ${a.name}? We’ll come to you.`)}
 ${quoteSection({ place: a.name })}
 </main>
 ` + footer());
@@ -1992,7 +2010,7 @@ ${reviewsSection()}
   </div>
 </section>
 
-${ctaBand(`Flat tyre in ${n}? We’ll come to you.`)}
+${localGuides(areas.length + towns.indexOf(t), shortName(t))}${ctaBand(`Flat tyre in ${n}? We’ll come to you.`)}
 ${quoteSection({ place: n })}
 </main>
 ` + footer());
@@ -2161,6 +2179,7 @@ ${reviewsSection({ alt: false })}
 </section>
 
 ${ctaBand()}
+${formSection()}
 ${quoteSection()}
 </main>
 ` + footer());
@@ -2313,11 +2332,24 @@ writePage('privacy-policy.html',
 const GUIDES_HUB = '/guides';
 const GUIDE_PUBLISHED = '2026-12-29'; // first five guides; newer ones set `published` in _build/guides.js
 const publishedOf = g => g.published || GUIDE_PUBLISHED;
+const headingId = h => h.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const guideToc = g => `<nav class="guide-toc" aria-label="In this guide">
+      <p>In this guide</p>
+      <ul>
+        ${[...g.sections.map(([h]) => h), ...(g.steps ? [g.stepsTitle] : [])].map(h => `<li><a href="#${headingId(h)}">${h}</a></li>`).join('\n        ')}
+        <li><a href="#questions">Frequently asked questions</a></li>
+      </ul>
+    </nav>`;
+// Share links. WhatsApp uses api.whatsapp.com, not wa.me: script.js counts every wa.me click as a lead (Google Ads conversion).
+const shareLinks = g => {
+  const u = encodeURIComponent(SITE + guideUrl(g));
+  return `<p class="guide-share"><strong>Know someone who needs this?</strong> Share it: <a href="https://api.whatsapp.com/send?text=${encodeURIComponent(g.h1 + ' ')}${u}" target="_blank" rel="noopener nofollow">WhatsApp</a> <a href="https://www.facebook.com/sharer/sharer.php?u=${u}" target="_blank" rel="noopener nofollow">Facebook</a></p>`;
+};
 const guideBlock = b => b.startsWith('<') ? b : `<p>${b}</p>`;
 writePage('guides.html',
   head({
     title: 'Tyre Guides and Advice | Mobile Tyre Runner',
-    desc: 'Plain-English tyre advice from mobile tyre fitters: a flat on the motorway, puncture repairs, UK tread depth law, lost locking wheel nut keys and tyre sizes.',
+    desc: 'Plain-English tyre advice from mobile tyre fitters: winter checks, warning lights, pothole damage, punctures, motorway flats, tread depth law and tyre sizes.',
     url: GUIDES_HUB, image: 'van-driveway-home.jpg', imageAlt: 'Mobile Tyre Runner van on a driveway at a mobile tyre fitting job', pageType: 'CollectionPage', crumbs: true,
     pageExtra: { mainEntity: { '@id': SITE + GUIDES_HUB + '#list' }, speakable, publisher: { '@id': BIZ } },
     schema: [
@@ -2343,7 +2375,7 @@ writePage('guides.html',
     <div class="grid grid-3">${guides.map(g => `
     <a class="service-card" href="${guideUrl(g)}">
       <div class="media">${pic(g.img, g.imgAlt, SIZES.grid3)}</div>
-      <div class="body"><h3>${g.h1}</h3><p>${g.short}</p><span class="more">Read the guide →</span></div>
+      <div class="body"><time class="guide-date" datetime="${publishedOf(g)}">${dateText(publishedOf(g))}</time><h3>${g.h1}</h3><p>${g.short}</p><span class="more">Read the guide →</span></div>
     </a>`).join('')}
     </div>
   </div>
@@ -2368,7 +2400,7 @@ for (const g of guides) {
   const svc = g.services.map(sl => services.find(sv => sv.slug === sl));
   writePage(`guides/${g.slug}.html`,
     head({
-      title: g.title, desc: g.desc, url, image: g.img, imageAlt: g.imgAlt, crumbs: true,
+      title: g.title, desc: g.desc, url, image: g.img, imageAlt: g.imgAlt, crumbs: true, article: { published: publishedOf(g) },
       pageExtra: { mainEntity: { '@id': SITE + url + '#article' }, speakable: { '@type': 'SpeakableSpecification', cssSelector: ['h1', '.hero-lead', '.answer-box'] }, significantLink: svc.map(sv => `${SITE}/services/${sv.slug}`) },
       schema: [
         {
@@ -2405,17 +2437,19 @@ for (const g of guides) {
         ${g.answer.map(a => `<li>${a}</li>`).join('\n        ')}
       </ul>
     </div>
-    ${g.sections.map(([h, blocks]) => `<h2>${h}</h2>
+    ${guideToc(g)}
+    ${g.sections.map(([h, blocks]) => `<h2 id="${headingId(h)}">${h}</h2>
     ${blocks.map(guideBlock).join('\n    ')}`).join('\n    ')}${g.steps ? `
-    <h2>${g.stepsTitle}</h2>
+    <h2 id="${headingId(g.stepsTitle)}">${g.stepsTitle}</h2>
     <ol class="guide-steps">
       ${g.steps.map(([n, t]) => `<li><strong>${n}.</strong> ${t}</li>`).join('\n      ')}
     </ol>` : ''}
     <div class="btn-row">${callBtn()}${waBtn()}</div>
+    ${shareLinks(g)}
   </div>
 </article>
 
-<section class="section section-alt">
+<section class="section section-alt" id="questions">
   <div class="container">
     <div class="section-head"><p class="kicker">Questions</p><h2>Frequently asked questions</h2></div>
     ${faqBlock(g.faqs)}
@@ -2450,6 +2484,21 @@ writePage('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(u => `  <url><loc>${SITE}${u}</loc><lastmod>${lastmodNew[u].lastmod}</lastmod></url>`).join('\n')}
 </urlset>
+`);
+// RSS feed of the guides, newest first (linked from every page; can also be submitted in Search Console as a sitemap)
+const rssDate = iso => new Date(iso + 'T08:00:00Z').toUTCString();
+writePage('feed.xml', `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Mobile Tyre Runner: tyre guides</title>
+  <link>${SITE}/guides</link>
+  <description>Plain-English tyre advice for UK drivers from mobile tyre fitters in Nottinghamshire and Lincolnshire.</description>
+  <language>en-gb</language>
+  <lastBuildDate>${rssDate(guides.map(publishedOf).sort().pop())}</lastBuildDate>
+  <atom:link href="${SITE}/feed.xml" rel="self" type="application/rss+xml"/>
+${guides.map(g => `  <item><title>${escHtml(g.h1)}</title><link>${SITE}${guideUrl(g)}</link><guid>${SITE}${guideUrl(g)}</guid><pubDate>${rssDate(publishedOf(g))}</pubDate><description>${escHtml(g.short)}</description></item>`).join('\n')}
+</channel>
+</rss>
 `);
 fs.writeFileSync(LASTMOD_FILE, JSON.stringify(Object.fromEntries(Object.entries(lastmodNew).sort()), null, 1) + '\n');
 console.log('wrote _build/lastmod.json');

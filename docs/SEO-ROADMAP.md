@@ -187,6 +187,16 @@ Details: `docs/SEARCH-CONSOLE-ISSUES-2026-12-18.md`
 
 ---
 
+## Blog and guide traffic ✅ Done in code (2 Jan 2027)
+- New guide: `/guides/new-year-tyre-checklist`.
+- All 33 county and town pages now link to 3 guides (before: none). The newest guide is always one of them.
+- Guides: "In this guide" contents list with jump links, WhatsApp and Facebook share links, and `og:type` article tags. The share links don't count as leads in Google Ads (they avoid `wa.me`).
+- `/guides` shows publish dates. New RSS feed at `/feed.xml`, linked from every page.
+- Social posts to copy: `docs/BLOG-PROMOTION-KIT.md`.
+- Owner: after deploy, request indexing for the new guide and run `node scripts/indexnow.js --submit`.
+
+---
+
 ## Needed from the owner
 - Google Business Profile access or link
 - A public business email address, if they want one shown

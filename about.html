@@ -28,10 +28,11 @@
 <meta name="ICBM" content="52.960288, -1.187237">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Mobile Tyre Runner tyre guides" href="/feed.xml">
 <link rel="preload" href="/fonts/barlow-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/barlow-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" type="image/avif" imagesrcset="/images/car-park-tesla-400.avif 400w, /images/car-park-tesla-768.avif 768w" imagesizes="100vw" fetchpriority="high">
-<link rel="stylesheet" href="/styles.css?v=db84fc27c5">
+<link rel="stylesheet" href="/styles.css?v=2020d946e1">
 <script>
   // Google Consent Mode v2: everything off until the visitor accepts cookies.
   window.dataLayer = window.dataLayer || [];
@@ -939,7 +940,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     "width": 768,
     "height": 1024
    },
-   "dateModified": "2026-12-22",
+   "dateModified": "2027-01-02",
    "mainEntity": {
     "@id": "https://mobiletyrerunner.com/#business"
    },
@@ -1176,6 +1177,38 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <p style="margin:0">Free 24/7 helpline. Call now for a free quote.</p>
     </div>
     <div class="btn-row"><a class="btn btn-call btn-big" href="tel:07923141938"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg> Call 07923 141938</a><a class="btn btn-wa btn-big" href="https://wa.me/447923141938?text=Hi%2C%20I%20need%20a%20mobile%20tyre%20fitter.%20My%20location%20is%3A%20"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg> WhatsApp us</a></div>
+  </div>
+</section>
+<section class="form-section" id="callback">
+  <div class="container">
+    <div class="quote-card">
+  <div class="quote-card-inner">
+    <div class="quote-head">
+      <span class="quote-bolt" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>
+      <h2 class="quote-title" id="qq-41-title">Get Your <span class="accent">Instant Quote</span> Now</h2>
+      <p class="quote-sub">Fill in your details and we’ll send you a price</p>
+    </div>
+    <form class="callback-form quote-form" action="/api/callback" method="post" data-wa="447923141938" aria-labelledby="qq-41-title" novalidate>
+      <div class="quote-grid">
+        <div class="qf"><label for="qq-41-name">Full Name</label><input id="qq-41-name" name="name" type="text" autocomplete="name" required maxlength="80" placeholder="e.g. John Smith"></div>
+        <div class="qf"><label for="qq-41-reg">Vehicle Registration</label><input id="qq-41-reg" name="registration" type="text" autocomplete="off" autocapitalize="characters" required maxlength="10" placeholder="e.g. AB12 CDE"></div>
+        <div class="qf"><label for="qq-41-size">Tyre Size</label><input id="qq-41-size" name="tyreSize" type="text" autocomplete="off" maxlength="30" placeholder="e.g. 205/55 R16 (if known)"></div>
+        <div class="qf"><label for="qq-41-postcode">Postcode</label><input id="qq-41-postcode" name="postcode" type="text" autocomplete="postal-code" autocapitalize="characters" required maxlength="10" placeholder="e.g. NG1 5FS"></div>
+        <div class="qf qf-wide"><label for="qq-41-phone">Contact Number</label><input id="qq-41-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required pattern="[0-9+()\s-]{10,20}" maxlength="20" title="Please enter a valid phone number" placeholder="07XXX XXXXXX"></div>
+      </div>
+      
+      <div class="hp" aria-hidden="true"><label for="qq-41-company">Company</label><input id="qq-41-company" name="company" type="text" tabindex="-1" autocomplete="off"></div>
+      <button class="quote-submit" type="submit">Get My Quote</button>
+      <p class="quote-note">We’ll reply on WhatsApp with a price. No obligation.</p>
+      <p class="form-status" role="alert"></p>
+    </form>
+    <div class="quote-done" role="status" hidden>
+      <p class="quote-done-title">Thanks, WhatsApp should now be open with your details.</p>
+      <p>Press send and we’ll reply with a quote. Prefer to talk? <a href="tel:07923141938">Call 07923 141938</a>.</p>
+      <p class="quote-done-actions"><a class="btn btn-wa quote-wa-again" href="https://wa.me/447923141938?text=Hi%2C%20I%20need%20a%20mobile%20tyre%20fitter.%20My%20location%20is%3A%20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg> Open WhatsApp again</a> <button class="quote-edit" type="button">Edit details</button></p>
+    </div>
+  </div>
+</div>
   </div>
 </section>
 <section class="quote-section">
